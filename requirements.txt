@@ -24,3 +24,8 @@ streamlit>=1.35
 PyYAML>=6.0
 schedule>=1.2
 pytest>=8.0
+# Notebooks
+jupyter>=1.0
+nbformat>=5.10
+nbconvert>=7.16
+ipykernel>=6.29
