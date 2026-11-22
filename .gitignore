@@ -14,3 +14,4 @@ logs/*.log
 .env
 config/secrets.yaml
 .claude/
+report/build/
