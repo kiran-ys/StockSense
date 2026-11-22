@@ -14,6 +14,7 @@ from src.preprocessing.cleaning import clean_news, clean_prices
 from src.preprocessing.missing_data import (drop_incomplete, fill_global, fill_sentiment,
                                             missing_report)
 from src.preprocessing.sentiment import daily_sentiment, score_news
+from src.novel.news_surprise import daily_surprise, score_surprise, write_back as write_surprise
 from src.utils.db import get_connection
 from src.utils.helpers import get_path, load_config
 from src.utils.logger import get_logger
@@ -30,6 +31,7 @@ NUMERIC_FEATURES = [
     "nifty_ret", "vix_level", "vix_chg", "sp500_ret_prev", "nasdaq_ret_prev",
     "usdinr_ret", "crude_ret_prev",
     "news_count", "has_news", *SENT_COLS,
+    "surprise_mean", "surprise_max", "sent_x_surprise", "coverage",   # USP: News Surprise (Phase 6)
 ]
 
 
@@ -85,11 +87,14 @@ def build_features(save: bool = True) -> pd.DataFrame:
     news_raw = load_table("news")
     news, _ = clean_news(news_raw)
     news = score_news(news)
+    news = score_surprise(news)
+    write_surprise(news)
 
     days = pd.DatetimeIndex(prices["date"].unique())
     aligned = align_news_to_trading_days(news, days)
     df = (prices.merge(aggregate_news(aligned), on=["symbol", "date"], how="left")
                 .merge(daily_sentiment(aligned), on=["symbol", "date"], how="left")
+                .merge(daily_surprise(aligned), on=["symbol", "date"], how="left")
                 .merge(global_wide(load_table("global_indicators"), days), on="date", how="left")
                 .sort_values(["symbol", "date"]).reset_index(drop=True))
     df["news_count"] = df["news_count"].fillna(0).astype(int)
@@ -97,7 +102,7 @@ def build_features(save: bool = True) -> pd.DataFrame:
 
     log.info("Missing values before handling:\n%s", missing_report(df))
     df = fill_global(df, GLOBAL_COLS)
-    df = fill_sentiment(df, SENT_COLS)
+    df = fill_sentiment(df, SENT_COLS + ["surprise_mean", "surprise_max", "sent_x_surprise", "coverage"])
     df = add_price_features(df)
     df = add_global_features(df)
 

@@ -15,6 +15,10 @@ from src.preprocessing.feature_selection import run_selection
 from src.preprocessing.features import build_features
 from src.mining.rules import run_mining
 from src.classification.evaluate import run_classification
+from src.novel.deja_vu import evaluate_deja_vu
+from src.novel.mirror_mode import generate_sample_investor, mine_behaviour
+from src.novel.news_surprise import evaluate_surprise
+from src.utils.db import read_sql
 
 log = get_logger("pipeline")
 
@@ -53,6 +57,16 @@ def phase5_classification() -> None:
     run_classification()
 
 
+
+def phase6_novel() -> None:
+    log.info("=== Phase 6: Novel features (News Surprise, Deja Vu, Mirror Mode) ===")
+    evaluate_surprise()
+    evaluate_deja_vu()
+    if read_sql("SELECT COUNT(*) n FROM trades").n[0] == 0:
+        generate_sample_investor()      # demo investor; real trades replace it later
+    mine_behaviour()
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-news", action="store_true", help="skip the slow news scrape")
@@ -63,4 +77,5 @@ if __name__ == "__main__":
     phase3_preprocessing()
     phase4_mining()
     phase5_classification()
+    phase6_novel()
     log.info("Pipeline finished.")

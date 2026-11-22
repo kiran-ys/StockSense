@@ -204,7 +204,6 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 "VIX=High, Volatility=Wild, Volume=Normal",NEXT=UP,0.0369,0.3024,1.599,fpgrowth,market,2026-11-22,validated,140,70,0.2714,1.252
 "USDINR=RupeeDown, VIX=High, Volume=Normal",NEXT=UP,0.0206,0.3023,1.598,fpgrowth,market,2026-11-22,validated,78,46,0.2609,1.203
 "Sent=Pos, Volatility=Wild, Volume=Normal",NEXT=UP,0.0174,0.3014,1.593,fpgrowth,market,2026-11-22,validated,66,45,0.2222,1.025
-"Gap=GapUp, USDINR=RupeeUp, Volume=Normal",NEXT=UP,0.0124,0.3013,1.593,fpgrowth,market,2026-11-22,validated,47,33,0.303,1.397
 "Crude=Up, Ret5d=WeekDown, Trend=BelowMA20",NEXT=UP,0.0124,0.3013,1.593,fpgrowth,market,2026-11-22,failed,47,44,0.1136,0.524
 "Gap=NoGap, Nifty=Down, Ret1d=Flat",NEXT=DOWN,0.0129,0.3101,1.591,fpgrowth,market,2026-11-22,validated,49,33,0.2424,1.097
 "NewsFlow=Some, Ret1d=BigDrop",NEXT=UP,0.0121,0.3007,1.59,fpgrowth,market,2026-11-22,validated,46,46,0.3043,1.404
@@ -212,6 +211,7 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 "Crude=Up, Nifty=Flat, VIX=High",NEXT=UP,0.0119,0.3,1.586,fpgrowth,market,2026-11-22,validated,45,10,0.3,1.383
 "MAcross=MA5<MA20, Nifty=Up, Ret1d=Flat",NEXT=UP,0.0127,0.3,1.586,fpgrowth,market,2026-11-22,failed,48,29,0.2069,0.954
 "Crude=Up, MAcross=MA5<MA20, US=Down",NEXT=UP,0.0127,0.3,1.586,fpgrowth,market,2026-11-22,failed,48,72,0.1667,0.769
+"Gap=GapUp, USDINR=RupeeUp, Volume=Normal",NEXT=UP,0.0124,0.2994,1.583,fpgrowth,market,2026-11-22,validated,47,33,0.303,1.397
 "RSI=Neutral, Ret5d=WeekDown, USDINR=RupeeDown",NEXT=UP,0.0108,0.2993,1.582,fpgrowth,market,2026-11-22,failed,41,44,0.1818,0.838
 "Crude=Up, Ret5d=WeekDown, Volume=Normal",NEXT=UP,0.01,0.2992,1.582,fpgrowth,market,2026-11-22,failed,38,35,0.1429,0.659
 "Nifty=Down, Volatility=Wild",NEXT=UP,0.0253,0.2991,1.581,fpgrowth,market,2026-11-22,failed,96,74,0.1892,0.872
@@ -232,12 +232,12 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 "Trend=BelowMA20, VIX=Mid, Volatility=Wild",NEXT=DOWN,0.0132,0.3049,1.564,fpgrowth,market,2026-11-22,validated,50,36,0.2778,1.257
 "RSI=Neutral, US=Up, USDINR=RupeeUp",NEXT=UP,0.0222,0.2958,1.564,fpgrowth,market,2026-11-22,failed,84,89,0.2135,0.985
 "USDINR=RupeeDown, VIX=High",NEXT=UP,0.0319,0.2951,1.56,fpgrowth,market,2026-11-22,validated,121,80,0.2625,1.211
-"Gap=GapUp, VIX=High, Volatility=Wild",NEXT=DOWN,0.0156,0.3041,1.56,fpgrowth,market,2026-11-22,failed,59,53,0.1509,0.683
 "USDINR=RupeeUp, VIX=High, Volatility=Wild",NEXT=UP,0.0169,0.2949,1.559,fpgrowth,market,2026-11-22,validated,64,58,0.3103,1.431
 "Ret5d=WeekFlat, USDINR=RupeeUp, Volatility=Wild",NEXT=UP,0.0135,0.2948,1.559,fpgrowth,market,2026-11-22,validated,51,43,0.2326,1.072
 "Crude=Down, US=Down",NEXT=UP,0.0148,0.2947,1.558,fpgrowth,market,2026-11-22,failed,56,30,0.1333,0.615
 "Trend=BelowMA20, VIX=Mid, Volume=Normal",NEXT=DOWN,0.0198,0.3036,1.558,fpgrowth,market,2026-11-22,validated,75,82,0.2805,1.269
 "USDINR=Flat, VIX=High, Volatility=Wild",NEXT=DOWN,0.0206,0.3035,1.557,fpgrowth,market,2026-11-22,failed,78,45,0.1778,0.804
+"Gap=GapUp, VIX=High, Volatility=Wild",NEXT=DOWN,0.0156,0.3026,1.552,fpgrowth,market,2026-11-22,failed,59,53,0.1509,0.683
 "MAcross=MA5<MA20, USDINR=Flat, VIX=High",NEXT=DOWN,0.0211,0.3019,1.549,fpgrowth,market,2026-11-22,failed,80,51,0.1176,0.532
 "Crude=Flat, US=Up, USDINR=RupeeUp",NEXT=UP,0.0108,0.2929,1.548,fpgrowth,market,2026-11-22,failed,41,40,0.125,0.576
 "Nifty=Flat, Trend=BelowMA20, VIX=Mid",NEXT=DOWN,0.0158,0.3015,1.547,fpgrowth,market,2026-11-22,validated,60,67,0.2537,1.148
@@ -271,7 +271,6 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 "Sent=Pos, Trend=BelowMA20, Volume=Normal",NEXT=UP,0.0129,0.2882,1.524,fpgrowth,market,2026-11-22,failed,49,53,0.1887,0.87
 "NewsFlow=None, US=Down, Volatility=Wild",NEXT=UP,0.0111,0.2877,1.521,fpgrowth,market,2026-11-22,validated,42,39,0.2821,1.301
 "Sent=NoNews, US=Down, Volatility=Wild",NEXT=UP,0.0111,0.2877,1.521,fpgrowth,market,2026-11-22,validated,42,39,0.2821,1.301
-"Gap=GapUp, VIX=High, Volume=Normal",NEXT=DOWN,0.0156,0.2965,1.521,fpgrowth,market,2026-11-22,failed,59,43,0.0698,0.316
 "Crude=Down, Nifty=Down",NEXT=UP,0.0121,0.2875,1.52,fpgrowth,market,2026-11-22,failed,46,50,0.06,0.277
 "NewsFlow=None, USDINR=Flat, VIX=High",NEXT=DOWN,0.0232,0.2963,1.52,fpgrowth,market,2026-11-22,failed,88,35,0.1714,0.776
 "Sent=NoNews, USDINR=Flat, VIX=High",NEXT=DOWN,0.0232,0.2963,1.52,fpgrowth,market,2026-11-22,failed,88,35,0.1714,0.776
@@ -282,6 +281,7 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 "Trend=BelowMA20, VIX=High, Volume=Normal",NEXT=UP,0.024,0.2871,1.518,fpgrowth,market,2026-11-22,validated,91,49,0.3673,1.694
 "Nifty=Down, Ret1d=Flat, Volume=Normal",NEXT=DOWN,0.0124,0.2956,1.516,fpgrowth,market,2026-11-22,failed,47,33,0.1818,0.823
 "MAcross=MA5<MA20, Nifty=Down, US=Down",NEXT=UP,0.0129,0.2865,1.515,fpgrowth,market,2026-11-22,failed,49,43,0.093,0.429
+"Gap=GapUp, VIX=High, Volume=Normal",NEXT=DOWN,0.0156,0.295,1.513,fpgrowth,market,2026-11-22,failed,59,43,0.0698,0.316
 "Nifty=Down, Ret5d=WeekFlat, Sent=Pos",NEXT=DOWN,0.0113,0.2945,1.511,fpgrowth,market,2026-11-22,failed,43,46,0.1957,0.885
 "Gap=GapDown, MAcross=MA5<MA20, NewsFlow=Some",NEXT=UP,0.01,0.2857,1.511,fpgrowth,market,2026-11-22,validated,38,39,0.2308,1.064
 "Crude=Up, Trend=BelowMA20, USDINR=RupeeDown",NEXT=UP,0.01,0.2857,1.511,fpgrowth,market,2026-11-22,failed,38,69,0.1159,0.535
@@ -305,7 +305,6 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 "Gap=GapDown, Sent=Pos",NEXT=UP,0.0119,0.283,1.496,fpgrowth,market,2026-11-22,validated,45,42,0.2619,1.208
 "MAcross=MA5<MA20, USDINR=RupeeUp, Volume=Normal",NEXT=UP,0.0198,0.283,1.496,fpgrowth,market,2026-11-22,validated,75,69,0.2464,1.136
 "MAcross=MA5<MA20, USDINR=Flat, Volatility=Wild",NEXT=DOWN,0.0245,0.2915,1.496,fpgrowth,market,2026-11-22,validated,93,74,0.2838,1.284
-"Gap=GapUp, Volatility=Wild, Volume=Normal",NEXT=DOWN,0.0171,0.2915,1.495,fpgrowth,market,2026-11-22,failed,65,42,0.0952,0.431
 "Gap=GapDown, NewsFlow=Some, Volume=Normal",NEXT=UP,0.0108,0.2828,1.495,fpgrowth,market,2026-11-22,validated,41,44,0.25,1.153
 "NewsFlow=None, Ret5d=WeekDown, US=Flat",NEXT=DOWN,0.0116,0.2914,1.495,fpgrowth,market,2026-11-22,validated,44,34,0.2647,1.197
 "Ret5d=WeekDown, Sent=NoNews, US=Flat",NEXT=DOWN,0.0116,0.2914,1.495,fpgrowth,market,2026-11-22,validated,44,34,0.2647,1.197
@@ -316,6 +315,7 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 "Nifty=Down, US=Down",NEXT=UP,0.0208,0.2821,1.492,fpgrowth,market,2026-11-22,failed,79,70,0.1429,0.659
 "Gap=GapUp, Ret1d=BigRise, Volume=Normal",NEXT=DOWN,0.0108,0.2908,1.492,fpgrowth,market,2026-11-22,failed,41,31,0.0323,0.146
 "Crude=Up, Trend=BelowMA20, VIX=High",NEXT=UP,0.0153,0.2816,1.489,fpgrowth,market,2026-11-22,failed,58,21,0.0952,0.439
+"Gap=GapUp, Volatility=Wild, Volume=Normal",NEXT=DOWN,0.0171,0.2902,1.489,fpgrowth,market,2026-11-22,failed,65,42,0.0952,0.431
 "Gap=GapDown, Volume=Normal",NEXT=UP,0.0277,0.2815,1.488,fpgrowth,market,2026-11-22,failed,105,100,0.2,0.922
 "Ret1d=Flat, USDINR=Flat, Volatility=Wild",NEXT=DOWN,0.0116,0.2895,1.485,fpgrowth,market,2026-11-22,validated,44,23,0.3478,1.573
 "Crude=Down, MAcross=MA5<MA20, VIX=Mid",NEXT=UP,0.0108,0.2808,1.485,fpgrowth,market,2026-11-22,validated,41,63,0.2381,1.098
@@ -397,20 +397,19 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 "Nifty=Up, Sent=NoNews, VIX=High",NEXT=DOWN,0.0169,0.2795,1.434,fpgrowth,market,2026-11-22,validated,64,45,0.2222,1.005
 "NewsFlow=None, Nifty=Up, VIX=High",NEXT=DOWN,0.0169,0.2795,1.434,fpgrowth,market,2026-11-22,validated,64,45,0.2222,1.005
 "Crude=Flat, Gap=GapUp, US=Up",NEXT=UP,0.0111,0.271,1.433,fpgrowth,market,2026-11-22,failed,42,31,0.0645,0.298
-"Gap=GapUp, RSI=Neutral, Volatility=Wild",NEXT=DOWN,0.0208,0.2792,1.432,fpgrowth,market,2026-11-22,failed,79,75,0.2,0.905
 "Gap=NoGap, NewsFlow=Some, Nifty=Down",NEXT=DOWN,0.0127,0.2791,1.432,fpgrowth,market,2026-11-22,validated,48,59,0.3051,1.38
 "Nifty=Flat, Trend=BelowMA20, USDINR=RupeeDown",NEXT=DOWN,0.0127,0.2791,1.432,fpgrowth,market,2026-11-22,validated,48,66,0.2576,1.165
 "Crude=Up, USDINR=RupeeDown, Volume=Normal",NEXT=UP,0.0156,0.2706,1.431,fpgrowth,market,2026-11-22,failed,59,92,0.163,0.752
 "Crude=Down, Volatility=Calm, Volume=Low",NEXT=FLAT,0.0137,0.8814,1.431,fpgrowth,market,2026-11-22,failed,52,23,0.5217,0.928
 "USDINR=RupeeUp, VIX=Mid, Volume=Normal",NEXT=UP,0.0121,0.2706,1.431,fpgrowth,market,2026-11-22,validated,46,35,0.2571,1.186
 "RSI=Oversold, Ret5d=WeekDown",NEXT=UP,0.0121,0.2706,1.431,fpgrowth,market,2026-11-22,validated,46,19,0.3684,1.699
-"Gap=GapUp, RSI=Neutral, USDINR=RupeeUp",NEXT=UP,0.014,0.2704,1.43,fpgrowth,market,2026-11-22,validated,53,67,0.2836,1.308
 "MAcross=MA5<MA20, NewsFlow=Some, Ret1d=Flat",NEXT=UP,0.0166,0.2704,1.43,fpgrowth,market,2026-11-22,failed,63,65,0.1692,0.78
 "Ret5d=WeekDown, Trend=BelowMA20, Volatility=Wild",NEXT=DOWN,0.0193,0.2786,1.429,fpgrowth,market,2026-11-22,validated,73,54,0.2963,1.34
 "Gap=GapUp, Nifty=Up, USDINR=RupeeUp",NEXT=UP,0.0106,0.2703,1.429,fpgrowth,market,2026-11-22,validated,40,46,0.3478,1.604
 "Sent=Pos, VIX=High",NEXT=UP,0.024,0.27,1.428,fpgrowth,market,2026-11-22,validated,91,142,0.3099,1.429
 "Nifty=Flat, Ret5d=WeekDown, Trend=BelowMA20",NEXT=DOWN,0.0156,0.2783,1.428,fpgrowth,market,2026-11-22,validated,59,62,0.2419,1.094
 "MAcross=MA5<MA20, Ret5d=WeekDown, Volatility=Wild",NEXT=DOWN,0.0195,0.2782,1.427,fpgrowth,market,2026-11-22,failed,74,50,0.22,0.995
+"Gap=GapUp, RSI=Neutral, Volatility=Wild",NEXT=DOWN,0.0208,0.2782,1.427,fpgrowth,market,2026-11-22,failed,79,75,0.2,0.905
 "Crude=Down, Nifty=Flat, Volatility=Wild",NEXT=DOWN,0.0124,0.2781,1.427,fpgrowth,market,2026-11-22,validated,47,30,0.3,1.357
 "Ret5d=WeekDown, Trend=BelowMA20, VIX=Mid",NEXT=DOWN,0.0124,0.2781,1.427,fpgrowth,market,2026-11-22,validated,47,42,0.2619,1.185
 "Nifty=Down, Trend=BelowMA20, Volume=Normal",NEXT=UP,0.0153,0.2698,1.426,fpgrowth,market,2026-11-22,validated,58,73,0.2603,1.2
@@ -426,6 +425,7 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 "Trend=BelowMA20, US=Flat, VIX=Mid",NEXT=DOWN,0.0113,0.2774,1.423,fpgrowth,market,2026-11-22,failed,43,59,0.2203,0.997
 "Ret1d=BigDrop, Trend=BelowMA20, Volatility=Wild",NEXT=DOWN,0.0113,0.2774,1.423,fpgrowth,market,2026-11-22,validated,43,32,0.25,1.131
 "NewsFlow=Heavy, Volatility=Wild",NEXT=DOWN,0.01,0.2774,1.423,fpgrowth,market,2026-11-22,failed,38,57,0.2105,0.952
+"Gap=GapUp, RSI=Neutral, USDINR=RupeeUp",NEXT=UP,0.014,0.269,1.422,fpgrowth,market,2026-11-22,validated,53,67,0.2836,1.308
 "Crude=Down, Volatility=Wild, Volume=Normal",NEXT=UP,0.014,0.269,1.422,fpgrowth,market,2026-11-22,failed,53,38,0.1842,0.85
 "Nifty=Down, Ret5d=WeekFlat, US=Down",NEXT=DOWN,0.0121,0.2771,1.422,fpgrowth,market,2026-11-22,failed,46,43,0.0465,0.21
 "Crude=Down, USDINR=RupeeUp, VIX=High",NEXT=UP,0.0113,0.2688,1.421,fpgrowth,market,2026-11-22,validated,43,30,0.3,1.383
@@ -436,7 +436,6 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 "Crude=Down, NewsFlow=Some, Volume=Normal",NEXT=DOWN,0.0116,0.2767,1.42,fpgrowth,market,2026-11-22,validated,44,54,0.2407,1.089
 "Gap=GapUp, Trend=BelowMA20",NEXT=DOWN,0.0137,0.2766,1.419,fpgrowth,market,2026-11-22,failed,52,45,0.1556,0.704
 "Crude=Flat, MAcross=MA5<MA20, Volatility=Wild",NEXT=DOWN,0.0227,0.2765,1.419,fpgrowth,market,2026-11-22,validated,86,71,0.2958,1.338
-"Gap=GapUp, USDINR=RupeeUp",NEXT=UP,0.0156,0.2682,1.418,fpgrowth,market,2026-11-22,validated,59,74,0.3108,1.433
 "Nifty=Up, Trend=BelowMA20, Volume=Normal",NEXT=UP,0.0127,0.2682,1.418,fpgrowth,market,2026-11-22,failed,48,25,0.16,0.738
 "Ret5d=WeekFlat, Sent=Pos, Volatility=Wild",NEXT=UP,0.0127,0.2682,1.418,fpgrowth,market,2026-11-22,validated,48,44,0.25,1.153
 "MAcross=MA5<MA20, Ret1d=BigDrop, Volatility=Wild",NEXT=DOWN,0.0111,0.2763,1.417,fpgrowth,market,2026-11-22,failed,42,32,0.1562,0.707
@@ -448,16 +447,17 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 "Crude=Up, Nifty=Flat, Volume=Normal",NEXT=UP,0.0164,0.2672,1.413,fpgrowth,market,2026-11-22,failed,62,97,0.1856,0.856
 "NewsFlow=Some, USDINR=RupeeDown, Volatility=Wild",NEXT=UP,0.0103,0.2671,1.412,fpgrowth,market,2026-11-22,failed,39,25,0.12,0.553
 "Ret1d=BigRise, US=Flat",NEXT=DOWN,0.0129,0.2753,1.412,fpgrowth,market,2026-11-22,validated,49,73,0.274,1.239
+"Gap=GapUp, USDINR=RupeeUp",NEXT=UP,0.0156,0.267,1.412,fpgrowth,market,2026-11-22,validated,59,74,0.3108,1.433
 "USDINR=RupeeUp, Volume=Normal",NEXT=UP,0.0353,0.2669,1.411,fpgrowth,market,2026-11-22,validated,134,136,0.2426,1.119
 "MAcross=MA5<MA20, US=Flat, Volatility=Wild",NEXT=DOWN,0.0203,0.275,1.411,fpgrowth,market,2026-11-22,validated,77,82,0.2439,1.103
 "RSI=Neutral, Trend=BelowMA20, VIX=Mid",NEXT=DOWN,0.0203,0.275,1.411,fpgrowth,market,2026-11-22,validated,77,105,0.2571,1.163
 "Trend=AboveMA20, VIX=High, Volatility=Wild",NEXT=DOWN,0.0161,0.2748,1.41,fpgrowth,market,2026-11-22,failed,61,84,0.1667,0.754
+"Gap=NoGap, Ret5d=WeekDown, Volatility=Wild",NEXT=DOWN,0.0103,0.2746,1.409,fpgrowth,market,2026-11-22,validated,39,32,0.2812,1.272
 "Crude=Flat, Ret1d=Flat, Volatility=Wild",NEXT=DOWN,0.0111,0.2745,1.408,fpgrowth,market,2026-11-22,validated,42,31,0.2581,1.167
 "NewsFlow=Some, RSI=Neutral, Volatility=Wild",NEXT=UP,0.0269,0.2663,1.408,fpgrowth,market,2026-11-22,validated,102,89,0.2472,1.14
 "Crude=Flat, Trend=BelowMA20, Volatility=Wild",NEXT=DOWN,0.0156,0.2744,1.408,fpgrowth,market,2026-11-22,validated,59,49,0.3061,1.385
 "Nifty=Flat, Sent=Pos, Volatility=Wild",NEXT=UP,0.0108,0.2662,1.408,fpgrowth,market,2026-11-22,validated,41,36,0.2778,1.281
 "Trend=AboveMA20, US=Flat, Volatility=Wild",NEXT=DOWN,0.0119,0.2744,1.408,fpgrowth,market,2026-11-22,failed,45,51,0.1765,0.798
-"Gap=GapUp, VIX=High",NEXT=DOWN,0.0208,0.2743,1.407,fpgrowth,market,2026-11-22,failed,79,85,0.1294,0.585
 "Crude=Flat, Nifty=Flat, Volatility=Wild",NEXT=DOWN,0.0187,0.2741,1.406,fpgrowth,market,2026-11-22,validated,71,74,0.2568,1.162
 "Crude=Up, Sent=Pos, Volume=Normal",NEXT=UP,0.0111,0.2658,1.405,fpgrowth,market,2026-11-22,failed,42,61,0.1803,0.832
 "MAcross=MA5<MA20, Ret5d=WeekDown, US=Flat",NEXT=DOWN,0.0166,0.2739,1.405,fpgrowth,market,2026-11-22,failed,63,58,0.1379,0.624
@@ -465,6 +465,7 @@ antecedent,consequent,support,confidence,lift,algorithm,scope,mined_on,status,n_
 Gap=GapDown,NEXT=UP,0.0425,0.2657,1.405,fpgrowth,market,2026-11-22,failed,161,159,0.2075,0.957
 "Gap=NoGap, Ret5d=WeekDown, US=Flat",NEXT=DOWN,0.0121,0.2738,1.405,fpgrowth,market,2026-11-22,failed,46,38,0.2105,0.952
 "MAcross=MA5>MA20, NewsFlow=Some, VIX=High",NEXT=DOWN,0.0145,0.2736,1.404,fpgrowth,market,2026-11-22,failed,55,77,0.1948,0.881
+"Gap=GapUp, VIX=High",NEXT=DOWN,0.0208,0.2734,1.402,fpgrowth,market,2026-11-22,failed,79,85,0.1294,0.585
 "Gap=GapUp, Sent=NoNews, Volatility=Wild",NEXT=DOWN,0.0116,0.2733,1.402,fpgrowth,market,2026-11-22,validated,44,42,0.2381,1.077
 "Gap=GapUp, NewsFlow=None, Volatility=Wild",NEXT=DOWN,0.0116,0.2733,1.402,fpgrowth,market,2026-11-22,validated,44,42,0.2381,1.077
 "MAcross=MA5<MA20, Ret5d=WeekDown, VIX=Mid",NEXT=DOWN,0.0124,0.2733,1.402,fpgrowth,market,2026-11-22,validated,47,44,0.2273,1.028
@@ -472,7 +473,6 @@ Gap=GapDown,NEXT=UP,0.0425,0.2657,1.405,fpgrowth,market,2026-11-22,failed,161,15
 "NewsFlow=None, Trend=BelowMA20, Volatility=Wild",NEXT=DOWN,0.0187,0.2731,1.401,fpgrowth,market,2026-11-22,failed,71,59,0.2034,0.92
 "Sent=NoNews, Trend=BelowMA20, Volatility=Wild",NEXT=DOWN,0.0187,0.2731,1.401,fpgrowth,market,2026-11-22,failed,71,59,0.2034,0.92
 "Crude=Up, Ret1d=Flat, US=Flat",NEXT=UP,0.0106,0.2649,1.401,fpgrowth,market,2026-11-22,failed,40,54,0.1481,0.683
-"Gap=NoGap, Ret5d=WeekDown, Volatility=Wild",NEXT=DOWN,0.0103,0.2727,1.399,fpgrowth,market,2026-11-22,validated,39,32,0.2812,1.272
 "US=Up, USDINR=Flat, Volatility=Wild",NEXT=DOWN,0.015,0.2727,1.399,fpgrowth,market,2026-11-22,validated,57,43,0.2326,1.052
 "Crude=Up, US=Flat, VIX=High",NEXT=DOWN,0.0158,0.2727,1.399,fpgrowth,market,2026-11-22,validated,60,60,0.2667,1.206
 "RSI=Neutral, Trend=BelowMA20, Volatility=Wild",NEXT=DOWN,0.028,0.2725,1.398,fpgrowth,market,2026-11-22,validated,106,108,0.2315,1.047
@@ -523,6 +523,7 @@ Gap=GapDown,NEXT=UP,0.0425,0.2657,1.405,fpgrowth,market,2026-11-22,failed,161,15
 "Crude=Up, VIX=High",NEXT=UP,0.0324,0.2617,1.384,fpgrowth,market,2026-11-22,validated,123,110,0.2545,1.174
 "Crude=Flat, Ret5d=WeekDown",NEXT=DOWN,0.019,0.2697,1.383,fpgrowth,market,2026-11-22,failed,72,59,0.2203,0.997
 "MAcross=MA5<MA20, Nifty=Down, Trend=BelowMA20",NEXT=UP,0.0224,0.2615,1.383,fpgrowth,market,2026-11-22,validated,85,100,0.22,1.015
+"Gap=NoGap, RSI=Neutral, Ret1d=BigDrop",NEXT=DOWN,0.0119,0.2695,1.382,fpgrowth,market,2026-11-22,failed,45,48,0.1667,0.754
 "Ret5d=WeekUp, VIX=High, Volatility=Wild",NEXT=DOWN,0.0119,0.2695,1.382,fpgrowth,market,2026-11-22,failed,45,57,0.1754,0.794
 "Ret5d=WeekFlat, Volatility=Wild, Volume=Normal",NEXT=UP,0.0288,0.2614,1.382,fpgrowth,market,2026-11-22,failed,109,73,0.1918,0.884
 "US=Flat, VIX=High, Volatility=Wild",NEXT=DOWN,0.0211,0.2694,1.382,fpgrowth,market,2026-11-22,failed,80,60,0.2167,0.98
@@ -531,7 +532,6 @@ Gap=GapDown,NEXT=UP,0.0425,0.2657,1.405,fpgrowth,market,2026-11-22,failed,161,15
 "Ret5d=WeekDown, US=Flat",NEXT=DOWN,0.0195,0.2691,1.38,fpgrowth,market,2026-11-22,failed,74,67,0.209,0.945
 "Crude=Flat, US=Up, Volatility=Wild",NEXT=DOWN,0.014,0.269,1.38,fpgrowth,market,2026-11-22,validated,53,44,0.3409,1.542
 "Trend=AboveMA20, VIX=High",NEXT=DOWN,0.0224,0.269,1.38,fpgrowth,market,2026-11-22,failed,85,145,0.1379,0.624
-"Gap=GapUp, Volatility=Wild",NEXT=DOWN,0.0224,0.269,1.38,fpgrowth,market,2026-11-22,failed,85,90,0.1778,0.804
 "Gap=GapUp, MAcross=MA5<MA20, Trend=NearMA20",NEXT=UP,0.0111,0.2609,1.379,fpgrowth,market,2026-11-22,validated,42,38,0.2632,1.214
 "Nifty=Up, Ret1d=Flat, Volume=Normal",NEXT=UP,0.0127,0.2609,1.379,fpgrowth,market,2026-11-22,failed,48,33,0.1515,0.699
 "MAcross=MA5<MA20, Trend=BelowMA20, Volatility=Wild",NEXT=DOWN,0.0348,0.2688,1.379,fpgrowth,market,2026-11-22,failed,132,108,0.1944,0.88
@@ -543,6 +543,7 @@ Ret1d=BigDrop,NEXT=UP,0.029,0.2607,1.378,fpgrowth,market,2026-11-22,validated,11
 "Gap=NoGap, Trend=BelowMA20, VIX=Mid",NEXT=DOWN,0.0156,0.2682,1.376,fpgrowth,market,2026-11-22,validated,59,69,0.2464,1.115
 "NewsFlow=Some, Trend=BelowMA20, Volume=Normal",NEXT=UP,0.0169,0.2602,1.376,fpgrowth,market,2026-11-22,failed,64,74,0.1757,0.81
 "Crude=Up, Volatility=Wild",NEXT=UP,0.0253,0.2602,1.376,fpgrowth,market,2026-11-22,failed,96,107,0.215,0.991
+"Gap=GapUp, Volatility=Wild",NEXT=DOWN,0.0224,0.2681,1.376,fpgrowth,market,2026-11-22,failed,85,90,0.1778,0.804
 "Ret5d=WeekDown, Volatility=Wild",NEXT=DOWN,0.0224,0.2681,1.376,fpgrowth,market,2026-11-22,validated,85,60,0.3167,1.433
 "NewsFlow=Heavy, Volume=Normal",NEXT=UP,0.0119,0.2601,1.375,fpgrowth,market,2026-11-22,validated,45,83,0.2289,1.056
 "MAcross=MA5>MA20, US=Flat, VIX=High",NEXT=DOWN,0.0177,0.268,1.375,fpgrowth,market,2026-11-22,failed,67,72,0.1806,0.817
@@ -550,7 +551,7 @@ Ret1d=BigDrop,NEXT=UP,0.029,0.2607,1.378,fpgrowth,market,2026-11-22,validated,11
 "Ret5d=WeekDown, Sent=NoNews, Trend=BelowMA20",NEXT=DOWN,0.0187,0.2679,1.374,fpgrowth,market,2026-11-22,failed,71,48,0.1875,0.848
 "NewsFlow=None, Ret5d=WeekDown, Trend=BelowMA20",NEXT=DOWN,0.0187,0.2679,1.374,fpgrowth,market,2026-11-22,failed,71,48,0.1875,0.848
 "Crude=Up, NewsFlow=Some, VIX=High",NEXT=DOWN,0.0119,0.2679,1.374,fpgrowth,market,2026-11-22,failed,45,48,0.2083,0.942
-"Gap=NoGap, RSI=Neutral, Ret1d=BigDrop",NEXT=DOWN,0.0119,0.2679,1.374,fpgrowth,market,2026-11-22,failed,45,48,0.1667,0.754
+"Gap=NoGap, Nifty=Flat, Ret5d=WeekDown",NEXT=DOWN,0.0119,0.2679,1.374,fpgrowth,market,2026-11-22,validated,45,47,0.2553,1.155
 "Sent=NoNews, Trend=BelowMA20, Volume=Normal",NEXT=DOWN,0.0288,0.2678,1.374,fpgrowth,market,2026-11-22,failed,109,107,0.1869,0.846
 "NewsFlow=None, Trend=BelowMA20, Volume=Normal",NEXT=DOWN,0.0288,0.2678,1.374,fpgrowth,market,2026-11-22,failed,109,107,0.1869,0.846
 "Nifty=Down, Trend=BelowMA20",NEXT=UP,0.0229,0.2597,1.373,fpgrowth,market,2026-11-22,failed,87,103,0.2136,0.985
@@ -569,11 +570,11 @@ Ret1d=BigDrop,NEXT=UP,0.029,0.2607,1.378,fpgrowth,market,2026-11-22,validated,11
 "Ret5d=WeekUp, Trend=AboveMA20, Volatility=Wild",NEXT=DOWN,0.0137,0.2667,1.368,fpgrowth,market,2026-11-22,failed,52,73,0.1781,0.806
 "NewsFlow=Some, Volatility=Wild",NEXT=UP,0.0303,0.2584,1.366,fpgrowth,market,2026-11-22,validated,115,110,0.2545,1.174
 "Nifty=Down, RSI=Neutral, Volume=Normal",NEXT=UP,0.0324,0.2584,1.366,fpgrowth,market,2026-11-22,failed,123,128,0.1875,0.865
-"Gap=NoGap, Nifty=Flat, Ret5d=WeekDown",NEXT=DOWN,0.0119,0.2663,1.366,fpgrowth,market,2026-11-22,validated,45,47,0.2553,1.155
 "Crude=Flat, NewsFlow=None, Volatility=Wild",NEXT=DOWN,0.0206,0.2662,1.366,fpgrowth,market,2026-11-22,validated,78,63,0.254,1.149
 "Crude=Flat, Sent=NoNews, Volatility=Wild",NEXT=DOWN,0.0206,0.2662,1.366,fpgrowth,market,2026-11-22,validated,78,63,0.254,1.149
 "MAcross=MA5<MA20, Nifty=Flat, Ret5d=WeekDown",NEXT=DOWN,0.0153,0.2661,1.365,fpgrowth,market,2026-11-22,failed,58,61,0.1803,0.816
 "NewsFlow=Some, Nifty=Down, Ret5d=WeekFlat",NEXT=DOWN,0.0142,0.266,1.365,fpgrowth,market,2026-11-22,validated,54,60,0.2667,1.206
+"Gap=NoGap, Ret1d=BigDrop",NEXT=DOWN,0.0132,0.266,1.364,fpgrowth,market,2026-11-22,failed,50,55,0.1455,0.658
 "NewsFlow=None, Trend=BelowMA20, US=Up",NEXT=DOWN,0.0121,0.2659,1.364,fpgrowth,market,2026-11-22,validated,46,29,0.2414,1.092
 "Sent=NoNews, Trend=BelowMA20, US=Up",NEXT=DOWN,0.0121,0.2659,1.364,fpgrowth,market,2026-11-22,validated,46,29,0.2414,1.092
 "Crude=Up, US=Up",NEXT=UP,0.0129,0.2579,1.364,fpgrowth,market,2026-11-22,validated,49,20,0.25,1.153
@@ -588,7 +589,6 @@ Ret1d=BigDrop,NEXT=UP,0.029,0.2607,1.378,fpgrowth,market,2026-11-22,validated,11
 "Nifty=Down, Trend=AboveMA20",NEXT=DOWN,0.0106,0.2649,1.359,fpgrowth,market,2026-11-22,failed,40,41,0.0732,0.331
 "Crude=Flat, MAcross=MA5<MA20, USDINR=RupeeUp",NEXT=UP,0.0121,0.257,1.359,fpgrowth,market,2026-11-22,validated,46,43,0.3023,1.394
 "MAcross=MA5<MA20, Volatility=Wild, Volume=Normal",NEXT=DOWN,0.0322,0.2646,1.358,fpgrowth,market,2026-11-22,failed,122,100,0.2,0.905
-"Gap=NoGap, Ret1d=BigDrop",NEXT=DOWN,0.0132,0.2646,1.357,fpgrowth,market,2026-11-22,failed,50,55,0.1455,0.658
 "Crude=Flat, Trend=BelowMA20, USDINR=Flat",NEXT=DOWN,0.0206,0.2644,1.356,fpgrowth,market,2026-11-22,validated,78,78,0.2564,1.16
 "Ret1d=BigRise, US=Up",NEXT=UP,0.0111,0.2561,1.354,fpgrowth,market,2026-11-22,validated,42,40,0.35,1.614
 "Crude=Down, Trend=BelowMA20",NEXT=UP,0.0166,0.2561,1.354,fpgrowth,market,2026-11-22,failed,63,75,0.1333,0.615
@@ -671,6 +671,7 @@ Sent=Neg,NEXT=DOWN,0.0164,0.2616,1.342,fpgrowth,market,2026-11-22,validated,62,1
 "Ret1d=Flat, Trend=BelowMA20",NEXT=UP,0.0229,0.2507,1.326,fpgrowth,market,2026-11-22,failed,87,90,0.1444,0.666
 "Ret5d=WeekUp, VIX=High",NEXT=DOWN,0.0142,0.2584,1.325,fpgrowth,market,2026-11-22,failed,54,98,0.1837,0.831
 "Ret5d=WeekDown, Volume=Normal",NEXT=UP,0.0261,0.2506,1.325,fpgrowth,market,2026-11-22,validated,99,95,0.2211,1.019
+"Crude=Down, Gap=NoGap, Volatility=Wild",NEXT=DOWN,0.0124,0.2582,1.325,fpgrowth,market,2026-11-22,validated,47,35,0.2857,1.293
 "US=Up, Volatility=Wild, Volume=Normal",NEXT=DOWN,0.019,0.2581,1.324,fpgrowth,market,2026-11-22,validated,72,52,0.2692,1.218
 "US=Flat, VIX=High, Volume=Low",NEXT=DOWN,0.0106,0.2581,1.324,fpgrowth,market,2026-11-22,failed,40,40,0.15,0.679
 "NewsFlow=Some, Ret5d=WeekFlat, Volatility=Wild",NEXT=DOWN,0.015,0.2579,1.323,fpgrowth,market,2026-11-22,validated,57,52,0.3462,1.566
@@ -678,6 +679,7 @@ Sent=Neg,NEXT=DOWN,0.0164,0.2616,1.342,fpgrowth,market,2026-11-22,validated,62,1
 "MAcross=MA5<MA20, RSI=Neutral, Volatility=Wild",NEXT=DOWN,0.0388,0.2579,1.323,fpgrowth,market,2026-11-22,failed,147,159,0.2138,0.967
 "Crude=Flat, US=Up, VIX=High",NEXT=DOWN,0.0129,0.2579,1.323,fpgrowth,market,2026-11-22,validated,49,50,0.24,1.086
 "MAcross=MA5>MA20, Volatility=Wild, Volume=Low",NEXT=DOWN,0.0108,0.2579,1.323,fpgrowth,market,2026-11-22,validated,41,52,0.25,1.131
+"Gap=NoGap, Ret5d=WeekDown",NEXT=DOWN,0.0216,0.2579,1.323,fpgrowth,market,2026-11-22,failed,82,81,0.2099,0.949
 "Ret5d=WeekDown, US=Up",NEXT=DOWN,0.0108,0.2579,1.323,fpgrowth,market,2026-11-22,validated,41,28,0.25,1.131
 "NewsFlow=None, Nifty=Up, VIX=Mid",NEXT=UP,0.0127,0.25,1.322,fpgrowth,market,2026-11-22,validated,48,23,0.3043,1.404
 "Nifty=Up, Sent=NoNews, VIX=Mid",NEXT=UP,0.0127,0.25,1.322,fpgrowth,market,2026-11-22,validated,48,23,0.3043,1.404
@@ -687,15 +689,14 @@ Sent=Neg,NEXT=DOWN,0.0164,0.2616,1.342,fpgrowth,market,2026-11-22,validated,62,1
 "Ret1d=BigRise, Volatility=Wild, Volume=Normal",NEXT=DOWN,0.0113,0.2575,1.321,fpgrowth,market,2026-11-22,validated,43,26,0.2308,1.044
 "Nifty=Flat, Volatility=Calm, Volume=Low",NEXT=FLAT,0.0483,0.8133,1.32,fpgrowth,market,2026-11-22,validated,183,53,0.6038,1.074
 "VIX=Low, Volatility=Calm, Volume=Low",NEXT=FLAT,0.0356,0.8133,1.32,fpgrowth,market,2026-11-22,validated,135,57,0.6491,1.155
-"Gap=NoGap, Ret5d=WeekDown",NEXT=DOWN,0.0216,0.2571,1.319,fpgrowth,market,2026-11-22,failed,82,81,0.2099,0.949
 "Nifty=Down, RSI=Neutral, US=Down",NEXT=DOWN,0.0145,0.257,1.318,fpgrowth,market,2026-11-22,failed,55,62,0.1452,0.657
 "MAcross=MA5<MA20, Ret1d=BigDrop, Ret5d=WeekDown",NEXT=DOWN,0.0121,0.257,1.318,fpgrowth,market,2026-11-22,failed,46,36,0.1944,0.88
-"Crude=Down, Gap=NoGap, Volatility=Wild",NEXT=DOWN,0.0124,0.2568,1.318,fpgrowth,market,2026-11-22,validated,47,35,0.2857,1.293
 "Nifty=Up, USDINR=RupeeDown, Volatility=Calm",NEXT=FLAT,0.0113,0.8113,1.317,fpgrowth,market,2026-11-22,untested,43,4,0.75,1.334
 "Ret1d=BigRise, VIX=Low, Volume=Normal",NEXT=FLAT,0.0113,0.8113,1.317,fpgrowth,market,2026-11-22,validated,43,17,0.5882,1.046
 "Crude=Flat, US=Flat, Volatility=Wild",NEXT=UP,0.0177,0.2491,1.317,fpgrowth,market,2026-11-22,validated,67,70,0.3143,1.449
 "MAcross=MA5<MA20, Volatility=Wild",NEXT=DOWN,0.047,0.2565,1.316,fpgrowth,market,2026-11-22,failed,178,164,0.2134,0.965
 "Nifty=Flat, Trend=BelowMA20, Volume=Normal",NEXT=DOWN,0.0211,0.2564,1.315,fpgrowth,market,2026-11-22,validated,80,112,0.2321,1.05
+"Crude=Down, Gap=NoGap, VIX=High",NEXT=UP,0.0129,0.2487,1.315,fpgrowth,market,2026-11-22,validated,49,28,0.2857,1.318
 "NewsFlow=Some, Nifty=Up, Volume=Normal",NEXT=UP,0.0124,0.2487,1.315,fpgrowth,market,2026-11-22,validated,47,53,0.2453,1.131
 "Crude=Up, Nifty=Flat",NEXT=UP,0.0243,0.2486,1.315,fpgrowth,market,2026-11-22,failed,92,150,0.1667,0.769
 "Crude=Down, Nifty=Down",NEXT=DOWN,0.0108,0.2562,1.315,fpgrowth,market,2026-11-22,failed,41,50,0.22,0.995
