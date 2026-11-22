@@ -13,6 +13,7 @@ from src.wrangling.merger import build_master
 from src.preprocessing.discretize import build_itemsets
 from src.preprocessing.feature_selection import run_selection
 from src.preprocessing.features import build_features
+from src.mining.rules import run_mining
 
 log = get_logger("pipeline")
 
@@ -39,6 +40,12 @@ def phase3_preprocessing() -> None:
     run_selection(features)
 
 
+
+def phase4_mining() -> None:
+    log.info("=== Phase 4: Association rule mining (Module 2) ===")
+    run_mining()
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-news", action="store_true", help="skip the slow news scrape")
@@ -47,4 +54,5 @@ if __name__ == "__main__":
     phase1_acquisition(args.skip_news)
     phase2_wrangling()
     phase3_preprocessing()
+    phase4_mining()
     log.info("Pipeline finished.")

@@ -70,9 +70,16 @@ features:
   sentiment_pos: 0.05
 
 mining:
-  min_support: 0.05
+  min_support: 0.05             # general frequent itemsets (market structure)
   min_confidence: 0.60
   min_lift: 1.1
+  max_len: 4                    # longest itemset considered
+  # Prediction rules  {conditions} -> NEXT=UP/DOWN/FLAT
+  # UP/DOWN are each only ~20% of days, so a fixed 60% confidence is unrealistic;
+  # instead require lift (confidence / base rate) and a minimum number of days.
+  target_min_support: 0.01      # ≥ ~37 training days
+  target_min_lift: 1.3
+  partitions: 4                 # Partition algorithm demo
 
 classification:
   test_size: 0.2                # time-based, never shuffled
