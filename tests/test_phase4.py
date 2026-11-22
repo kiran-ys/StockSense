@@ -1,6 +1,8 @@
 """Phase 4 checks: Apriori correctness on a textbook example, algorithm agreement,
 closed/maximal definitions, partition algorithm, no label leakage in rules."""
+
 import pandas as pd
+import pytest
 from mlxtend.preprocessing import TransactionEncoder
 
 from src.mining.apriori_miner import apriori_from_scratch, apriori_mlxtend
@@ -8,10 +10,16 @@ from src.mining.fpgrowth_miner import fpgrowth_mlxtend
 from src.mining.itemset_compact import closed_and_maximal, partition_algorithm
 from src.utils.db import read_sql
 
+pytestmark = pytest.mark.integration  # needs downloaded data + pipeline outputs
+
 # Classic market-basket example (Tan, Steinbach & Kumar)
-BASKETS = [["Bread", "Milk"], ["Bread", "Diapers", "Beer", "Eggs"],
-           ["Milk", "Diapers", "Beer", "Cola"], ["Bread", "Milk", "Diapers", "Beer"],
-           ["Bread", "Milk", "Diapers", "Cola"]]
+BASKETS = [
+    ["Bread", "Milk"],
+    ["Bread", "Diapers", "Beer", "Eggs"],
+    ["Milk", "Diapers", "Beer", "Cola"],
+    ["Bread", "Milk", "Diapers", "Beer"],
+    ["Bread", "Milk", "Diapers", "Cola"],
+]
 
 
 def items():
@@ -29,7 +37,7 @@ def test_scratch_apriori_matches_library_and_fpgrowth():
     c = fpgrowth_mlxtend(items(), 0.6, 3)
     assert as_set(a) == as_set(b) == as_set(c)
     sup = dict(zip(a.itemsets, a.support))
-    assert sup[frozenset({"Diapers", "Beer"})] == 0.6      # textbook value
+    assert sup[frozenset({"Diapers", "Beer"})] == 0.6  # textbook value
 
 
 def test_closed_maximal_hierarchy():

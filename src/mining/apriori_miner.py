@@ -6,6 +6,7 @@ Two implementations:
     Written for understanding / the viva.
   • `apriori_mlxtend` — the optimised library version used in the pipeline.
 """
+
 from __future__ import annotations
 
 from itertools import combinations
@@ -37,11 +38,15 @@ def apriori_from_scratch(items: pd.DataFrame, min_support: float, max_len: int =
         for c in cands:
             s = support(c)
             if s >= min_support:
-                level.add(c); result[c] = s
+                level.add(c)
+                result[c] = s
         log.debug("k=%d: %d frequent", k, len(level))
         k += 1
-    return (pd.DataFrame({"support": list(result.values()), "itemsets": list(result.keys())})
-              .sort_values("support", ascending=False).reset_index(drop=True))
+    return (
+        pd.DataFrame({"support": list(result.values()), "itemsets": list(result.keys())})
+        .sort_values("support", ascending=False)
+        .reset_index(drop=True)
+    )
 
 
 def sum_and(cols: dict, iset) -> int:

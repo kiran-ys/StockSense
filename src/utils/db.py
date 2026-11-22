@@ -1,130 +1,134 @@
-"""SQLite database layer (Module 5: Interacting with Databases).
+"""Database layer (Module 5 · V2 Stage A.3).
 
-Holds the schema for every StockSense table and small helpers so that
-pandas DataFrames can be written to / read from the database.
+One SQLAlchemy engine for SQLite (local default) or PostgreSQL (DATABASE_URL).
+  • Schema of CORE tables: Alembic migrations (`alembic upgrade head`), see src/db/models.py.
+  • `write_df`  — dialect-aware upsert (INSERT … ON CONFLICT) keyed on the table's PK/unique key.
+  • `read_sql` / `execute` — accept `:name` params (dict) or legacy `?` params (tuple/list).
+  • `get_connection()` — a transactional SQLAlchemy connection; pandas `to_sql` works with it.
 """
+
 from __future__ import annotations
 
-import sqlite3
+import re
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
-from typing import Iterator
+from functools import lru_cache
+from pathlib import Path
 
 import pandas as pd
+from sqlalchemy import Connection, Engine, MetaData, Table, create_engine, event, inspect, text
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
-from src.utils.helpers import get_path
+from src.utils.helpers import PROJECT_ROOT
 from src.utils.logger import get_logger
+from src.utils.settings import get_settings
 
 log = get_logger(__name__)
 
-SCHEMA: dict[str, str] = {
-    # Daily OHLCV prices per stock
-    "prices": """
-        CREATE TABLE IF NOT EXISTS prices (
-            symbol TEXT NOT NULL, date TEXT NOT NULL,
-            open REAL, high REAL, low REAL, close REAL, volume INTEGER,
-            PRIMARY KEY (symbol, date))""",
-    # Scraped headlines with sentiment and News Surprise score
-    "news": """
-        CREATE TABLE IF NOT EXISTS news (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            symbol TEXT NOT NULL, date TEXT NOT NULL, published_at TEXT,
-            source TEXT, headline TEXT NOT NULL, url TEXT,
-            sentiment REAL, surprise REAL,
-            UNIQUE (symbol, headline))""",
-    # Global market features (Nifty, VIX, S&P 500, USD/INR, crude ...)
-    "global_indicators": """
-        CREATE TABLE IF NOT EXISTS global_indicators (
-            ticker TEXT NOT NULL, name TEXT, date TEXT NOT NULL, close REAL,
-            PRIMARY KEY (ticker, date))""",
-    # Basic fundamentals snapshot (long-term screener)
-    "fundamentals": """
-        CREATE TABLE IF NOT EXISTS fundamentals (
-            symbol TEXT NOT NULL, as_of TEXT NOT NULL,
-            pe REAL, roe REAL, debt_to_equity REAL, market_cap REAL, sector TEXT,
-            PRIMARY KEY (symbol, as_of))""",
-    # Engineered features + label; columns are added by preprocessing via pandas
-    "features": """
-        CREATE TABLE IF NOT EXISTS features (
-            symbol TEXT NOT NULL, date TEXT NOT NULL, label TEXT,
-            PRIMARY KEY (symbol, date))""",
-    # Association rules (Apriori / FP-Growth) + Rule Health status
-    "rules": """
-        CREATE TABLE IF NOT EXISTS rules (
-            rule_id INTEGER PRIMARY KEY AUTOINCREMENT,
-            antecedent TEXT NOT NULL, consequent TEXT NOT NULL,
-            support REAL, confidence REAL, lift REAL,
-            algorithm TEXT, scope TEXT DEFAULT 'market',
-            mined_on TEXT, status TEXT DEFAULT 'healthy')""",
-    # Model predictions vs actual outcome (Signal Journal)
-    "predictions": """
-        CREATE TABLE IF NOT EXISTS predictions (
-            symbol TEXT NOT NULL, date TEXT NOT NULL, model TEXT NOT NULL,
-            predicted TEXT, probability REAL, actual TEXT,
-            PRIMARY KEY (symbol, date, model))""",
-    # Investor's own trades + market context (Mirror Mode)
-    "trades": """
-        CREATE TABLE IF NOT EXISTS trades (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            date TEXT NOT NULL, symbol TEXT NOT NULL,
-            side TEXT CHECK (side IN ('BUY','SELL')),
-            qty REAL, price REAL, reason TEXT, context_json TEXT, is_paper INTEGER DEFAULT 1)""",
-    # Current holdings
-    "portfolio": """
-        CREATE TABLE IF NOT EXISTS portfolio (
-            symbol TEXT PRIMARY KEY, qty REAL, avg_price REAL, updated_on TEXT)""",
-}
 
-INDEXES = [
-    "CREATE INDEX IF NOT EXISTS idx_news_symbol_date ON news (symbol, date)",
-    "CREATE INDEX IF NOT EXISTS idx_pred_date ON predictions (date)",
-]
+@lru_cache(maxsize=4)
+def _engine_for(url: str) -> Engine:
+    if url.startswith("sqlite:///"):
+        Path(url.removeprefix("sqlite:///")).parent.mkdir(parents=True, exist_ok=True)
+        eng = create_engine(url, future=True)
+
+        @event.listens_for(eng, "connect")
+        def _pragmas(dbapi_conn, _):  # WAL = readers don't block the writer (dashboard + jobs)
+            cur = dbapi_conn.cursor()
+            cur.execute("PRAGMA journal_mode=WAL")
+            cur.execute("PRAGMA foreign_keys=ON")
+            cur.close()
+
+        return eng
+    return create_engine(url, future=True, pool_pre_ping=True)
+
+
+def get_engine() -> Engine:
+    return _engine_for(get_settings().database_url)
 
 
 @contextmanager
-def get_connection() -> Iterator[sqlite3.Connection]:
-    """Open a connection to data/db/stocksense.db, commit on success, always close."""
-    conn = sqlite3.connect(get_path("db"))
-    conn.execute("PRAGMA foreign_keys = ON")
-    try:
+def get_connection() -> Iterator[Connection]:
+    """Transactional connection: commits on success, rolls back on error."""
+    with get_engine().begin() as conn:
         yield conn
-        conn.commit()
-    finally:
-        conn.close()
 
 
-def init_db() -> list[str]:
-    """Create every table and index if missing. Safe to run repeatedly."""
+def _qmark_to_named(sql: str, params: Sequence | dict | None) -> tuple[str, dict]:
+    """Support legacy sqlite-style `?` placeholders by converting them to :p0, :p1 …"""
+    if params is None or isinstance(params, dict):
+        return sql, params or {}
+    i = iter(range(len(params)))
+    return re.sub(r"\?", lambda _: f":p{next(i)}", sql), {f"p{k}": v for k, v in enumerate(params)}
+
+
+def read_sql(query: str, params: Sequence | dict | None = None) -> pd.DataFrame:
+    sql, p = _qmark_to_named(query, params)
+    with get_engine().connect() as conn:
+        return pd.read_sql_query(text(sql), conn, params=p)
+
+
+def execute(sql: str, params: Sequence | dict | list[dict] | None = None) -> int:
+    """Run a write statement. A list of dicts executes many rows in one transaction."""
     with get_connection() as conn:
-        for ddl in SCHEMA.values():
-            conn.execute(ddl)
-        for idx in INDEXES:
-            conn.execute(idx)
-    tables = list_tables()
-    log.info("Database ready at %s with tables: %s", get_path("db"), ", ".join(tables))
-    return tables
+        if isinstance(params, list) and params and isinstance(params[0], dict):
+            return conn.execute(text(sql), params).rowcount
+        s, p = _qmark_to_named(sql, params)
+        return conn.execute(text(s), p).rowcount
 
 
-def list_tables() -> list[str]:
-    with get_connection() as conn:
-        rows = conn.execute("SELECT name FROM sqlite_master WHERE type='table' "
-                            "AND name NOT LIKE 'sqlite_%' ORDER BY name").fetchall()
-    return [r[0] for r in rows]
+def _table(name: str) -> Table:
+    return Table(name, MetaData(), autoload_with=get_engine())
+
+
+def _conflict_cols(t: Table) -> list[str]:
+    pk = [c.name for c in t.primary_key.columns]
+    if pk and pk != ["id"]:  # a surrogate auto-number id is never the natural key
+        return pk
+    for uc in inspect(get_engine()).get_unique_constraints(t.name):
+        return list(uc["column_names"])
+    return []
 
 
 def write_df(df: pd.DataFrame, table: str, if_exists: str = "append") -> int:
-    """Write a DataFrame to a table. Duplicate keys are ignored via INSERT OR IGNORE."""
+    """Upsert a DataFrame. if_exists='append' ignores duplicates; 'replace' updates them."""
     if df.empty:
         return 0
-    cols = list(df.columns)
-    placeholders = ",".join("?" * len(cols))
-    sql = f"INSERT OR {'REPLACE' if if_exists == 'replace' else 'IGNORE'} INTO {table} " \
-          f"({','.join(cols)}) VALUES ({placeholders})"
+    t = _table(table)
+    rows = df.astype(object).where(df.notna(), None).to_dict("records")
+    keys = _conflict_cols(t)
+    dialect = get_engine().dialect.name
+    stmt = (pg_insert if dialect == "postgresql" else sqlite_insert)(t)
+    if keys and if_exists == "replace":
+        updates = {c: stmt.excluded[c] for c in df.columns if c not in keys}
+        stmt = (
+            stmt.on_conflict_do_update(index_elements=keys, set_=updates)
+            if updates
+            else stmt.on_conflict_do_nothing(index_elements=keys)
+        )
+    else:
+        stmt = stmt.on_conflict_do_nothing()  # skip a row that violates ANY unique key
+    n = 0
     with get_connection() as conn:
-        cur = conn.executemany(sql, df.astype(object).where(df.notna(), None).values.tolist())
-        return cur.rowcount
+        for i in range(0, len(rows), 1000):  # chunk to stay under parameter limits
+            n += conn.execute(stmt, rows[i : i + 1000]).rowcount or 0
+    return n
 
 
-def read_sql(query: str, params: tuple | None = None) -> pd.DataFrame:
-    """Run a SELECT and return a DataFrame (Module 4/5: pandas + databases)."""
-    with get_connection() as conn:
-        return pd.read_sql_query(query, conn, params=params)
+def list_tables() -> list[str]:
+    return sorted(inspect(get_engine()).get_table_names())
+
+
+def init_db() -> list[str]:
+    """Apply all Alembic migrations (creates/updates CORE tables). Safe to run repeatedly."""
+    from alembic import command
+    from alembic.config import Config
+
+    cfg = Config(str(PROJECT_ROOT / "alembic.ini"))
+    cfg.set_main_option("script_location", str(PROJECT_ROOT / "migrations"))
+    cfg.set_main_option("sqlalchemy.url", get_settings().database_url.replace("%", "%%"))
+    command.upgrade(cfg, "head")
+    tables = list_tables()
+    log.info("Database at head (%s): %s", get_engine().dialect.name, ", ".join(tables))
+    return tables

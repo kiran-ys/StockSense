@@ -4,6 +4,7 @@ Nifty 50, India VIX, S&P 500, NASDAQ, USD/INR and crude oil are used later as
 features (Indian stocks react to overnight US moves, currency and oil).
 Run: python -m src.acquisition.global_indicators
 """
+
 from __future__ import annotations
 
 import pandas as pd
@@ -25,8 +26,7 @@ def collect_global() -> pd.DataFrame:
         if df.empty:
             log.error("No data for %s (%s)", tkr, name)
             continue
-        frames.append(pd.DataFrame({"ticker": tkr, "name": name,
-                                    "date": df["date"], "close": df["close"]}))
+        frames.append(pd.DataFrame({"ticker": tkr, "name": name, "date": df["date"], "close": df["close"]}))
         log.info("%s (%s): %d rows", tkr, name, len(df))
     if not frames:
         return pd.DataFrame(columns=["ticker", "name", "date", "close"])

@@ -1,0 +1,17 @@
+# Stage A: database only. api / worker / dashboard services are added in Stage E/H.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: stocksense
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stocksense}
+      POSTGRES_DB: stocksense
+    ports: ["127.0.0.1:5432:5432"]      # local machine only
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stocksense"]
+      interval: 5s
+      retries: 10
+volumes:
+  pgdata:

@@ -5,6 +5,7 @@ from the Yahoo Finance quote API, stores a dated snapshot in SQLite and writes
 an Excel workbook (then reads it back to demonstrate reading Excel files).
 Run: python -m src.acquisition.fundamentals_scraper
 """
+
 from __future__ import annotations
 
 from datetime import date
@@ -33,12 +34,17 @@ def collect_fundamentals(symbols: list[str] | None = None) -> pd.DataFrame:
         except Exception as exc:
             log.warning("%s fundamentals failed: %s", sym, exc)
             continue
-        rows.append({"symbol": sym, "as_of": today,
-                     "pe": info.get("trailingPE"),
-                     "roe": _pct(info.get("returnOnEquity")),
-                     "debt_to_equity": info.get("debtToEquity"),
-                     "market_cap": info.get("marketCap"),
-                     "sector": info.get("sector")})
+        rows.append(
+            {
+                "symbol": sym,
+                "as_of": today,
+                "pe": info.get("trailingPE"),
+                "roe": _pct(info.get("returnOnEquity")),
+                "debt_to_equity": info.get("debtToEquity"),
+                "market_cap": info.get("marketCap"),
+                "sector": info.get("sector"),
+            }
+        )
     df = pd.DataFrame(rows)
     if df.empty:
         return df
@@ -47,8 +53,7 @@ def collect_fundamentals(symbols: list[str] | None = None) -> pd.DataFrame:
     xlsx.parent.mkdir(parents=True, exist_ok=True)
     df.to_excel(xlsx, index=False, sheet_name="fundamentals")
     check = pd.read_excel(xlsx, sheet_name="fundamentals")  # Module 5: reading Excel
-    log.info("Fundamentals for %d stocks saved to %s (read back %d rows)",
-             len(df), xlsx.name, len(check))
+    log.info("Fundamentals for %d stocks saved to %s (read back %d rows)", len(df), xlsx.name, len(check))
     return df
 
 

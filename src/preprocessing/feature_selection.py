@@ -6,9 +6,11 @@
   3. PCA — how many components explain 90% of the variance (dimensionality reduction).
 Outputs: reports/figures/*.png and reports/tables/*.csv for the report.
 """
+
 from __future__ import annotations
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -47,9 +49,11 @@ def mutual_info(df: pd.DataFrame, bins: int = 10) -> pd.Series:
     quantile bins gives an honest information-gain estimate.
     """
     binned = df[NUMERIC_FEATURES].apply(
-        lambda s: pd.qcut(s.rank(method="first"), q=min(bins, s.nunique()), labels=False))
-    mi = mutual_info_classif(binned, df["label"], discrete_features=True,
-                             random_state=load_config()["classification"]["random_state"])
+        lambda s: pd.qcut(s.rank(method="first"), q=min(bins, s.nunique()), labels=False)
+    )
+    mi = mutual_info_classif(
+        binned, df["label"], discrete_features=True, random_state=load_config()["classification"]["random_state"]
+    )
     return pd.Series(mi, index=NUMERIC_FEATURES).sort_values(ascending=False)
 
 
@@ -59,23 +63,33 @@ def run_selection(df: pd.DataFrame, top_k: int = 15) -> dict:
     train = train_part(df)
 
     # Class distribution
-    ax = df["label"].value_counts().reindex(["DOWN", "FLAT", "UP"]).plot.bar(
-        color=["#d9534f", "#999999", "#5cb85c"], title="Next-day label distribution")
-    ax.set_ylabel("days"); plt.tight_layout(); plt.savefig(fig_dir / "prep_label_distribution.png", dpi=150); plt.close()
+    ax = (
+        df["label"]
+        .value_counts()
+        .reindex(["DOWN", "FLAT", "UP"])
+        .plot.bar(color=["#d9534f", "#999999", "#5cb85c"], title="Next-day label distribution")
+    )
+    ax.set_ylabel("days")
+    plt.tight_layout()
+    plt.savefig(fig_dir / "prep_label_distribution.png", dpi=150)
+    plt.close()
 
     # 1. Correlation / redundancy
     plt.figure(figsize=(13, 11))
-    sns.heatmap(train[NUMERIC_FEATURES].corr(), cmap="RdBu_r", center=0, square=True,
-                cbar_kws={"shrink": .7})
-    plt.title("Feature correlation (training period)"); plt.tight_layout()
-    plt.savefig(fig_dir / "prep_feature_correlation.png", dpi=150); plt.close()
+    sns.heatmap(train[NUMERIC_FEATURES].corr(), cmap="RdBu_r", center=0, square=True, cbar_kws={"shrink": 0.7})
+    plt.title("Feature correlation (training period)")
+    plt.tight_layout()
+    plt.savefig(fig_dir / "prep_feature_correlation.png", dpi=150)
+    plt.close()
     redundant = redundant_features(train)
 
     # 2. Mutual information
     mi = mutual_info(train)
     mi.to_frame("mutual_info").to_csv(tab_dir / "feature_mutual_info.csv")
     mi.sort_values().plot.barh(figsize=(8, 8), title="Mutual information with next-day label")
-    plt.tight_layout(); plt.savefig(fig_dir / "prep_mutual_info.png", dpi=150); plt.close()
+    plt.tight_layout()
+    plt.savefig(fig_dir / "prep_mutual_info.png", dpi=150)
+    plt.close()
     selected = [f for f in mi.index if f not in redundant][:top_k]
 
     # 3. PCA
@@ -84,12 +98,16 @@ def run_selection(df: pd.DataFrame, top_k: int = 15) -> dict:
     cum = np.cumsum(pca.explained_variance_ratio_)
     n90 = int(np.argmax(cum >= 0.90) + 1)
     plt.figure(figsize=(8, 4.5))
-    plt.plot(range(1, len(cum) + 1), cum, marker="o"); plt.axhline(0.9, ls="--", c="grey")
-    plt.axvline(n90, ls=":", c="red"); plt.xlabel("components"); plt.ylabel("cumulative variance")
+    plt.plot(range(1, len(cum) + 1), cum, marker="o")
+    plt.axhline(0.9, ls="--", c="grey")
+    plt.axvline(n90, ls=":", c="red")
+    plt.xlabel("components")
+    plt.ylabel("cumulative variance")
     plt.title(f"PCA: {n90} of {len(NUMERIC_FEATURES)} components explain 90% variance")
-    plt.tight_layout(); plt.savefig(fig_dir / "prep_pca_variance.png", dpi=150); plt.close()
+    plt.tight_layout()
+    plt.savefig(fig_dir / "prep_pca_variance.png", dpi=150)
+    plt.close()
 
     pd.Series(selected, name="feature").to_csv(tab_dir / "selected_features.csv", index=False)
-    log.info("Redundant: %s | PCA 90%%: %d comps | Selected top %d: %s",
-             redundant, n90, len(selected), selected)
+    log.info("Redundant: %s | PCA 90%%: %d comps | Selected top %d: %s", redundant, n90, len(selected), selected)
     return {"redundant": redundant, "mutual_info": mi, "selected": selected, "pca_n90": n90}

@@ -58,3 +58,24 @@ Acquire (M5) → Wrangle (M4) → Preprocess (M1) → Mine rules (M2) + Classify
 2. USP features: News Surprise, Déjà Vu, Mirror Mode
 3. Investor layer: daily update, alerts, backtest, portfolio, journal
 4. Paper trading (2–3 months) before any real use
+
+## V2 setup (Stage A — foundation)
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env                  # local settings & secrets (never committed)
+.venv/bin/python -m scripts.init_project        # applies Alembic migrations
+.venv/bin/python -m scripts.run_pipeline        # every step is logged in job_runs
+```
+
+| Task | Command |
+|---|---|
+| Use PostgreSQL instead of SQLite | `docker compose up -d db`, then set `DATABASE_URL` in `.env` |
+| One-time V1 → V2 data move | `python -m scripts.migrate_v1` (old file kept as `stocksense_v1.db`) |
+| New schema change | edit `src/db/models.py`, then `alembic revision --autogenerate -m "..."` |
+| Backup / verify / restore | `python -m scripts.backup create` · `verify <file>` · `restore <file>` |
+| Lint + unit tests (as CI) | `ruff check .` · `pytest -m "not integration"` |
+| Everything incl. data tests | `pytest` |
+
+Core tables (prices, news, global_indicators, fundamentals, trades, portfolio, job_runs) are migrated
+with Alembic; derived tables (master, features, categorical, rules, predictions) are rebuilt by the pipeline.

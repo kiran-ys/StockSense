@@ -5,9 +5,10 @@ future" (train on Wednesday, test on Tuesday). We therefore use:
   • Hold-out: oldest 80% of DATES → train, newest 20% → test (all stocks share the cut).
   • Walk-forward: expanding window; train on everything before month m, test on month m.
 """
+
 from __future__ import annotations
 
-from typing import Iterator
+from collections.abc import Iterator
 
 import numpy as np
 import pandas as pd

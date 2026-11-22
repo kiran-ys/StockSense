@@ -4,6 +4,7 @@ Demonstrates Series, DataFrame and Index objects, and loading the same data
 from SQLite, CSV, JSON and HDF5. Also shows reading a large text file in
 pieces with `chunksize`.
 """
+
 from __future__ import annotations
 
 from typing import Literal
@@ -16,9 +17,11 @@ from src.utils.logger import get_logger
 
 log = get_logger(__name__)
 Source = Literal["sql", "csv", "json", "h5"]
-_RAW = {"prices": ("prices", "prices_all"),
-        "news": ("news", "news_all"),
-        "global_indicators": ("global", "global_indicators")}
+_RAW = {
+    "prices": ("prices", "prices_all"),
+    "news": ("news", "news_all"),
+    "global_indicators": ("global", "global_indicators"),
+}
 
 
 def load_table(name: str, source: Source = "sql") -> pd.DataFrame:

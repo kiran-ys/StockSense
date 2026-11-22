@@ -3,6 +3,7 @@
 Every raw dataset is saved as CSV, JSON and HDF5 (and Excel where useful) so the
 project demonstrates writing/reading delimited text, JSON, binary HDF5 and Excel.
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -16,8 +17,9 @@ log = get_logger(__name__)
 FORMATS = ("csv", "json", "h5", "xlsx")
 
 
-def save_raw(df: pd.DataFrame, category: str, name: str,
-             formats: tuple[str, ...] = ("csv", "json", "h5")) -> list[Path]:
+def save_raw(
+    df: pd.DataFrame, category: str, name: str, formats: tuple[str, ...] = ("csv", "json", "h5")
+) -> list[Path]:
     """Save df to data/raw/<category>/<name>.<fmt> for each requested format."""
     folder = get_path("raw") / category
     folder.mkdir(parents=True, exist_ok=True)
@@ -40,6 +42,10 @@ def save_raw(df: pd.DataFrame, category: str, name: str,
 def load_raw(category: str, name: str, fmt: str = "csv") -> pd.DataFrame:
     """Read a raw file back in any supported format."""
     path = get_path("raw") / category / f"{name}.{fmt}"
-    readers = {"csv": pd.read_csv, "json": pd.read_json, "xlsx": pd.read_excel,
-               "h5": lambda p: pd.read_hdf(p, key="data")}
+    readers = {
+        "csv": pd.read_csv,
+        "json": pd.read_json,
+        "xlsx": pd.read_excel,
+        "h5": lambda p: pd.read_hdf(p, key="data"),
+    }
     return readers[fmt](path)

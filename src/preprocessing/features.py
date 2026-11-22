@@ -5,33 +5,52 @@ The label is the NEXT day's return (t → t+1), so it is the only forward-lookin
 
 Run the whole preprocessing stage: python -m src.preprocessing.features
 """
+
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 
+from src.novel.news_surprise import daily_surprise, score_surprise
+from src.novel.news_surprise import write_back as write_surprise
 from src.preprocessing.cleaning import clean_news, clean_prices
-from src.preprocessing.missing_data import (drop_incomplete, fill_global, fill_sentiment,
-                                            missing_report)
+from src.preprocessing.missing_data import drop_incomplete, fill_global, fill_sentiment, missing_report
 from src.preprocessing.sentiment import daily_sentiment, score_news
-from src.novel.news_surprise import daily_surprise, score_surprise, write_back as write_surprise
 from src.utils.db import get_connection
 from src.utils.helpers import get_path, load_config
 from src.utils.logger import get_logger
 from src.wrangling.loaders import load_table
-from src.wrangling.merger import align_news_to_trading_days, aggregate_news, global_wide
+from src.wrangling.merger import aggregate_news, align_news_to_trading_days, global_wide
 
 log = get_logger(__name__)
 
 GLOBAL_COLS = ["nifty50", "india_vix", "sp500", "nasdaq", "usd_inr", "crude_oil"]
 SENT_COLS = ["sent_mean", "sent_min", "sent_max", "sent_pos_share", "sent_neg_share"]
 NUMERIC_FEATURES = [
-    "ret_1d", "ret_5d", "gap_pct", "range_pct", "close_ma5", "close_ma20", "ma5_ma20",
-    "rsi14", "vol_ratio", "volatility_10d",
-    "nifty_ret", "vix_level", "vix_chg", "sp500_ret_prev", "nasdaq_ret_prev",
-    "usdinr_ret", "crude_ret_prev",
-    "news_count", "has_news", *SENT_COLS,
-    "surprise_mean", "surprise_max", "sent_x_surprise", "coverage",   # USP: News Surprise (Phase 6)
+    "ret_1d",
+    "ret_5d",
+    "gap_pct",
+    "range_pct",
+    "close_ma5",
+    "close_ma20",
+    "ma5_ma20",
+    "rsi14",
+    "vol_ratio",
+    "volatility_10d",
+    "nifty_ret",
+    "vix_level",
+    "vix_chg",
+    "sp500_ret_prev",
+    "nasdaq_ret_prev",
+    "usdinr_ret",
+    "crude_ret_prev",
+    "news_count",
+    "has_news",
+    *SENT_COLS,
+    "surprise_mean",
+    "surprise_max",
+    "sent_x_surprise",
+    "coverage",  # USP: News Surprise (Phase 6)
 ]
 
 
@@ -42,12 +61,11 @@ def rsi(close: pd.Series, period: int) -> pd.Series:
     loss = (-delta.clip(upper=0)).ewm(alpha=1 / period, min_periods=period, adjust=False).mean()
     rs = gain / loss.replace(0, np.nan)
     out = 100 - 100 / (1 + rs)
-    return out.where(~(loss == 0) | gain.isna(), 100.0)   # no losses at all → RSI = 100
+    return out.where(~(loss == 0) | gain.isna(), 100.0)  # no losses at all → RSI = 100
 
 
 def make_label(next_ret: pd.Series, up: float, down: float) -> pd.Series:
-    lab = pd.Series(np.where(next_ret > up, "UP", np.where(next_ret < down, "DOWN", "FLAT")),
-                    index=next_ret.index)
+    lab = pd.Series(np.where(next_ret > up, "UP", np.where(next_ret < down, "DOWN", "FLAT")), index=next_ret.index)
     return lab.where(next_ret.notna())
 
 
@@ -74,7 +92,7 @@ def add_global_features(df: pd.DataFrame) -> pd.DataFrame:
     df["nifty_ret"] = g["nifty50"].pct_change() * 100
     df["vix_level"] = df["india_vix"]
     df["vix_chg"] = g["india_vix"].pct_change() * 100
-    df["sp500_ret_prev"] = g["sp500"].pct_change() * 100      # already previous-session aligned
+    df["sp500_ret_prev"] = g["sp500"].pct_change() * 100  # already previous-session aligned
     df["nasdaq_ret_prev"] = g["nasdaq"].pct_change() * 100
     df["usdinr_ret"] = g["usd_inr"].pct_change() * 100
     df["crude_ret_prev"] = g["crude_oil"].pct_change() * 100
@@ -92,11 +110,14 @@ def build_features(save: bool = True) -> pd.DataFrame:
 
     days = pd.DatetimeIndex(prices["date"].unique())
     aligned = align_news_to_trading_days(news, days)
-    df = (prices.merge(aggregate_news(aligned), on=["symbol", "date"], how="left")
-                .merge(daily_sentiment(aligned), on=["symbol", "date"], how="left")
-                .merge(daily_surprise(aligned), on=["symbol", "date"], how="left")
-                .merge(global_wide(load_table("global_indicators"), days), on="date", how="left")
-                .sort_values(["symbol", "date"]).reset_index(drop=True))
+    df = (
+        prices.merge(aggregate_news(aligned), on=["symbol", "date"], how="left")
+        .merge(daily_sentiment(aligned), on=["symbol", "date"], how="left")
+        .merge(daily_surprise(aligned), on=["symbol", "date"], how="left")
+        .merge(global_wide(load_table("global_indicators"), days), on="date", how="left")
+        .sort_values(["symbol", "date"])
+        .reset_index(drop=True)
+    )
     df["news_count"] = df["news_count"].fillna(0).astype(int)
     df["headlines"] = df["headlines"].fillna("")
 
@@ -114,8 +135,12 @@ def build_features(save: bool = True) -> pd.DataFrame:
     # Latest day per stock has no label yet → keep it separately for live prediction
     latest = df.groupby("symbol").tail(1).copy()
     df = drop_incomplete(df, NUMERIC_FEATURES + ["label"])
-    log.info("Feature table: %d rows × %d features. Labels: %s", len(df), len(NUMERIC_FEATURES),
-             df["label"].value_counts().to_dict())
+    log.info(
+        "Feature table: %d rows × %d features. Labels: %s",
+        len(df),
+        len(NUMERIC_FEATURES),
+        df["label"].value_counts().to_dict(),
+    )
     if save:
         save_features(df, latest)
     return df
@@ -128,7 +153,8 @@ def save_features(df: pd.DataFrame, latest: pd.DataFrame) -> None:
     t.to_csv(out / "features.csv", index=False)
     t.to_hdf(out / "features.h5", key="features", mode="w", format="table")
     latest[["symbol", "date", "close", *NUMERIC_FEATURES, "headlines"]].assign(
-        date=latest["date"].dt.strftime("%Y-%m-%d")).to_csv(out / "latest.csv", index=False)
+        date=latest["date"].dt.strftime("%Y-%m-%d")
+    ).to_csv(out / "latest.csv", index=False)
     with get_connection() as conn:
         t.to_sql("features", conn, if_exists="replace", index=False)
     log.info("Saved features.csv/.h5, latest.csv and DB table 'features'")

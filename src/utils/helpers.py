@@ -1,4 +1,5 @@
 """Shared helpers: project root, config loading, path resolution."""
+
 from __future__ import annotations
 
 from functools import lru_cache
@@ -14,7 +15,7 @@ CONFIG_PATH: Path = PROJECT_ROOT / "config" / "settings.yaml"
 @lru_cache(maxsize=1)
 def load_config(path: str | Path = CONFIG_PATH) -> dict[str, Any]:
     """Load settings.yaml once and cache it. All thresholds/paths come from here."""
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 

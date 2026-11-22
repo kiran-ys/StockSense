@@ -8,6 +8,7 @@ Strategies, each chosen for a reason (explain in the report):
     model can distinguish "neutral news" from "no news".
   • Rows still missing values (warm-up period of moving averages): dropped.
 """
+
 from __future__ import annotations
 
 import pandas as pd

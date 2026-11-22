@@ -1,4 +1,5 @@
 """Shared, cached data access for all dashboard pages."""
+
 from __future__ import annotations
 
 import sys
@@ -14,8 +15,10 @@ import streamlit as st
 from src.utils.db import read_sql
 from src.utils.helpers import get_path, load_config
 
-DISCLAIMER = ("⚠️ **Decision-support tool, not investment advice.** Signals are statistical "
-              "patterns from past data and are often wrong. Do your own research.")
+DISCLAIMER = (
+    "⚠️ **Decision-support tool, not investment advice.** Signals are statistical "
+    "patterns from past data and are often wrong. Do your own research."
+)
 COLORS = {"UP": "#2e9e44", "DOWN": "#d9534f", "FLAT": "#8a8a8a"}
 
 
@@ -30,24 +33,33 @@ def disclaimer() -> None:
 
 @st.cache_data(ttl=600)
 def prices() -> pd.DataFrame:
-    df = read_sql("SELECT * FROM prices"); df["date"] = pd.to_datetime(df["date"]); return df
+    df = read_sql("SELECT * FROM prices")
+    df["date"] = pd.to_datetime(df["date"])
+    return df
 
 
 @st.cache_data(ttl=600)
 def features() -> pd.DataFrame:
-    df = read_sql("SELECT * FROM features"); df["date"] = pd.to_datetime(df["date"]); return df
+    df = read_sql("SELECT * FROM features")
+    df["date"] = pd.to_datetime(df["date"])
+    return df
 
 
 @st.cache_data(ttl=600)
 def news() -> pd.DataFrame:
-    df = read_sql("SELECT symbol, date, source, headline, url, sentiment, surprise FROM news "
-                  "WHERE sentiment IS NOT NULL ORDER BY date DESC")
-    df["date"] = pd.to_datetime(df["date"]); return df
+    df = read_sql(
+        "SELECT symbol, date, source, headline, url, sentiment, surprise FROM news "
+        "WHERE sentiment IS NOT NULL ORDER BY date DESC"
+    )
+    df["date"] = pd.to_datetime(df["date"])
+    return df
 
 
 @st.cache_data(ttl=600)
 def global_ind() -> pd.DataFrame:
-    df = read_sql("SELECT * FROM global_indicators"); df["date"] = pd.to_datetime(df["date"]); return df
+    df = read_sql("SELECT * FROM global_indicators")
+    df["date"] = pd.to_datetime(df["date"])
+    return df
 
 
 @st.cache_data(ttl=600)
@@ -64,6 +76,7 @@ def table(name: str) -> pd.DataFrame | None:
 @st.cache_resource(ttl=600)
 def signals():
     from src.investor.signals import compute_signals
+
     return compute_signals()
 
 

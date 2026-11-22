@@ -4,6 +4,7 @@ Each trading day of a stock is one transaction (a "basket"); its items are the
 discretized market conditions, e.g. {RSI=Oversold, Sent=Neg, Volume=Spike, NEXT=DOWN}.
 Rules are mined on the TRAINING period and validated on the later TEST period.
 """
+
 from __future__ import annotations
 
 import pandas as pd
@@ -21,8 +22,7 @@ def load_transactions(split: str = "train") -> pd.DataFrame:
     rows = {"train": train, "test": f.drop(train.index), "all": f}[split]
     # cut-offs always come from the training period (consistent meaning, no leakage)
     items = binarize(discretize(rows, ref=train), rows["label"]).reset_index(drop=True)
-    return items.reindex(columns=binarize(discretize(train, ref=train), train["label"]).columns,
-                         fill_value=False)
+    return items.reindex(columns=binarize(discretize(train, ref=train), train["label"]).columns, fill_value=False)
 
 
 def as_lists(items: pd.DataFrame) -> list[list[str]]:

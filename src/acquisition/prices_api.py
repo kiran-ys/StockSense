@@ -4,6 +4,7 @@ Uses Yahoo Finance (yfinance) to download daily OHLCV data for the watchlist,
 stores it in SQLite (`prices`) and keeps raw copies in CSV/JSON/HDF5.
 Run: python -m src.acquisition.prices_api
 """
+
 from __future__ import annotations
 
 import time

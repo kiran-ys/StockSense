@@ -1,9 +1,10 @@
 """Milestone 5.3 — Naive Bayes (Module 3).
 
-  • Gaussian NB on numeric features (assumes each feature ~ Normal within a class).
-  • Categorical NB on the discretized features from Phase 3 — the textbook form
-    P(class | x) ∝ P(class) · Π P(x_i | class), with Laplace smoothing (alpha=1).
+• Gaussian NB on numeric features (assumes each feature ~ Normal within a class).
+• Categorical NB on the discretized features from Phase 3 — the textbook form
+  P(class | x) ∝ P(class) · Π P(x_i | class), with Laplace smoothing (alpha=1).
 """
+
 from __future__ import annotations
 
 import pandas as pd
@@ -26,7 +27,7 @@ class CategoricalNaiveBayes:
 
     def _X(self, df: pd.DataFrame, fit: bool = False):
         if fit:
-            self.ref = df          # bin cut-offs learned from training rows only
+            self.ref = df  # bin cut-offs learned from training rows only
         cats = discretize(df, ref=self.ref)
         X = self.enc.fit_transform(cats) if fit else self.enc.transform(cats)
         X[X < 0] = 0

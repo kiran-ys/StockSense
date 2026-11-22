@@ -15,6 +15,7 @@ A clearly-labelled SAMPLE investor (reason='SAMPLE') can be generated for the de
 real trades are logged with `log_trade()`.
 Run: python -m src.novel.mirror_mode
 """
+
 from __future__ import annotations
 
 import json
@@ -23,7 +24,7 @@ import numpy as np
 import pandas as pd
 from mlxtend.frequent_patterns import association_rules, fpgrowth
 
-from src.utils.db import get_connection, read_sql
+from src.utils.db import execute, read_sql
 from src.utils.helpers import get_path
 from src.utils.logger import get_logger
 
@@ -54,19 +55,31 @@ FRIENDLY = {
 
 
 def _context(symbol: str, date: str) -> dict:
-    row = read_sql("SELECT * FROM categorical WHERE symbol = ? AND date <= ? ORDER BY date DESC LIMIT 1",
-                   (symbol, date))
+    row = read_sql(
+        "SELECT * FROM categorical WHERE symbol = ? AND date <= ? ORDER BY date DESC LIMIT 1", (symbol, date)
+    )
     return {} if row.empty else {a: row.iloc[0][a] for a in CONTEXT_ATTRS}
 
 
-def log_trade(date: str, symbol: str, side: str, qty: float, price: float,
-              reason: str = "", is_paper: bool = True) -> None:
+def log_trade(
+    date: str, symbol: str, side: str, qty: float, price: float, reason: str = "", is_paper: bool = True
+) -> None:
     """Record a trade; market context is captured automatically."""
     ctx = _context(symbol, date)
-    with get_connection() as conn:
-        conn.execute("INSERT INTO trades (date, symbol, side, qty, price, reason, context_json, is_paper) "
-                     "VALUES (?,?,?,?,?,?,?,?)",
-                     (date, symbol, side.upper(), qty, price, reason, json.dumps(ctx), int(is_paper)))
+    execute(
+        "INSERT INTO trades (date, symbol, side, qty, price, reason, context_json, is_paper) "
+        "VALUES (:date, :symbol, :side, :qty, :price, :reason, :ctx, :paper)",
+        {
+            "date": str(date),
+            "symbol": symbol,
+            "side": side.upper(),
+            "qty": float(qty),
+            "price": float(price),
+            "reason": reason,
+            "ctx": json.dumps(ctx),
+            "paper": int(is_paper),
+        },
+    )
 
 
 def trade_outcomes(horizon: int = HORIZON) -> pd.DataFrame:
@@ -94,11 +107,12 @@ def generate_sample_investor(n: int = 220, seed: int = 7) -> int:
     fomo = cat[(cat.Ret5d == "WeekUp") | (cat.Sent == "Pos") | (cat.RSI == "Overbought")]
     panic = cat[(cat.VIX == "High") & cat.Ret1d.isin(["BigDrop", "Drop"])]
     calm = cat
-    picks = [("BUY", fomo.sample(int(n * .5), random_state=seed)),
-             ("SELL", panic.sample(min(len(panic), int(n * .25)), random_state=seed)),
-             ("BUY", calm.sample(int(n * .25), random_state=seed + 1))]
-    with get_connection() as conn:
-        conn.execute("DELETE FROM trades WHERE reason = 'SAMPLE'")
+    picks = [
+        ("BUY", fomo.sample(int(n * 0.5), random_state=seed)),
+        ("SELL", panic.sample(min(len(panic), int(n * 0.25)), random_state=seed)),
+        ("BUY", calm.sample(int(n * 0.25), random_state=seed + 1)),
+    ]
+    execute("DELETE FROM trades WHERE reason = 'SAMPLE'")
     count = 0
     for side, rows in picks:
         for r in rows.itertuples():
@@ -112,23 +126,37 @@ def mine_behaviour(min_support: float = 0.04, min_lift: float = 1.2, min_trades:
     t = trade_outcomes()
     t = t[t.outcome != "Neutral"]
     ctx = pd.DataFrame([json.loads(c) for c in t.context_json], index=t.index)
-    basket = pd.concat([("Action=" + t.side).rename("Action"), ctx.apply(lambda s: s.name + "=" + s.astype(str)),
-                        ("Outcome=" + t.outcome).rename("Outcome")], axis=1)
+    basket = pd.concat(
+        [
+            ("Action=" + t.side).rename("Action"),
+            ctx.apply(lambda s: s.name + "=" + s.astype(str)),
+            ("Outcome=" + t.outcome).rename("Outcome"),
+        ],
+        axis=1,
+    )
     items = pd.get_dummies(basket, prefix="", prefix_sep="").astype(bool)
     freq = fpgrowth(items, min_support=min_support, use_colnames=True, max_len=4)
     rules = association_rules(freq, metric="lift", min_threshold=min_lift)
-    rules = rules[rules.consequents.map(lambda c: len(c) == 1 and next(iter(c)).startswith("Outcome="))
-                  & rules.antecedents.map(lambda a: any(i.startswith("Action=") for i in a))]
-    rules = rules.assign(outcome=rules.consequents.map(lambda c: next(iter(c)).split("=")[1]),
-                         n_trades=(rules.support * len(items)).round().astype(int),
-                         habit=rules.antecedents.map(lambda a: ", ".join(sorted(a))))
+    rules = rules[
+        rules.consequents.map(lambda c: len(c) == 1 and next(iter(c)).startswith("Outcome="))
+        & rules.antecedents.map(lambda a: any(i.startswith("Action=") for i in a))
+    ]
+    rules = rules.assign(
+        outcome=rules.consequents.map(lambda c: next(iter(c)).split("=")[1]),
+        n_trades=(rules.support * len(items)).round().astype(int),
+        habit=rules.antecedents.map(lambda a: ", ".join(sorted(a))),
+    )
     rules = rules[rules.n_trades >= min_trades].sort_values(["outcome", "lift"], ascending=[True, False])
-    stats = {"trades": len(t), "win_rate": (t.outcome == "Win").mean(),
-             "avg_signed_ret": t.signed_ret.mean()}
+    stats = {"trades": len(t), "win_rate": (t.outcome == "Win").mean(), "avg_signed_ret": t.signed_ret.mean()}
     rules[["habit", "outcome", "n_trades", "support", "confidence", "lift"]].round(3).to_csv(
-        get_path("tables") / "mirror_mode_rules.csv", index=False)
-    log.info("Mirror Mode: %d decisive trades, win rate %.0f%%, %d habit rules",
-             stats["trades"], 100 * stats["win_rate"], len(rules))
+        get_path("tables") / "mirror_mode_rules.csv", index=False
+    )
+    log.info(
+        "Mirror Mode: %d decisive trades, win rate %.0f%%, %d habit rules",
+        stats["trades"],
+        100 * stats["win_rate"],
+        len(rules),
+    )
     return rules, stats
 
 
@@ -138,8 +166,11 @@ def bias_report(rules: pd.DataFrame, top: int = 5) -> list[str]:
     for r in rules[rules.outcome == "Loss"].head(top).itertuples():
         parts = [FRIENDLY.get(tuple(i.split("=", 1)), i) for i in sorted(r.antecedents) if not i.startswith("Action=")]
         action = next(i for i in r.antecedents if i.startswith("Action=")).split("=")[1]
-        msgs.append(f"When you {action} while " + " + ".join(parts) +
-                    f", you lost {r.confidence:.0%} of the time ({r.n_trades} trades, {r.lift:.1f}× your normal loss rate).")
+        msgs.append(
+            f"When you {action} while "
+            + " + ".join(parts)
+            + f", you lost {r.confidence:.0%} of the time ({r.n_trades} trades, {r.lift:.1f}× your normal loss rate)."
+        )
     return msgs
 
 

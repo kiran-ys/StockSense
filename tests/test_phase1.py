@@ -1,7 +1,9 @@
 """Phase 1 checks (offline): RSS parsing, monthly windows, multi-format storage round-trip."""
+
 from datetime import date
 
 import pandas as pd
+import pytest
 
 from src.acquisition.news_scraper import month_windows, parse_rss
 from src.utils.db import read_sql
@@ -22,8 +24,7 @@ def test_parse_rss_strips_source_suffix():
 
 def test_month_windows():
     w = month_windows(3, today=date(2026, 11, 22))
-    assert w == [("2026-09-01", "2026-10-01"), ("2026-10-01", "2026-11-01"),
-                 ("2026-11-01", "2026-12-01")]
+    assert w == [("2026-09-01", "2026-10-01"), ("2026-10-01", "2026-11-01"), ("2026-11-01", "2026-12-01")]
 
 
 def test_storage_round_trip_all_formats():
@@ -33,6 +34,7 @@ def test_storage_round_trip_all_formats():
         assert load_raw("_test", "roundtrip", fmt)["close"].tolist() == [1.5, 2.5]
 
 
+@pytest.mark.integration
 def test_prices_collected():
     n = read_sql("SELECT COUNT(DISTINCT symbol) n FROM prices")["n"][0]
     assert n >= 1, "run: python -m src.acquisition.prices_api"

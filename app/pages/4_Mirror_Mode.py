@@ -1,21 +1,24 @@
 import common as c
-import pandas as pd
 import plotly.express as px
 import streamlit as st
 
 from src.novel.mirror_mode import bias_report, generate_sample_investor, log_trade, mine_behaviour, trade_outcomes
-from src.utils.db import get_connection, read_sql
+from src.utils.db import execute, read_sql
 
 c.page("Mirror Mode", "🪞")
 c.disclaimer()
-st.markdown("Every tool analyses stocks. **Mirror Mode analyses you.** Each trade is stored with the market "
-            "conditions at that moment; FP-Growth then finds the habits that cost you money.")
+st.markdown(
+    "Every tool analyses stocks. **Mirror Mode analyses you.** Each trade is stored with the market "
+    "conditions at that moment; FP-Growth then finds the habits that cost you money."
+)
 
 trades = read_sql("SELECT * FROM trades")
 is_sample = len(trades) and (trades.reason == "SAMPLE").all()
 if is_sample:
-    st.warning("Showing a **SAMPLE investor** (simulated impulsive behaviour, real price outcomes). "
-               "Log your own trades below and clear the sample to see your real habits.")
+    st.warning(
+        "Showing a **SAMPLE investor** (simulated impulsive behaviour, real price outcomes). "
+        "Log your own trades below and clear the sample to see your real habits."
+    )
 
 with st.expander("➕ Log a trade"):
     px_ = c.prices()
@@ -33,11 +36,11 @@ with st.expander("➕ Log a trade"):
             st.success("Saved — market context captured automatically.")
 b1, b2 = st.columns(2)
 if b1.button("Clear SAMPLE trades"):
-    with get_connection() as conn:
-        conn.execute("DELETE FROM trades WHERE reason = 'SAMPLE'")
+    execute("DELETE FROM trades WHERE reason = 'SAMPLE'")
     st.rerun()
 if b2.button("Load SAMPLE investor (demo)"):
-    generate_sample_investor(); st.rerun()
+    generate_sample_investor()
+    st.rerun()
 
 t = trade_outcomes()
 if t.empty or (t.outcome != "Neutral").sum() < 20:
@@ -58,12 +61,24 @@ for r in rules[rules.outcome == "Win"].head(4).itertuples():
     st.success(f"{r.habit} → won {r.confidence:.0%} of the time ({r.n_trades} trades)")
 
 col1, col2 = st.columns(2)
-col1.plotly_chart(px.histogram(t, x="signed_ret", color="side", nbins=30, title="5-day result per trade (%)"),
-                  use_container_width=True)
+col1.plotly_chart(
+    px.histogram(t, x="signed_ret", color="side", nbins=30, title="5-day result per trade (%)"),
+    use_container_width=True,
+)
 by_side = t.groupby(["side", "outcome"]).size().reset_index(name="trades")
-col2.plotly_chart(px.bar(by_side, x="side", y="trades", color="outcome", barmode="group",
-                         color_discrete_map={"Win": "#2e9e44", "Loss": "#d9534f", "Neutral": "#999"},
-                         title="Outcomes by action"), use_container_width=True)
+col2.plotly_chart(
+    px.bar(
+        by_side,
+        x="side",
+        y="trades",
+        color="outcome",
+        barmode="group",
+        color_discrete_map={"Win": "#2e9e44", "Loss": "#d9534f", "Neutral": "#999"},
+        title="Outcomes by action",
+    ),
+    use_container_width=True,
+)
 with st.expander("All habit rules"):
-    st.dataframe(rules[["habit", "outcome", "n_trades", "confidence", "lift"]], hide_index=True,
-                 use_container_width=True)
+    st.dataframe(
+        rules[["habit", "outcome", "n_trades", "confidence", "lift"]], hide_index=True, use_container_width=True
+    )

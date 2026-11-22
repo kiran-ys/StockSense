@@ -1,10 +1,14 @@
 """Phase 5 checks: no time leakage in splits, models produce valid outputs, results saved."""
-import pandas as pd
 
-from src.classification.split import LABELS, holdout_split, load_dataset, walk_forward
+import pandas as pd
+import pytest
+
 from src.classification.naive_bayes import CategoricalNaiveBayes
+from src.classification.split import LABELS, holdout_split, load_dataset, walk_forward
 from src.utils.db import read_sql
 from src.utils.helpers import get_path
+
+pytestmark = pytest.mark.integration  # needs downloaded data + pipeline outputs
 
 
 def test_holdout_is_time_ordered():

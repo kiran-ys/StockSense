@@ -9,6 +9,7 @@ Polite scraping: fixed delay between requests, identifying User-Agent, retries,
 and failures are logged instead of crashing the pipeline.
 Run: python -m src.acquisition.news_scraper
 """
+
 from __future__ import annotations
 
 import time
@@ -32,8 +33,7 @@ COLS = ["symbol", "date", "published_at", "source", "headline", "url"]
 def month_windows(months: int, today: date | None = None) -> list[tuple[str, str]]:
     """Return [(after, before), ...] monthly date windows, oldest first."""
     today = today or date.today()
-    ends = pd.date_range(end=pd.Timestamp(today) + pd.offsets.MonthBegin(1),
-                         periods=months + 1, freq="MS")
+    ends = pd.date_range(end=pd.Timestamp(today) + pd.offsets.MonthBegin(1), periods=months + 1, freq="MS")
     return [(a.strftime("%Y-%m-%d"), b.strftime("%Y-%m-%d")) for a, b in zip(ends[:-1], ends[1:])]
 
 
@@ -65,12 +65,16 @@ def parse_rss(xml_text: str, symbol: str) -> pd.DataFrame:
             published = parsedate_to_datetime(item.pubDate.get_text())
         except Exception:
             continue
-        rows.append({"symbol": symbol,
-                     "date": published.strftime("%Y-%m-%d"),
-                     "published_at": published.isoformat(),
-                     "source": source,
-                     "headline": title,
-                     "url": item.link.get_text(strip=True) if item.link else ""})
+        rows.append(
+            {
+                "symbol": symbol,
+                "date": published.strftime("%Y-%m-%d"),
+                "published_at": published.isoformat(),
+                "source": source,
+                "headline": title,
+                "url": item.link.get_text(strip=True) if item.link else "",
+            }
+        )
     return pd.DataFrame(rows, columns=COLS)
 
 
@@ -95,12 +99,14 @@ def collect_news(symbols: list[str] | None = None, months: int | None = None) ->
         log.info("%s (%s): %d headlines over %d months", sym, name, count, len(windows))
     if not frames:
         return pd.DataFrame(columns=COLS)
-    news = (pd.concat(frames, ignore_index=True)
-              .dropna(subset=["headline"])
-              .loc[lambda d: d.headline.str.len() > 15]
-              .drop_duplicates(subset=["symbol", "headline"])
-              .sort_values(["symbol", "published_at"])
-              .reset_index(drop=True))
+    news = (
+        pd.concat(frames, ignore_index=True)
+        .dropna(subset=["headline"])
+        .loc[lambda d: d.headline.str.len() > 15]
+        .drop_duplicates(subset=["symbol", "headline"])
+        .sort_values(["symbol", "published_at"])
+        .reset_index(drop=True)
+    )
     write_df(news, "news")  # INSERT OR IGNORE keeps re-runs idempotent
     save_raw(news, "news", "news_all")
     log.info("Total unique headlines: %d", len(news))

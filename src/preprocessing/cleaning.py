@@ -8,6 +8,7 @@ News noise handled:
   • very short or mostly non-English headlines
 Price noise handled: non-positive prices, zero volume, duplicated dates.
 """
+
 from __future__ import annotations
 
 import html
@@ -29,7 +30,7 @@ _NOISE_RE = re.compile("|".join(NOISE_PATTERNS), re.IGNORECASE)
 
 def normalise_text(s: str) -> str:
     s = html.unescape(str(s))
-    s = re.sub(r"[^\x20-\x7E₹]", " ", s)        # keep printable ASCII + ₹
+    s = re.sub(r"[^\x20-\x7E₹]", " ", s)  # keep printable ASCII + ₹
     return re.sub(r"\s+", " ", s).strip()
 
 

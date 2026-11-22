@@ -1,70 +1,67 @@
 """Full StockSense build. Stages are added phase by phase.
 Run: python -m scripts.run_pipeline [--skip-news]
 """
+
 import argparse
 
 from src.acquisition.fundamentals_scraper import collect_fundamentals
 from src.acquisition.global_indicators import collect_global
 from src.acquisition.news_scraper import collect_news
 from src.acquisition.prices_api import collect_prices
-from src.utils.db import init_db
-from src.utils.logger import get_logger
-from src.wrangling.merger import build_master
-from src.preprocessing.discretize import build_itemsets
-from src.preprocessing.feature_selection import run_selection
-from src.preprocessing.features import build_features
-from src.mining.rules import run_mining
 from src.classification.evaluate import run_classification
+from src.mining.rules import run_mining
 from src.novel.deja_vu import evaluate_deja_vu
 from src.novel.mirror_mode import generate_sample_investor, mine_behaviour
 from src.novel.news_surprise import evaluate_surprise
-from src.utils.db import read_sql
+from src.preprocessing.discretize import build_itemsets
+from src.preprocessing.feature_selection import run_selection
+from src.preprocessing.features import build_features
+from src.utils.db import init_db, read_sql
+from src.utils.jobs import run_job
+from src.utils.logger import get_logger
+from src.wrangling.merger import build_master
 
 log = get_logger("pipeline")
 
 
 def phase1_acquisition(skip_news: bool = False) -> None:
     log.info("=== Phase 1: Data acquisition (Module 5) ===")
-    collect_prices()
-    collect_global()
-    collect_fundamentals()
+    run_job("prices", collect_prices, retries=2)
+    run_job("global_indicators", collect_global, retries=2)
+    run_job("fundamentals", collect_fundamentals, retries=2)
     if not skip_news:
-        collect_news()
+        run_job("news", collect_news, retries=1)
 
 
 def phase2_wrangling() -> None:
     log.info("=== Phase 2: Data wrangling (Module 4) ===")
-    build_master()
-
+    run_job("master", build_master)
 
 
 def phase3_preprocessing() -> None:
     log.info("=== Phase 3: Preprocessing (Module 1) ===")
-    features = build_features()
-    build_itemsets(features)
-    run_selection(features)
-
+    features = run_job("features", build_features)
+    run_job("itemsets", lambda: build_itemsets(features)[1])
+    run_job("feature_selection", lambda: run_selection(features))
 
 
 def phase4_mining() -> None:
     log.info("=== Phase 4: Association rule mining (Module 2) ===")
-    run_mining()
-
+    run_job("rule_mining", lambda: {"rows": len(run_mining()["rules"])})
 
 
 def phase5_classification() -> None:
     log.info("=== Phase 5: Classification (Module 3) ===")
-    run_classification()
-
+    run_job("classification", lambda: run_classification()["results"])
 
 
 def phase6_novel() -> None:
     log.info("=== Phase 6: Novel features (News Surprise, Deja Vu, Mirror Mode) ===")
-    evaluate_surprise()
-    evaluate_deja_vu()
+    run_job("news_surprise_eval", evaluate_surprise)
+    run_job("deja_vu_eval", evaluate_deja_vu)
     if read_sql("SELECT COUNT(*) n FROM trades").n[0] == 0:
-        generate_sample_investor()      # demo investor; real trades replace it later
-    mine_behaviour()
+        run_job("sample_investor", generate_sample_investor)  # demo only; real trades replace it
+    run_job("mirror_mode", lambda: mine_behaviour()[0])
 
 
 if __name__ == "__main__":

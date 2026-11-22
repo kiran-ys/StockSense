@@ -12,6 +12,7 @@ Time-alignment rules (avoid look-ahead / data leakage):
     use their close from the last session strictly BEFORE t.
   • Indian indices (Nifty, VIX) and USD/INR use the same day t.
 """
+
 from __future__ import annotations
 
 import pandas as pd
@@ -22,7 +23,7 @@ from src.utils.logger import get_logger
 from src.wrangling.loaders import load_table
 
 log = get_logger(__name__)
-US_SESSION = {"sp500", "nasdaq", "crude_oil"}   # close after NSE → use previous day
+US_SESSION = {"sp500", "nasdaq", "crude_oil"}  # close after NSE → use previous day
 
 
 def align_news_to_trading_days(news: pd.DataFrame, trading_days: pd.DatetimeIndex) -> pd.DataFrame:
@@ -35,11 +36,12 @@ def align_news_to_trading_days(news: pd.DataFrame, trading_days: pd.DatetimeInde
 
 def aggregate_news(news: pd.DataFrame) -> pd.DataFrame:
     """Daily news per (symbol, trade_date): headline count + all headlines joined by ' || '."""
-    return (news.groupby(["symbol", "trade_date"])
-                .agg(news_count=("headline", "size"),
-                     headlines=("headline", lambda h: " || ".join(h)))
-                .reset_index()
-                .rename(columns={"trade_date": "date"}))
+    return (
+        news.groupby(["symbol", "trade_date"])
+        .agg(news_count=("headline", "size"), headlines=("headline", lambda h: " || ".join(h)))
+        .reset_index()
+        .rename(columns={"trade_date": "date"})
+    )
 
 
 def global_wide(glob: pd.DataFrame, trading_days: pd.DatetimeIndex) -> pd.DataFrame:
@@ -49,8 +51,7 @@ def global_wide(glob: pd.DataFrame, trading_days: pd.DatetimeIndex) -> pd.DataFr
     out = base.copy()
     for col in wide.columns:
         s = wide[[col]].dropna().reset_index()
-        merged = pd.merge_asof(base, s, on="date", direction="backward",
-                               allow_exact_matches=col not in US_SESSION)
+        merged = pd.merge_asof(base, s, on="date", direction="backward", allow_exact_matches=col not in US_SESSION)
         out[col] = merged[col].values
     return out
 
@@ -62,14 +63,20 @@ def build_master(source: str = "sql", save: bool = True) -> pd.DataFrame:
     trading_days = pd.DatetimeIndex(prices["date"].unique())
 
     daily_news = aggregate_news(align_news_to_trading_days(news, trading_days))
-    master = (prices.merge(daily_news, on=["symbol", "date"], how="left")
-                    .merge(global_wide(glob, trading_days), on="date", how="left")
-                    .sort_values(["symbol", "date"])
-                    .reset_index(drop=True))
+    master = (
+        prices.merge(daily_news, on=["symbol", "date"], how="left")
+        .merge(global_wide(glob, trading_days), on="date", how="left")
+        .sort_values(["symbol", "date"])
+        .reset_index(drop=True)
+    )
     master["news_count"] = master["news_count"].fillna(0).astype(int)
     master["headlines"] = master["headlines"].fillna("")
-    log.info("Master DataFrame: %d rows × %d cols, %d stocks, %.1f%% days with news",
-             *master.shape, master.symbol.nunique(), 100 * (master.news_count > 0).mean())
+    log.info(
+        "Master DataFrame: %d rows × %d cols, %d stocks, %.1f%% days with news",
+        *master.shape,
+        master.symbol.nunique(),
+        100 * (master.news_count > 0).mean(),
+    )
     if save:
         save_master(master)
     return master
@@ -80,8 +87,7 @@ def save_master(master: pd.DataFrame) -> None:
     out.mkdir(parents=True, exist_ok=True)
     m = master.assign(date=master["date"].dt.strftime("%Y-%m-%d"))
     m.to_csv(out / "master.csv", index=False)
-    m.to_hdf(out / "master.h5", key="master", mode="w", format="table",
-             min_itemsize={"headlines": 20000})
+    m.to_hdf(out / "master.h5", key="master", mode="w", format="table", min_itemsize={"headlines": 20000})
     with get_connection() as conn:
         m.to_sql("master", conn, if_exists="replace", index=False)
     log.info("Saved master to processed/master.csv, master.h5 and DB table 'master'")
