@@ -1,0 +1,16 @@
+feature
+vix_level
+volatility_10d
+range_pct
+vix_chg
+close_ma5
+sent_neg_share
+close_ma20
+sp500_ret_prev
+ret_5d
+nifty_ret
+sent_min
+gap_pct
+sent_pos_share
+news_count
+usdinr_ret
