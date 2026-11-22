@@ -14,6 +14,7 @@ from src.preprocessing.discretize import build_itemsets
 from src.preprocessing.feature_selection import run_selection
 from src.preprocessing.features import build_features
 from src.mining.rules import run_mining
+from src.classification.evaluate import run_classification
 
 log = get_logger("pipeline")
 
@@ -46,6 +47,12 @@ def phase4_mining() -> None:
     run_mining()
 
 
+
+def phase5_classification() -> None:
+    log.info("=== Phase 5: Classification (Module 3) ===")
+    run_classification()
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-news", action="store_true", help="skip the slow news scrape")
@@ -55,4 +62,5 @@ if __name__ == "__main__":
     phase2_wrangling()
     phase3_preprocessing()
     phase4_mining()
+    phase5_classification()
     log.info("Pipeline finished.")
