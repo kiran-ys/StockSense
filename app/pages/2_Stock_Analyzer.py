@@ -1,0 +1,57 @@
+import common as c
+import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+import streamlit as st
+
+c.page("Stock Analyzer", "🔍")
+c.disclaimer()
+sig, meta, dv = c.signals()
+sym = st.selectbox("Stock", c.watchlist())
+s = sig[sig.symbol == sym].iloc[0]
+
+k = st.columns(5)
+k[0].metric("Close", f"₹{s.close:,.2f}")
+k[1].metric("UP signal", s.signal, f"{s.p_up_pct:.0%} percentile", delta_color="off")
+k[2].metric("Rank today", f"{s.rank_today} / {meta['n']}")
+k[3].metric("RSI(14)", f"{s.rsi:.0f}")
+k[4].metric("News today", s.news_count, f"sentiment {s.sentiment:+.2f}" if pd.notna(s.sentiment) else "no news",
+            delta_color="off")
+
+px_ = c.prices(); f = c.features()
+p = px_[px_.symbol == sym].tail(180)
+fs = f[f.symbol == sym].set_index("date")
+fig = make_subplots(rows=3, cols=1, shared_xaxes=True, row_heights=[.6, .2, .2], vertical_spacing=.03)
+fig.add_candlestick(x=p.date, open=p.open, high=p.high, low=p.low, close=p.close, name=sym, row=1, col=1)
+fig.add_scatter(x=p.date, y=p.close.rolling(20).mean(), name="MA20", line=dict(width=1), row=1, col=1)
+fig.add_bar(x=p.date, y=p.volume, name="Volume", marker_color="#9db4d0", row=2, col=1)
+sm = fs.reindex(p.date)["sent_mean"].where(fs.reindex(p.date)["has_news"] == 1)
+fig.add_bar(x=p.date, y=sm, name="Sentiment", marker_color=["#2e9e44" if v > 0 else "#d9534f" for v in sm.fillna(0)],
+            row=3, col=1)
+fig.update_layout(height=650, xaxis_rangeslider_visible=False, showlegend=False)
+st.plotly_chart(fig, use_container_width=True)
+
+left, right = st.columns(2)
+with left:
+    st.subheader("Why? Matched patterns")
+    r = meta["rules"][sym]
+    if r.empty:
+        st.write("No validated rule matches today's conditions.")
+    else:
+        r = r.assign(rule=r.antecedent + " → " + r.consequent.str.replace("NEXT=", ""))
+        st.dataframe(r[["rule", "confidence", "test_confidence", "test_lift", "n_days"]].head(10),
+                     hide_index=True, use_container_width=True, column_config={
+                         "confidence": st.column_config.NumberColumn("train conf", format="%.0f%%"),
+                         "test_confidence": st.column_config.NumberColumn("test conf", format="%.0f%%"),
+                         "test_lift": st.column_config.NumberColumn("test lift", format="%.2f×")})
+        st.caption("Rules mined on 2024–mid-2026 and re-checked on unseen data; only validated ones are shown.")
+with right:
+    st.subheader("Market Déjà Vu")
+    st.write(f"Today resembles **20 past situations**. The next day: **{s.twin_up} rose**, "
+             f"{s.twin_flat} were flat, **{s.twin_down} fell** (median {s.twin_median:+.2f}%).")
+    st.page_link("pages/3_Deja_Vu.py", label="See the twin days →", icon="🔁")
+
+st.subheader("Latest news")
+n = c.news(); n = n[n.symbol == sym].head(15)
+st.dataframe(n[["date", "headline", "source", "sentiment", "surprise"]], hide_index=True,
+             use_container_width=True, column_config={"date": st.column_config.DateColumn()})

@@ -19,7 +19,10 @@ def load_transactions(split: str = "train") -> pd.DataFrame:
     f["date"] = pd.to_datetime(f["date"])
     train = train_part(f)
     rows = {"train": train, "test": f.drop(train.index), "all": f}[split]
-    return binarize(discretize(rows), rows["label"]).reset_index(drop=True)
+    # cut-offs always come from the training period (consistent meaning, no leakage)
+    items = binarize(discretize(rows, ref=train), rows["label"]).reset_index(drop=True)
+    return items.reindex(columns=binarize(discretize(train, ref=train), train["label"]).columns,
+                         fill_value=False)
 
 
 def as_lists(items: pd.DataFrame) -> list[list[str]]:

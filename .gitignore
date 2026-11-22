@@ -13,3 +13,4 @@ logs/*.log
 # secrets
 .env
 config/secrets.yaml
+.claude/

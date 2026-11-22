@@ -54,3 +54,11 @@ def test_itemsets_binary():
     items = binarize(discretize(f), f["label"])
     assert items.dtypes.eq(bool).all()
     assert (items.filter(like="NEXT=").sum(axis=1) == 1).all()
+
+
+def test_discretize_uses_reference_cutoffs():
+    f = read_sql("SELECT * FROM features")
+    one_day = f.tail(1)
+    cats = discretize(one_day, ref=f)          # single row must not crash
+    assert cats.VIX.iloc[0] in {"Low", "Mid", "High"}
+    assert (discretize(f.tail(50), ref=f).VIX == discretize(f, ref=f).VIX.tail(50)).all()

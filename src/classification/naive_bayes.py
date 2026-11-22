@@ -25,7 +25,9 @@ class CategoricalNaiveBayes:
         self.model = CategoricalNB(alpha=alpha)
 
     def _X(self, df: pd.DataFrame, fit: bool = False):
-        cats = discretize(df)
+        if fit:
+            self.ref = df          # bin cut-offs learned from training rows only
+        cats = discretize(df, ref=self.ref)
         X = self.enc.fit_transform(cats) if fit else self.enc.transform(cats)
         X[X < 0] = 0
         return X
