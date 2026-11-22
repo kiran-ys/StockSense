@@ -25,7 +25,7 @@ market:
     - ICICIBANK
     - SBIN
     - ITC
-    - TATAMOTORS
+    - TMPV              # Tata Motors Passenger Vehicles (post-2025 demerger)
     - SUNPHARMA
     - BHARTIARTL
 
@@ -38,10 +38,22 @@ global_indicators:
   "CL=F": crude_oil
 
 news:
-  rss_template: "https://news.google.com/rss/search?q={query}+stock&hl=en-IN&gl=IN&ceid=IN:en"
+  rss_template: "https://news.google.com/rss/search?q={query}&hl=en-IN&gl=IN&ceid=IN:en"
   request_delay_sec: 2
   user_agent: "StockSense-Research/0.1 (academic project)"
   surprise_window_days: 7
+  history_months: 24            # monthly windows scraped for history
+  company_names:                # search query per symbol
+    RELIANCE: "Reliance Industries"
+    TCS: "Tata Consultancy Services"
+    INFY: "Infosys"
+    HDFCBANK: "HDFC Bank"
+    ICICIBANK: "ICICI Bank"
+    SBIN: "State Bank of India"
+    ITC: "ITC Ltd"
+    TMPV: "Tata Motors"
+    SUNPHARMA: "Sun Pharma"
+    BHARTIARTL: "Bharti Airtel"
 
 labels:                         # next-day return thresholds (%)
   up_threshold: 1.0
