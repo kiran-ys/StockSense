@@ -1,0 +1,26 @@
+# Core data
+pandas>=2.2
+numpy>=1.26
+# Acquisition (Module 5)
+yfinance>=0.2.40
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+feedparser>=6.0
+openpyxl>=3.1
+tables>=3.9          # HDF5 support for pandas
+SQLAlchemy>=2.0
+# Preprocessing / sentiment (Module 1)
+vaderSentiment>=3.3.2
+# Mining & classification (Modules 2-3)
+scikit-learn>=1.4
+mlxtend>=0.23
+# Visualisation & dashboard
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.20
+streamlit>=1.35
+# Config, scheduling, testing
+PyYAML>=6.0
+schedule>=1.2
+pytest>=8.0

@@ -1,0 +1,73 @@
+# StockSense configuration — edit here, never hard-code in src/
+
+project:
+  name: StockSense
+  timezone: Asia/Kolkata
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  db: data/db/stocksense.db
+  exports: data/exports
+  figures: reports/figures
+  tables: reports/tables
+  logs: logs
+
+market:
+  suffix: ".NS"                 # NSE; ".BO" for BSE, "" for US
+  history_period: "2y"
+  interval: "1d"
+  watchlist:
+    - RELIANCE
+    - TCS
+    - INFY
+    - HDFCBANK
+    - ICICIBANK
+    - SBIN
+    - ITC
+    - TATAMOTORS
+    - SUNPHARMA
+    - BHARTIARTL
+
+global_indicators:
+  "^NSEI": nifty50
+  "^INDIAVIX": india_vix
+  "^GSPC": sp500
+  "^IXIC": nasdaq
+  "INR=X": usd_inr
+  "CL=F": crude_oil
+
+news:
+  rss_template: "https://news.google.com/rss/search?q={query}+stock&hl=en-IN&gl=IN&ceid=IN:en"
+  request_delay_sec: 2
+  user_agent: "StockSense-Research/0.1 (academic project)"
+  surprise_window_days: 7
+
+labels:                         # next-day return thresholds (%)
+  up_threshold: 1.0
+  down_threshold: -1.0
+
+features:
+  ma_short: 5
+  ma_long: 20
+  rsi_period: 14
+  rsi_low: 30
+  rsi_high: 70
+  volume_spike_ratio: 1.5       # volume / 20-day avg
+  sentiment_neg: -0.05
+  sentiment_pos: 0.05
+
+mining:
+  min_support: 0.05
+  min_confidence: 0.60
+  min_lift: 1.1
+
+classification:
+  test_size: 0.2                # time-based, never shuffled
+  knn_k_values: [3, 5, 7, 9]
+  tree_max_depth: 6
+  random_state: 42
+
+investor:
+  brokerage_pct: 0.03
+  min_signal_probability: 0.65
