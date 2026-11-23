@@ -154,5 +154,25 @@ dq_results = Table(
     Column("detail", Text),
 )
 
+# ---- Stage C: model registry -------------------------------------------------------------
+model_registry = Table(
+    "model_registry",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("name", String(64), nullable=False),
+    Column("horizon", Integer, nullable=False),
+    Column("version", String(32), nullable=False),  # YYYYmmdd_HHMMSS
+    Column("created_at", DateTime(timezone=True), server_default=func.now(), nullable=False),
+    Column("train_start", String(10)),
+    Column("train_end", String(10)),
+    Column("n_train", Integer),
+    Column("features", Text),  # JSON list
+    Column("metrics", Text),  # JSON walk-forward summary
+    Column("path", Text),  # models/<name>_h<h>/<version>/
+    Column("status", String(16), nullable=False),  # champion / challenger / rejected / retired
+    Column("reason", Text),
+    UniqueConstraint("name", "horizon", "version", name="uq_model_version"),
+)
+
 CORE_TABLES = [t.name for t in metadata.sorted_tables]
 DERIVED_TABLES = ["master", "features", "categorical", "rules", "predictions"]

@@ -16,3 +16,4 @@ config/secrets.yaml
 .claude/
 report/build/
 backups/
+models/

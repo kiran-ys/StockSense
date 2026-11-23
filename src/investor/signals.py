@@ -12,7 +12,6 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from src.classification.naive_bayes import gaussian_nb
 from src.classification.split import load_dataset
 from src.novel.deja_vu import DejaVu
 from src.preprocessing.discretize import discretize
@@ -35,6 +34,11 @@ def matched_rules(latest: pd.DataFrame, hist: pd.DataFrame) -> dict[str, pd.Data
     from src.preprocessing.feature_selection import train_part
 
     rules = read_sql("SELECT * FROM rules WHERE status = 'validated'")
+    try:  # Stage C.6: drop rules that have stopped working
+        dead = set(read_sql("SELECT rule_id FROM rule_health WHERE health = 'dead'").rule_id)
+        rules = rules[~rules.rule_id.isin(dead)]
+    except Exception:
+        pass
     rules["items"] = rules.antecedent.str.split(", ").map(set)
     cats = discretize(latest, ref=train_part(hist))  # same cut-offs the rules were mined with
     out = {}
@@ -45,13 +49,37 @@ def matched_rules(latest: pd.DataFrame, hist: pd.DataFrame) -> dict[str, pd.Data
     return out
 
 
+def _latest_v2(latest: pd.DataFrame, feats: list[str]) -> pd.DataFrame:
+    """Research (v2) features for the latest day, computed together with recent history
+    so that cross-sectional ranks and rolling windows are correct."""
+    from src.research.dataset import add_features_v2
+
+    hist = read_sql("SELECT * FROM features")
+    hist["date"] = pd.to_datetime(hist["date"])
+    both = pd.concat([hist[hist.date >= hist.date.max() - pd.Timedelta(days=10)], latest], ignore_index=True)
+    v2 = add_features_v2(both)
+    out = v2[v2.date == latest.date.max()].drop_duplicates("symbol").set_index("symbol")
+    return out.reindex(latest.symbol)[feats].replace([np.inf, -np.inf], np.nan).fillna(0)
+
+
 def compute_signals() -> tuple[pd.DataFrame, dict, DejaVu]:
+    """Live signals from the CHAMPION model (Stage C). No champion → no probabilities shown."""
+    from src.research.dataset import build_dataset
+    from src.research.registry import load_champion
+
     hist = load_dataset()
     latest = load_latest()
-    model = gaussian_nb().fit(hist[NUMERIC_FEATURES], hist.label == "UP")
-    hist_p = model.predict_proba(hist[NUMERIC_FEATURES])[:, 1]
-    p = model.predict_proba(latest[NUMERIC_FEATURES])[:, 1]
-    pct = np.array([(hist_p < x).mean() for x in p])
+    champ = load_champion()
+    if champ is not None:
+        h, feats = champ["horizon"], champ["features"]
+        research, _ = build_dataset()
+        hist_score = champ["model"].score(research[feats])
+        score = champ["model"].score(_latest_v2(latest, feats))
+        p = champ["calibrator"].predict(score)
+        pct = np.array([(hist_score < x).mean() for x in score])
+        breadth_hist = _breadth_history(research.assign(score=hist_score), h)
+    else:
+        h, p, pct, breadth_hist = None, np.full(len(latest), np.nan), np.zeros(len(latest)), pd.DataFrame()
     rules = matched_rules(latest, hist)
     dv = DejaVu(hist)
     rows = []
@@ -63,9 +91,9 @@ def compute_signals() -> tuple[pd.DataFrame, dict, DejaVu]:
                 "symbol": r.symbol,
                 "date": r.date.date(),
                 "close": r.close,
-                "p_up": p[i],
+                "p_up": p[i],  # calibrated P(stock beats Nifty over the champion's horizon)
                 "p_up_pct": pct[i],
-                "signal": strength(pct[i]),
+                "signal": strength(pct[i]) if champ is not None else "No model",
                 "up_rules": int((mr.consequent == "NEXT=UP").sum()),
                 "down_rules": int((mr.consequent == "NEXT=DOWN").sum()),
                 "twin_up": s["up"],
@@ -79,33 +107,40 @@ def compute_signals() -> tuple[pd.DataFrame, dict, DejaVu]:
                 "headlines": r.get("headlines", ""),
             }
         )
-    sig = pd.DataFrame(rows).sort_values("p_up", ascending=False).reset_index(drop=True)
+    sig = pd.DataFrame(rows).sort_values(["p_up_pct", "p_up"], ascending=False).reset_index(drop=True)
     sig["rank_today"] = np.arange(1, len(sig) + 1)
-    # Breadth: the UP model is driven largely by market-wide features (VIX, Nifty, US),
-    # so many stocks often light up together. Report that honestly.
     breadth = int((sig.p_up_pct >= 0.8).sum())
     meta = {
         "rules": rules,
-        "base_up": (hist.label == "UP").mean(),
+        "base_up": 0.5 if champ is not None else (hist.label == "UP").mean(),
         "breadth": breadth,
         "n": len(sig),
         "date": str(sig.date.max()),
-        "breadth_history": _breadth_history(hist, model),
+        "breadth_history": breadth_hist,
+        "champion": None
+        if champ is None
+        else {
+            "name": champ["name"],
+            "horizon": h,
+            "version": champ["version"],
+            "ic": champ["metrics"].get("mean_ic"),
+            "ic_tstat": champ["metrics"].get("ic_tstat"),
+            "ece": champ["metrics"].get("ece_calibrated"),
+        },
     }
     return sig, meta, dv
 
 
-def _breadth_history(hist: pd.DataFrame, model) -> pd.DataFrame:
-    """How past days with k stocks flagged (top 20%) actually turned out."""
-    h = hist.assign(pct=pd.Series(model.predict_proba(hist[NUMERIC_FEATURES])[:, 1]).rank(pct=True).values)
+def _breadth_history(research: pd.DataFrame, horizon: int) -> pd.DataFrame:
+    """How past days with k stocks in the champion's top 20% actually turned out."""
+    h = research.assign(pct=research.score.rank(pct=True))
+    h = h[h.pct >= 0.8]
     d = h.groupby("date").agg(
-        flagged=("pct", lambda s: int((s >= 0.8).sum())),
-        up_rate=("label", lambda l: (l == "UP").mean()),
-        avg_ret=("next_ret", "mean"),
+        flagged=("pct", "size"), beat_rate=(f"y_{horizon}", "mean"), avg_excess=(f"excess_{horizon}", "mean")
     )
-    d["bucket"] = pd.cut(d.flagged, [-1, 2, 5, 8, 100], labels=["0-2", "3-5", "6-8", "9-10"])
+    d["bucket"] = pd.cut(d.flagged, [-1, 5, 10, 20, 100], labels=["1-5", "6-10", "11-20", "21+"])
     return (
         d.groupby("bucket", observed=True)
-        .agg(days=("avg_ret", "size"), up_rate=("up_rate", "mean"), avg_next_ret=("avg_ret", "mean"))
+        .agg(days=("avg_excess", "size"), beat_rate=("beat_rate", "mean"), avg_excess_pct=("avg_excess", "mean"))
         .round(3)
     )

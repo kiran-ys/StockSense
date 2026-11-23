@@ -19,8 +19,10 @@ from src.novel.news_surprise import evaluate_surprise
 from src.preprocessing.discretize import build_itemsets
 from src.preprocessing.feature_selection import run_selection
 from src.preprocessing.features import build_features
+from src.research.monitoring import drift_report, rule_health
+from src.research.registry import run_research
 from src.utils.db import init_db, read_sql
-from src.utils.jobs import run_job
+from src.utils.jobs import last_success, run_job
 from src.utils.logger import get_logger
 from src.wrangling.merger import build_master
 
@@ -70,6 +72,20 @@ def phase6_novel() -> None:
     run_job("mirror_mode", lambda: mine_behaviour()[0])
 
 
+def phase7_research(force: bool = False) -> None:
+    """Stage C: weekly retrain + champion selection; daily rule health and drift checks."""
+    import pandas as pd
+
+    log.info("=== Phase 7: Research core (walk-forward, champion, monitoring) ===")
+    last = last_success("research")
+    stale = last is None or (pd.Timestamp.now(tz="UTC") - pd.Timestamp(last, tz="UTC")).days >= 7
+    no_champ = read_sql("SELECT COUNT(*) n FROM model_registry WHERE status = 'champion'").n[0] == 0
+    if force or stale or no_champ:
+        run_job("research", lambda: {"rows": sum(1 for r in run_research().values() if r["champion"])})
+    run_job("rule_health", rule_health)
+    run_job("drift", drift_report)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-news", action="store_true", help="skip the slow news scrape")
@@ -81,4 +97,5 @@ if __name__ == "__main__":
     phase4_mining()
     phase5_classification()
     phase6_novel()
+    phase7_research()
     log.info("Pipeline finished.")

@@ -5,18 +5,14 @@ import pandas as pd
 from src.acquisition.nse import build_calendar, session_closed
 from src.acquisition.quality import adjust_to_history, check_price_jumps, missing_days
 from src.acquisition.universe import members_on, sync_index
-from src.utils.db import execute, init_db, write_df
-
-
-def setup_module():
-    init_db()
+from src.utils.db import execute, write_df
 
 
 def teardown_function():
     execute("DELETE FROM universe_membership WHERE index_name = '_TEST'")
-    execute("DELETE FROM prices WHERE symbol LIKE '_T%'")
+    execute("DELETE FROM prices WHERE symbol IN ('_T1', '_T2', '_T3', '_TNIFTY')")
     execute("DELETE FROM global_indicators WHERE ticker = '_TNIFTY'")
-    execute("DELETE FROM corporate_actions WHERE symbol LIKE '_T%'")
+    execute("DELETE FROM corporate_actions WHERE symbol IN ('_T1', '_T2', '_T3', '_TNIFTY')")
 
 
 def test_calendar_holidays_weekends_and_special_sessions():

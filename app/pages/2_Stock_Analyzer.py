@@ -11,7 +11,7 @@ s = sig[sig.symbol == sym].iloc[0]
 
 k = st.columns(5)
 k[0].metric("Close", f"₹{s.close:,.2f}")
-k[1].metric("UP signal", s.signal, f"{s.p_up_pct:.0%} percentile", delta_color="off")
+k[1].metric("Beat-Nifty signal", s.signal, f"{s.p_up_pct:.0%} percentile", delta_color="off")
 k[2].metric("Rank today", f"{s.rank_today} / {meta['n']}")
 k[3].metric("RSI(14)", f"{s.rsi:.0f}")
 k[4].metric(

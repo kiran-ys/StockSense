@@ -104,6 +104,17 @@ classification:
   tree_max_depth: 6
   random_state: 42
 
+research:                      # Stage C
+  horizons: [1, 5, 20]           # trading days ahead
+  primary_horizon: 5             # used by live signals / alerts
+  min_train_months: 9            # walk-forward: first test month after this much history
+  embargo_days: 2                # extra gap after purging overlapping labels
+  min_ic_tstat: 2.0              # champion must have mean IC t-stat above this…
+  min_folds_positive: 0.6        # …and positive IC in at least 60% of months
+  drift_psi_warn: 0.2
+  drift_psi_alert: 0.3
+  rule_health_months: 6
+
 investor:
   brokerage_pct: 0.03
   min_signal_probability: 0.65
