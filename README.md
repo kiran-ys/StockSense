@@ -79,3 +79,21 @@ cp .env.example .env                  # local settings & secrets (never committe
 
 Core tables (prices, news, global_indicators, fundamentals, trades, portfolio, job_runs) are migrated
 with Alembic; derived tables (master, features, categorical, rules, predictions) are rebuilt by the pipeline.
+
+## Daily data (Stage B)
+
+```bash
+.venv/bin/python -m scripts.daily_update          # skips NSE holidays and runs only after 18:00 IST
+.venv/bin/python -m scripts.daily_update --force  # run anyway
+```
+
+| Piece | How it works |
+|---|---|
+| Trading calendar | NSE holiday API for the current year; earlier years derived from Nifty bars (incl. special sessions such as Budget day 1 Feb 2025) |
+| Universe | Nifty 50 from NSE, stored with membership dates (`universe_membership`) so backtests can use point-in-time members; watchlist kept too |
+| Prices | Incremental from Yahoo (5-day overlap, upserts); full re-download on a new split/dividend or a long gap; today's bar ignored until the session closes; gaps filled from NSE bhavcopy, rescaled onto the adjusted history |
+| News | Google News RSS: last 3 days per stock, 3-month backfill for new stocks; deduped on (symbol, headline) |
+| Data quality | Duplicates, impossible OHLC, holiday bars, missing days, freshness (errors stop the pipeline); zero volume, unexplained >20% jumps (warnings). Zero-volume/missing bars are repaired from bhavcopy; symbols with unexplained jumps are quarantined from analysis |
+| Symbol changes | `symbol_map` (TATAMOTORS→TMPV demerger, ZOMATO→ETERNAL rename) |
+
+Known limitation: index membership before the first collection date is unknown, so older history keeps some survivorship bias.
