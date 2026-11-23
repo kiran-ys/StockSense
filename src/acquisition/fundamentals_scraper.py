@@ -14,7 +14,7 @@ import pandas as pd
 import yfinance as yf
 
 from src.utils.db import write_df
-from src.utils.helpers import get_path, load_config, ticker
+from src.utils.helpers import get_path, ticker
 from src.utils.logger import get_logger
 
 log = get_logger(__name__)
@@ -25,7 +25,9 @@ def _pct(v):
 
 
 def collect_fundamentals(symbols: list[str] | None = None) -> pd.DataFrame:
-    symbols = symbols or load_config()["market"]["watchlist"]
+    from src.acquisition.prices_api import universe
+
+    symbols = symbols or universe()
     today = date.today().isoformat()
     rows = []
     for sym in symbols:

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from src.acquisition.nse import session_closed
 from src.acquisition.prices_api import fetch_ohlcv
 from src.utils.db import write_df
 from src.utils.helpers import load_config
@@ -22,7 +23,8 @@ def collect_global() -> pd.DataFrame:
     cfg = load_config()
     frames = []
     for tkr, name in cfg["global_indicators"].items():
-        df = fetch_ohlcv(tkr, cfg["market"]["history_period"], cfg["market"]["interval"])
+        df = fetch_ohlcv(tkr, period=cfg["market"]["history_period"], interval=cfg["market"]["interval"])
+        df = df[df.date.map(session_closed)]  # no still-forming bar for today
         if df.empty:
             log.error("No data for %s (%s)", tkr, name)
             continue

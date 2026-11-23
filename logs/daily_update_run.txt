@@ -1,0 +1,220 @@
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2026-11-23 12:29:39,756 | INFO    | src.utils.db | Database at head (sqlite): alembic_version, categorical, corporate_actions, dq_results, features, fundamentals, global_indicators, job_runs, master, news, portfolio, predictions, prices, rules, symbol_map, trades, trading_calendar, universe_membership
+2026-11-23 12:29:39,756 | INFO    | pipeline | === Phase 1: Data acquisition (Module 5) — incremental ===
+2026-11-23 12:29:40,665 | INFO    | src.acquisition.global_indicators | ^NSEI (nifty50): 493 rows
+2026-11-23 12:29:40,838 | INFO    | src.acquisition.global_indicators | ^INDIAVIX (india_vix): 490 rows
+2026-11-23 12:29:41,196 | INFO    | src.acquisition.global_indicators | ^GSPC (sp500): 501 rows
+2026-11-23 12:29:41,417 | INFO    | src.acquisition.global_indicators | ^IXIC (nasdaq): 501 rows
+2026-11-23 12:29:41,601 | INFO    | src.acquisition.global_indicators | INR=X (usd_inr): 515 rows
+2026-11-23 12:29:41,813 | INFO    | src.acquisition.global_indicators | CL=F (crude_oil): 501 rows
+2026-11-23 12:29:41,927 | INFO    | src.wrangling.storage | Saved global/global_indicators (3001 rows) as csv, json, h5
+2026-11-23 12:29:41,928 | INFO    | jobs | job global_indicators succeeded (rows=3001, attempts=1)
+2026-11-23 12:29:44,139 | INFO    | src.acquisition.nse | Trading calendar 2023-01-01 → 2027-01-22: 538 trading days, 16 official NSE holidays
+2026-11-23 12:29:44,140 | INFO    | jobs | job trading_calendar succeeded (rows=1483, attempts=1)
+2026-11-23 12:29:45,597 | INFO    | src.acquisition.universe | NIFTY50: 50 members, +0 added, -0 removed
+2026-11-23 12:29:45,599 | INFO    | src.acquisition.universe | WATCHLIST: 10 members, +0 added, -0 removed
+2026-11-23 12:29:45,601 | INFO    | jobs | job universe succeeded (rows=50, attempts=1)
+2026-11-23 12:29:46,394 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:46,957 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:48,017 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:50,126 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:50,984 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:51,586 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:52,164 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:53,014 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:53,813 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:54,613 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:55,087 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:55,828 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:56,524 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:57,105 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:57,789 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:58,149 | INFO    | src.acquisition.prices_api | ETERNAL: full download (no history) → 495 rows
+2026-11-23 12:29:58,154 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:58,159 | INFO    | src.acquisition.prices_api | Dropped 1 bars on non-trading days: ['2026-01-15']
+2026-11-23 12:29:58,794 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:29:59,505 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:00,184 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:00,804 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:01,480 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:02,268 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:02,913 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:03,621 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:04,531 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:05,268 | INFO    | src.acquisition.prices_api | ITC: full download (no history) → 495 rows
+2026-11-23 12:30:05,273 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:05,277 | INFO    | src.acquisition.prices_api | Dropped 1 bars on non-trading days: ['2026-01-15']
+2026-11-23 12:30:05,641 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:06,359 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:07,037 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:07,724 | INFO    | src.acquisition.prices_api | LT: full download (no history) → 495 rows
+2026-11-23 12:30:07,734 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:07,813 | INFO    | src.acquisition.prices_api | Dropped 1 bars on non-trading days: ['2026-01-15']
+2026-11-23 12:30:08,553 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:09,250 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:09,719 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:10,293 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:11,165 | INFO    | src.acquisition.prices_api | NTPC: full download (no history) → 495 rows
+2026-11-23 12:30:11,170 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:11,174 | INFO    | src.acquisition.prices_api | Dropped 1 bars on non-trading days: ['2026-01-15']
+2026-11-23 12:30:11,773 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:12,453 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:13,274 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:13,844 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:14,580 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:15,270 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:15,993 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:16,640 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:17,341 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:17,985 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:18,776 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:19,383 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:20,255 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:20,955 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:21,428 | INFO    | src.acquisition.prices_api | Skipped 1 partial bar(s) for ['2026-11-23'] (session not closed yet)
+2026-11-23 12:30:21,586 | INFO    | src.wrangling.storage | Saved prices/prices_all (24650 rows) as csv, json, h5
+2026-11-23 12:30:21,587 | INFO    | src.acquisition.prices_api | Prices: 2202 rows written this run; table now 24650 rows, 50 symbols, latest 2026-11-20
+2026-11-23 12:30:21,587 | INFO    | jobs | job prices succeeded (rows=24650, attempts=1)
+2026-11-23 12:30:27,213 | INFO    | src.acquisition.fundamentals_scraper | Fundamentals for 10 stocks saved to fundamentals_2026-11-23.xlsx (read back 10 rows)
+2026-11-23 12:30:27,214 | INFO    | jobs | job fundamentals succeeded (rows=10, attempts=1)
+2026-11-23 12:31:07,739 | INFO    | src.acquisition.news_scraper | ETERNAL: backfilling 3 months of news
+2026-11-23 12:31:13,829 | WARNING | src.acquisition.news_scraper | RSS attempt 1/3 failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Eternal%22+share+after%3A2026-11-01+before%3A2026-12-01&hl=en-IN&gl=IN&ceid=IN:en
+2026-11-23 12:31:20,119 | WARNING | src.acquisition.news_scraper | RSS attempt 1/3 failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Grasim+Industries%22+share+when%3A3d&hl=en-IN&gl=IN&ceid=IN:en
+2026-11-23 12:31:44,831 | WARNING | src.acquisition.news_scraper | RSS attempt 1/3 failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Infosys%22+share+when%3A3d&hl=en-IN&gl=IN&ceid=IN:en
+2026-11-23 12:32:09,603 | WARNING | src.acquisition.news_scraper | RSS attempt 1/3 failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Max+Healthcare+Institute%22+share+when%3A3d&hl=en-IN&gl=IN&ceid=IN:en
+2026-11-23 12:33:02,446 | INFO    | src.acquisition.news_scraper | News: +736 new headlines (8795 total) for 50 symbols; top sources fetched: [('Livemint', 192), ('Upstox', 125), ('The Economic Times', 90), ('Business Today', 80), ('Univest', 76)]
+2026-11-23 12:33:02,452 | INFO    | jobs | job news succeeded (rows=736, attempts=1)
+2026-11-23 12:33:07,090 | INFO    | src.acquisition.quality | repair: 4 bars replaced/filled from bhavcopy (6 targeted)
+2026-11-23 12:33:07,154 | INFO    | src.acquisition.quality | DQ duplicates           PASS  
+2026-11-23 12:33:07,154 | INFO    | src.acquisition.quality | DQ ohlc_sane            PASS  
+2026-11-23 12:33:07,154 | INFO    | src.acquisition.quality | DQ non_trading_bars     PASS  
+2026-11-23 12:33:07,154 | WARNING | src.acquisition.quality | DQ zero_volume          FAIL (2) zero-volume bars on dates ['2025-03-18']
+2026-11-23 12:33:07,154 | INFO    | src.acquisition.quality | DQ missing_recent_days  PASS  
+2026-11-23 12:33:07,154 | INFO    | src.acquisition.quality | DQ freshness            PASS  
+2026-11-23 12:33:07,154 | WARNING | src.acquisition.quality | DQ price_jumps          FAIL (1) moves > 20% without a corporate action: [['TRENT', '2026-01-01', 33.0]]
+2026-11-23 12:33:07,154 | INFO    | src.acquisition.quality | DQ news_flow            PASS  1327 headlines in the last 4 days
+2026-11-23 12:33:07,154 | WARNING | src.acquisition.quality | DQ quarantine           FAIL (1) excluded from analysis: unexplained price jump (vendor data?)
+2026-11-23 12:33:07,154 | INFO    | jobs | job data_quality succeeded (rows=9, attempts=1)
+2026-11-23 12:33:07,155 | INFO    | pipeline | === Phase 2: Data wrangling (Module 4) ===
+2026-11-23 12:33:07,179 | INFO    | src.wrangling.loaders | Loaded prices from sql: 24650 rows × 8 cols
+2026-11-23 12:33:07,196 | INFO    | src.wrangling.loaders | Loaded news from sql: 8795 rows × 9 cols
+2026-11-23 12:33:07,199 | INFO    | src.wrangling.loaders | Loaded global_indicators from sql: 3010 rows × 4 cols
+2026-11-23 12:33:07,253 | INFO    | src.wrangling.merger | Master DataFrame: 24650 rows × 16 cols, 50 stocks, 13.0% days with news
+2026-11-23 12:33:13,862 | INFO    | src.wrangling.merger | Saved master to processed/master.csv, master.h5 and DB table 'master'
+2026-11-23 12:33:13,863 | INFO    | jobs | job master succeeded (rows=24650, attempts=1)
+2026-11-23 12:33:13,863 | INFO    | pipeline | === Phase 3: Preprocessing (Module 1) ===
+2026-11-23 12:33:13,889 | INFO    | src.wrangling.loaders | Loaded prices from sql: 24650 rows × 8 cols
+2026-11-23 12:33:13,891 | INFO    | src.preprocessing.cleaning | Price cleaning: {'input': 24650, 'duplicates': 0, 'invalid_rows': 2, 'output': 24648}
+2026-11-23 12:33:13,892 | WARNING | src.preprocessing.features | Excluding quarantined symbols from analysis: ['TRENT']
+2026-11-23 12:33:13,913 | INFO    | src.wrangling.loaders | Loaded news from sql: 8795 rows × 9 cols
+/Users/kiranys/Library/Application Support/Claude/scratch-workspaces/ce9093aa-702d-431a-9158-0ef57da3cfba/8cc62813-ad6e-401f-b05d-042511cd87d8/scratch-2026-11-22-0d1ec6/StockSense/src/preprocessing/cleaning.py:50: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  df = df[~df["headline"].str.contains(_NOISE_RE)]
+2026-11-23 12:33:13,995 | INFO    | src.preprocessing.cleaning | News cleaning: {'input': 8795, 'non_english': 35, 'templated_noise': 413, 'too_short': 16, 'near_duplicates': 6, 'output': 8325}
+/Users/kiranys/Library/Application Support/Claude/scratch-workspaces/ce9093aa-702d-431a-9158-0ef57da3cfba/8cc62813-ad6e-401f-b05d-042511cd87d8/scratch-2026-11-22-0d1ec6/StockSense/.venv/lib/python3.14/site-packages/vaderSentiment/vaderSentiment.py:201: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+  with codecs.open(lexicon_full_filepath, encoding='utf-8') as f:
+/Users/kiranys/Library/Application Support/Claude/scratch-workspaces/ce9093aa-702d-431a-9158-0ef57da3cfba/8cc62813-ad6e-401f-b05d-042511cd87d8/scratch-2026-11-22-0d1ec6/StockSense/.venv/lib/python3.14/site-packages/vaderSentiment/vaderSentiment.py:206: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+  with codecs.open(emoji_full_filepath, encoding='utf-8') as f:
+2026-11-23 12:33:14,175 | INFO    | src.preprocessing.sentiment | Scored 8325 headlines: mean 0.197, 57% positive, 18% negative
+2026-11-23 12:33:16,488 | INFO    | src.novel.news_surprise | Surprise scored for 8325 headlines: mean 0.92, 0% are near-echoes (surprise < 0.3)
+2026-11-23 12:33:16,666 | INFO    | src.wrangling.loaders | Loaded global_indicators from sql: 3010 rows × 4 cols
+2026-11-23 12:33:16,674 | INFO    | src.preprocessing.features | Missing values before handling:
+                 missing    pct
+sent_mean          21072  87.24
+sent_min           21072  87.24
+sent_max           21072  87.24
+sent_pos_share     21072  87.24
+sent_neg_share     21072  87.24
+surprise_mean      21072  87.24
+surprise_max       21072  87.24
+sent_x_surprise    21072  87.24
+coverage           21072  87.24
+2026-11-23 12:33:16,721 | INFO    | src.preprocessing.missing_data | Dropped 980 incomplete rows (indicator warm-up / no next-day label)
+2026-11-23 12:33:16,721 | INFO    | src.preprocessing.features | Feature table: 23175 rows × 28 features. Labels: {'FLAT': 13084, 'UP': 5187, 'DOWN': 4904}
+2026-11-23 12:33:17,271 | INFO    | src.preprocessing.features | Saved features.csv/.h5, latest.csv and DB table 'features'
+2026-11-23 12:33:17,271 | INFO    | jobs | job features succeeded (rows=23175, attempts=1)
+2026-11-23 12:33:17,547 | INFO    | src.preprocessing.discretize | Itemsets: 23175 transactions × 50 items (avg 16.0 items/day)
+2026-11-23 12:33:17,548 | INFO    | jobs | job itemsets succeeded (rows=23175, attempts=1)
+2026-11-23 12:33:18,495 | INFO    | src.preprocessing.feature_selection | Redundant: ['ma5_ma20', 'nasdaq_ret_prev', 'sent_max', 'surprise_mean', 'surprise_max', 'sent_x_surprise'] | PCA 90%: 13 comps | Selected top 15: ['vix_level', 'volatility_10d', 'range_pct', 'gap_pct', 'vix_chg', 'nifty_ret', 'sp500_ret_prev', 'close_ma5', 'close_ma20', 'ret_1d', 'usdinr_ret', 'ret_5d', 'crude_ret_prev', 'vol_ratio', 'rsi14']
+2026-11-23 12:33:18,495 | INFO    | jobs | job feature_selection succeeded (rows=None, attempts=1)
+2026-11-23 12:33:18,495 | INFO    | pipeline | === Phase 4: Association rule mining (Module 2) ===
+2026-11-23 12:33:18,736 | INFO    | src.mining.rules | Transactions: train 18520, test 4655, items 50
+2026-11-23 12:33:19,381 | INFO    | src.mining.fpgrowth_miner | support=0.200: 800 itemsets | Apriori 0.010s | FP-Growth 0.186s
+2026-11-23 12:33:20,888 | INFO    | src.mining.fpgrowth_miner | support=0.100: 3850 itemsets | Apriori 0.045s | FP-Growth 0.399s
+2026-11-23 12:33:24,618 | INFO    | src.mining.fpgrowth_miner | support=0.050: 11705 itemsets | Apriori 0.140s | FP-Growth 0.868s
+2026-11-23 12:33:31,581 | INFO    | src.mining.fpgrowth_miner | support=0.030: 22249 itemsets | Apriori 0.577s | FP-Growth 1.507s
+2026-11-23 12:33:42,690 | INFO    | src.mining.fpgrowth_miner | support=0.020: 33578 itemsets | Apriori 1.294s | FP-Growth 2.191s
+2026-11-23 12:34:01,655 | INFO    | src.mining.fpgrowth_miner | support=0.010: 56878 itemsets | Apriori 2.333s | FP-Growth 3.753s
+2026-11-23 12:34:03,355 | INFO    | src.mining.rules | Itemsets @0.05: 11705 frequent, 10409 closed, 7744 maximal
+2026-11-23 12:34:05,220 | INFO    | src.mining.itemset_compact | Partition algorithm: {'partitions': 4, 'local_frequent': [12021, 11587, 12020, 11076], 'global_candidates': 13389, 'global_frequent': 11705}
+2026-11-23 12:34:11,007 | INFO    | src.mining.rules | Prediction rules: 617 after pruning
+status   failed  validated
+outcome                   
+DOWN        117         94
+FLAT          0          2
+UP          127        277
+2026-11-23 12:34:11,009 | INFO    | jobs | job rule_mining succeeded (rows=617, attempts=1)
+2026-11-23 12:34:11,009 | INFO    | pipeline | === Phase 5: Classification (Module 3) ===
+2026-11-23 12:34:11,107 | INFO    | src.classification.evaluate | Train 18520 rows (2024-12-20→2026-07-03), test 4655 rows (2026-07-06→2026-11-19), 15 features
+2026-11-23 12:34:16,334 | INFO    | src.classification.evaluate | UP-signal evaluation (top 20% confident days):
+                   model  roc_auc  signal_days  precision_UP  base_rate_UP   lift  avg_next_ret_signal_%  avg_next_ret_all_%
+Decision Tree (gini, d4)   0.5690         1924        0.2713        0.2219 1.2226                 0.1687              0.0403
+  Naive Bayes (Gaussian)   0.5173          931        0.2718        0.2219 1.2246                 0.2431              0.0403
+              KNN (k=25)   0.5077          931        0.2309        0.2219 1.0407                 0.1321              0.0403
+2026-11-23 12:34:17,447 | INFO    | src.classification.evaluate | Model comparison (test period):
+                    model  accuracy  macro_f1  precision_UP  precision_DOWN  confident_calls  confident_precision
+       Baseline: majority    0.5573    0.2386        0.0000          0.0000                0                  NaN
+         Baseline: random    0.4191    0.3365        0.2036          0.2435             1972               0.2231
+     Decision Tree (gini)    0.4221    0.3628        0.2517          0.2556                0                  NaN
+  Decision Tree (entropy)    0.4221    0.3628        0.2517          0.2556                0                  NaN
+   Naive Bayes (Gaussian)    0.5115    0.3331        0.2985          0.2249              514               0.2665
+Naive Bayes (Categorical)    0.5134    0.3172        0.2760          0.1813               22               0.1818
+                KNN (k=5)    0.4623    0.3253        0.2439          0.2036              609               0.1970
+2026-11-23 12:34:17,448 | INFO    | jobs | job classification succeeded (rows=7, attempts=1)
+2026-11-23 12:34:17,448 | INFO    | pipeline | === Phase 6: Novel features (News Surprise, Deja Vu, Mirror Mode) ===
+2026-11-23 12:34:17,732 | INFO    | src.novel.news_surprise | Coverage vs move:
+                 days  abs_ret_today  abs_next_ret  vol_ratio
+coverage_bucket                                              
+Single           2735          1.307         1.219      0.957
+Some              231          2.112         1.331      1.221
+Heavy              29          1.177         1.711      1.079
+2026-11-23 12:34:17,733 | INFO    | src.novel.news_surprise | Surprise vs move:
+                 days  abs_ret_today  abs_next_ret  vol_ratio
+surprise_bucket                                              
+Old story         999          1.507         1.287      1.022
+Mixed             998          1.365         1.279      0.962
+New story         998          1.230         1.130      0.942
+UP AUC:
+           features  up_roc_auc
+0  without surprise      0.5483
+1     with surprise      0.5173
+Correlation:
+           feature  corr_with_today_return  corr_with_next_return
+0        sent_mean                  0.2401                 0.0321
+1  sent_x_surprise                  0.2407                 0.0330
+2026-11-23 12:34:17,736 | INFO    | jobs | job news_surprise_eval succeeded (rows=3, attempts=1)
+2026-11-23 12:34:25,315 | INFO    | src.novel.deja_vu | Déjà Vu evaluation:
+                                    0
+k                             20.0000
+test_days                   4655.0000
+up_roc_auc                     0.5365
+down_roc_auc                   0.5091
+top20_up_precision             0.2498
+base_up                        0.2219
+top20_avg_next_ret             0.1845
+all_avg_next_ret               0.0403
+corr_twin_median_vs_actual     0.0126
+         actual_up_rate  avg_next_ret
+bucket                               
+Q1 low            0.175        -0.070
+Q2                0.203        -0.111
+Q3                0.241         0.067
+Q4                0.222         0.074
+Q5 high           0.269         0.243
+2026-11-23 12:34:25,321 | INFO    | src.novel.deja_vu | Example: ULTRACEMCO on 2026-11-19 resembles 20 past days (e.g. APOLLOHOSP 2025-04-02, HDFCLIFE 2025-05-21, HDFCLIFE 2025-04-02). Next day: 3 rose, 14 flat, 3 fell. Median -0.40%.
+2026-11-23 12:34:25,322 | INFO    | jobs | job deja_vu_eval succeeded (rows=1, attempts=1)
+2026-11-23 12:34:25,437 | INFO    | src.novel.mirror_mode | Mirror Mode: 157 decisive trades, win rate 53%, 51 habit rules
+2026-11-23 12:34:25,438 | INFO    | jobs | job mirror_mode succeeded (rows=51, attempts=1)
+2026-11-23 12:34:27,386 | INFO    | backup | Backup written: stocksense_20261123_123425.db.gz (11.5 MB)
+2026-11-23 12:34:27,387 | INFO    | jobs | job backup succeeded (rows=None, attempts=1)
+2026-11-23 12:34:27,387 | INFO    | daily_update | Daily update complete for 2026-11-23

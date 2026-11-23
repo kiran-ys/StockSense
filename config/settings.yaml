@@ -14,6 +14,8 @@ paths:
   logs: logs
 
 market:
+  # Analysis universe = index members (point-in-time, from universe_membership) ∪ watchlist
+  universe_indices: [NIFTY50]
   suffix: ".NS"                 # NSE; ".BO" for BSE, "" for US
   history_period: "2y"
   interval: "1d"
@@ -36,6 +38,21 @@ global_indicators:
   "^IXIC": nasdaq
   "INR=X": usd_inr
   "CL=F": crude_oil
+
+nse:
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+  index_lists:
+    NIFTY50: "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv"
+    NIFTY100: "https://nsearchives.nseindia.com/content/indices/ind_nifty100list.csv"
+  bhavcopy_url: "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{yyyymmdd}_F_0000.csv.zip"
+  holiday_api: "https://www.nseindia.com/api/holiday-master?type=trading"
+  request_delay_sec: 1
+
+ingest:
+  max_gap_days_incremental: 10     # bigger gap → full re-download of that symbol
+  news_lookback_days: 3            # daily news window (overlap is deduped)
+  news_backfill_months: 3          # history scraped once for newly added symbols
+  price_jump_pct: 20               # |daily move| above this must be explained by a corporate action
 
 news:
   rss_template: "https://news.google.com/rss/search?q={query}&hl=en-IN&gl=IN&ceid=IN:en"

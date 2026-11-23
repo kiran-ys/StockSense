@@ -102,6 +102,12 @@ def add_global_features(df: pd.DataFrame) -> pd.DataFrame:
 def build_features(save: bool = True) -> pd.DataFrame:
     cfg = load_config()
     prices, _ = clean_prices(load_table("prices"))
+    from src.acquisition.quality import quarantined_symbols
+
+    q = quarantined_symbols()
+    if q:
+        log.warning("Excluding quarantined symbols from analysis: %s", q)
+        prices = prices[~prices.symbol.isin(q)]
     news_raw = load_table("news")
     news, _ = clean_news(news_raw)
     news = score_news(news)

@@ -113,5 +113,75 @@ def collect_news(symbols: list[str] | None = None, months: int | None = None) ->
     return news
 
 
+def company_query(symbol: str) -> str:
+    """Search name for a symbol: config override, else NSE company name without 'Ltd.'."""
+    names = load_config()["news"]["company_names"]
+    if symbol in names:
+        return names[symbol]
+    from src.utils.db import read_sql
+
+    r = read_sql(
+        "SELECT company FROM universe_membership WHERE symbol = :s AND company IS NOT NULL LIMIT 1", {"s": symbol}
+    )
+    if r.empty:
+        return symbol
+    import re
+
+    return re.sub(r"\s+(Ltd\.?|Limited)$", "", r.company[0]).strip()
+
+
+def update_news(symbols: list[str] | None = None) -> pd.DataFrame:
+    """Stage B.3 — incremental news.
+
+    • Symbol with no stored news → backfill `ingest.news_backfill_months` month windows.
+    • Otherwise one query for the last `ingest.news_lookback_days` days (`when:Nd`).
+    New rows only: (symbol, headline) is unique, so overlaps are ignored by the upsert.
+    """
+    from src.acquisition.prices_api import universe
+    from src.utils.db import read_sql
+
+    cfg = load_config()
+    ncfg, icfg = cfg["news"], cfg["ingest"]
+    symbols = symbols or universe()
+    have = set(read_sql("SELECT DISTINCT symbol FROM news").symbol)
+    before = int(read_sql("SELECT COUNT(*) n FROM news").n[0])
+    per_source: dict[str, int] = {}
+    for sym in symbols:
+        name = company_query(sym)
+        if sym in have:
+            queries = [f'"{name}" share when:{icfg["news_lookback_days"]}d']
+        else:
+            queries = [f'"{name}" share after:{a} before:{b}' for a, b in month_windows(icfg["news_backfill_months"])]
+            log.info("%s: backfilling %d months of news", sym, len(queries))
+        frames = []
+        for q in queries:
+            xml = fetch_rss(ncfg["rss_template"].format(query=quote_plus(q)), ncfg["user_agent"])
+            if xml:
+                frames.append(parse_rss(xml, sym))
+            time.sleep(ncfg["request_delay_sec"])
+        if frames:
+            df = (
+                pd.concat(frames)
+                .dropna(subset=["headline"])
+                .loc[lambda d: d.headline.str.len() > 15]
+                .drop_duplicates(subset=["symbol", "headline"])
+            )
+            write_df(df, "news")
+            for src, n in df.source.value_counts().items():
+                per_source[src] = per_source.get(src, 0) + int(n)
+    after = int(read_sql("SELECT COUNT(*) n FROM news").n[0])
+    top = sorted(per_source.items(), key=lambda kv: -kv[1])[:5]
+    log.info(
+        "News: +%d new headlines (%d total) for %d symbols; top sources fetched: %s",
+        after - before,
+        after,
+        len(symbols),
+        top,
+    )
+    return read_sql("SELECT * FROM news WHERE id > (SELECT COALESCE(MAX(id), 0) - :n FROM news)", {"n": after - before})
+
+
 if __name__ == "__main__":
-    collect_news()
+    import sys
+
+    update_news() if "--incremental" in sys.argv else collect_news()

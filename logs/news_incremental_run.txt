@@ -1,0 +1,46 @@
+2026-11-23 12:22:43,192 | INFO    | __main__ | ADANIENT: backfilling 3 months of news
+2026-11-23 12:22:51,822 | INFO    | __main__ | ADANIPORTS: backfilling 3 months of news
+2026-11-23 12:23:00,199 | INFO    | __main__ | APOLLOHOSP: backfilling 3 months of news
+2026-11-23 12:23:08,372 | INFO    | __main__ | ASIANPAINT: backfilling 3 months of news
+2026-11-23 12:23:16,335 | INFO    | __main__ | AXISBANK: backfilling 3 months of news
+2026-11-23 12:23:17,232 | WARNING | __main__ | RSS attempt 1/3 failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Axis+Bank%22+share+after%3A2026-09-01+before%3A2026-10-01&hl=en-IN&gl=IN&ceid=IN:en
+2026-11-23 12:23:20,825 | WARNING | __main__ | RSS attempt 2/3 failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Axis+Bank%22+share+after%3A2026-09-01+before%3A2026-10-01&hl=en-IN&gl=IN&ceid=IN:en
+2026-11-23 12:23:35,165 | INFO    | __main__ | BAJAJ-AUTO: backfilling 3 months of news
+2026-11-23 12:23:43,634 | INFO    | __main__ | BAJAJFINSV: backfilling 3 months of news
+2026-11-23 12:23:51,715 | INFO    | __main__ | BAJFINANCE: backfilling 3 months of news
+2026-11-23 12:24:00,030 | INFO    | __main__ | BEL: backfilling 3 months of news
+2026-11-23 12:24:11,407 | INFO    | __main__ | BSE: backfilling 3 months of news
+2026-11-23 12:24:19,623 | INFO    | __main__ | CIPLA: backfilling 3 months of news
+2026-11-23 12:24:27,675 | INFO    | __main__ | COALINDIA: backfilling 3 months of news
+2026-11-23 12:24:36,054 | INFO    | __main__ | DRREDDY: backfilling 3 months of news
+2026-11-23 12:24:44,138 | INFO    | __main__ | EICHERMOT: backfilling 3 months of news
+2026-11-23 12:24:52,667 | INFO    | __main__ | ETERNAL: backfilling 3 months of news
+2026-11-23 12:25:00,935 | INFO    | __main__ | GRASIM: backfilling 3 months of news
+2026-11-23 12:25:09,639 | INFO    | __main__ | HCLTECH: backfilling 3 months of news
+2026-11-23 12:25:42,904 | INFO    | __main__ | HDFCLIFE: backfilling 3 months of news
+2026-11-23 12:25:50,843 | INFO    | __main__ | HINDALCO: backfilling 3 months of news
+2026-11-23 12:25:58,954 | INFO    | __main__ | HINDUNILVR: backfilling 3 months of news
+2026-11-23 12:26:09,918 | INFO    | __main__ | INDIGO: backfilling 3 months of news
+2026-11-23 12:26:20,456 | INFO    | __main__ | ITC: backfilling 3 months of news
+2026-11-23 12:26:28,509 | INFO    | __main__ | JIOFIN: backfilling 3 months of news
+2026-11-23 12:26:36,951 | INFO    | __main__ | JSWSTEEL: backfilling 3 months of news
+2026-11-23 12:26:44,934 | INFO    | __main__ | KOTAKBANK: backfilling 3 months of news
+2026-11-23 12:26:52,885 | INFO    | __main__ | LT: backfilling 3 months of news
+2026-11-23 12:27:00,890 | INFO    | __main__ | M&M: backfilling 3 months of news
+2026-11-23 12:27:09,070 | INFO    | __main__ | MARUTI: backfilling 3 months of news
+2026-11-23 12:27:18,630 | INFO    | __main__ | MAXHEALTH: backfilling 3 months of news
+2026-11-23 12:27:21,799 | WARNING | __main__ | RSS attempt 1/3 failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Max+Healthcare+Institute%22+share+after%3A2026-10-01+before%3A2026-11-01&hl=en-IN&gl=IN&ceid=IN:en
+2026-11-23 12:27:26,167 | WARNING | __main__ | RSS attempt 2/3 failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Max+Healthcare+Institute%22+share+after%3A2026-10-01+before%3A2026-11-01&hl=en-IN&gl=IN&ceid=IN:en
+2026-11-23 12:27:37,689 | INFO    | __main__ | NESTLEIND: backfilling 3 months of news
+2026-11-23 12:27:46,115 | INFO    | __main__ | NTPC: backfilling 3 months of news
+2026-11-23 12:27:54,347 | INFO    | __main__ | ONGC: backfilling 3 months of news
+2026-11-23 12:28:03,361 | INFO    | __main__ | POWERGRID: backfilling 3 months of news
+2026-11-23 12:28:14,136 | INFO    | __main__ | SBILIFE: backfilling 3 months of news
+2026-11-23 12:28:25,146 | INFO    | __main__ | SHRIRAMFIN: backfilling 3 months of news
+2026-11-23 12:28:35,765 | INFO    | __main__ | TATACONSUM: backfilling 3 months of news
+2026-11-23 12:28:44,212 | INFO    | __main__ | TATASTEEL: backfilling 3 months of news
+2026-11-23 12:28:55,093 | INFO    | __main__ | TECHM: backfilling 3 months of news
+2026-11-23 12:29:03,208 | INFO    | __main__ | TITAN: backfilling 3 months of news
+2026-11-23 12:29:14,703 | INFO    | __main__ | TRENT: backfilling 3 months of news
+2026-11-23 12:29:22,971 | INFO    | __main__ | ULTRACEMCO: backfilling 3 months of news
+2026-11-23 12:29:31,264 | INFO    | __main__ | News: +3478 new headlines (8059 total) for 50 symbols; top sources fetched: [('Livemint', 382), ('Univest', 290), ('Business Standard', 248), ('Upstox', 219), ('The Economic Times', 215)]

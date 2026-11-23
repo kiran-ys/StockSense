@@ -25,6 +25,7 @@ prices = Table(
     Column("low", Float),
     Column("close", Float),
     Column("volume", Float),
+    Column("source", String(16), server_default="yfinance"),  # yfinance / bhavcopy
 )
 
 news = Table(
@@ -97,6 +98,60 @@ job_runs = Table(
     Column("rows", Integer),
     Column("attempts", Integer, server_default="1"),
     Column("error", Text),
+)
+
+# ---- Stage B: reliable daily data -------------------------------------------------------
+trading_calendar = Table(
+    "trading_calendar",
+    metadata,
+    Column("date", String(10), primary_key=True),
+    Column("is_trading", Integer, nullable=False),  # 1 trading day, 0 holiday/weekend
+    Column("description", String(200)),
+    Column("source", String(32)),  # nse_holiday_api / weekend / derived
+)
+
+universe_membership = Table(
+    "universe_membership",
+    metadata,
+    Column("index_name", String(32), primary_key=True),  # NIFTY50, WATCHLIST …
+    Column("symbol", String(32), primary_key=True),
+    Column("from_date", String(10), primary_key=True),  # first date seen as a member
+    Column("to_date", String(10)),  # NULL = still a member
+    Column("company", String(200)),
+    Column("industry", String(100)),
+    Column("isin", String(16)),
+)
+
+corporate_actions = Table(
+    "corporate_actions",
+    metadata,
+    Column("symbol", String(32), primary_key=True),
+    Column("date", String(10), primary_key=True),
+    Column("action", String(16), primary_key=True),  # dividend / split
+    Column("value", Float),
+    Column("detected_on", String(10)),
+)
+
+symbol_map = Table(
+    "symbol_map",
+    metadata,
+    Column("old_symbol", String(32), primary_key=True),
+    Column("new_symbol", String(32), nullable=False),
+    Column("effective_date", String(10)),
+    Column("note", Text),
+)
+
+dq_results = Table(
+    "dq_results",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("run_at", DateTime(timezone=True), server_default=func.now(), nullable=False),
+    Column("check_name", String(64), nullable=False),
+    Column("table_name", String(64)),
+    Column("severity", String(8), nullable=False),  # error blocks downstream; warn only logs
+    Column("status", String(8), nullable=False),  # pass / fail
+    Column("n_issues", Integer),
+    Column("detail", Text),
 )
 
 CORE_TABLES = [t.name for t in metadata.sorted_tables]

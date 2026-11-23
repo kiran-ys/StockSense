@@ -6,8 +6,11 @@ import argparse
 
 from src.acquisition.fundamentals_scraper import collect_fundamentals
 from src.acquisition.global_indicators import collect_global
-from src.acquisition.news_scraper import collect_news
+from src.acquisition.news_scraper import update_news
+from src.acquisition.nse import update_calendar
 from src.acquisition.prices_api import collect_prices
+from src.acquisition.quality import run_gates
+from src.acquisition.universe import update_universe
 from src.classification.evaluate import run_classification
 from src.mining.rules import run_mining
 from src.novel.deja_vu import evaluate_deja_vu
@@ -25,12 +28,15 @@ log = get_logger("pipeline")
 
 
 def phase1_acquisition(skip_news: bool = False) -> None:
-    log.info("=== Phase 1: Data acquisition (Module 5) ===")
-    run_job("prices", collect_prices, retries=2)
+    log.info("=== Phase 1: Data acquisition (Module 5) — incremental ===")
     run_job("global_indicators", collect_global, retries=2)
+    run_job("trading_calendar", update_calendar, retries=2)
+    run_job("universe", update_universe, retries=2)
+    run_job("prices", collect_prices, retries=2)
     run_job("fundamentals", collect_fundamentals, retries=2)
     if not skip_news:
-        run_job("news", collect_news, retries=1)
+        run_job("news", update_news, retries=1)
+    run_job("data_quality", run_gates)  # raises → later phases never run on bad data
 
 
 def phase2_wrangling() -> None:

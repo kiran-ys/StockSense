@@ -1,3 +1,3 @@
 features,up_roc_auc
-without surprise,0.5948
-with surprise,0.5903
+without surprise,0.5483
+with surprise,0.5173
