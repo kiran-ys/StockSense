@@ -1,6 +1,7 @@
 """Phase 0 checks: config loads, DB schema exists, read/write round-trip works."""
 
 import pandas as pd
+import pytest
 
 from src.utils.db import init_db, read_sql, write_df
 from src.utils.helpers import load_config, ticker
@@ -18,10 +19,12 @@ def test_ticker_suffix():
     assert ticker("TCS") == "TCS.NS"
 
 
+@pytest.mark.integration
 def test_schema_created():
     assert EXPECTED.issubset(set(init_db()))
 
 
+@pytest.mark.integration
 def test_round_trip():
     init_db()
     df = pd.DataFrame(

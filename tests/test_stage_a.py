@@ -5,19 +5,15 @@ import pandas as pd
 import pytest
 
 from src.db.models import CORE_TABLES
-from src.utils.db import _qmark_to_named, execute, get_engine, init_db, list_tables, read_sql, write_df
+from src.utils.db import _qmark_to_named, execute, get_engine, list_tables, read_sql, write_df
 from src.utils.jobs import last_success, run_job
 from src.utils.settings import get_settings
 
 
-def setup_module():
-    init_db()
-
-
 def teardown_function():
-    execute("DELETE FROM prices WHERE symbol LIKE '_T%'")
-    execute("DELETE FROM news WHERE symbol LIKE '_T%'")
-    execute("DELETE FROM job_runs WHERE job LIKE '_test%'")
+    execute("DELETE FROM prices WHERE symbol IN ('_T1', '_T2', '_T3', '_TNIFTY')")
+    execute("DELETE FROM news WHERE symbol IN ('_T1', '_T2', '_T3', '_TNIFTY')")
+    execute("DELETE FROM job_runs WHERE job IN ('_test_ok', '_test_fail', '_test_recover')")
 
 
 def test_migrations_create_core_tables():

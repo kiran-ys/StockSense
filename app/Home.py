@@ -13,15 +13,24 @@ sig, meta, _ = c.signals()
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("Data as of", pd.Timestamp(meta["date"]).strftime("%d %b"))
 k2.metric("Stocks tracked", meta["n"])
-k3.metric("UP signals (top 20%)", f"{meta['breadth']} / {meta['n']}")
-k4.metric("Historical UP base rate", f"{meta['base_up']:.0%}")
+ch = meta.get("champion")
+k3.metric("Flagged (champion top 20%)", f"{meta['breadth']} / {meta['n']}")
+SHORT = {"naive_bayes": "NB", "decision_tree": "Tree", "knn": "KNN"}
+k4.metric(
+    "Champion",
+    f"{SHORT.get(ch['name'], ch['name'])} · {ch['horizon']}d" if ch else "none",
+    help=f"{ch['name']} v{ch['version']}" if ch else None,
+)
 
-if meta["breadth"] >= 6:
-    st.info(
-        f"**Market-wide signal:** {meta['breadth']} of {meta['n']} stocks are flagged together. "
-        "The model is driven mostly by market conditions (VIX, Nifty, US markets), so treat this as a "
-        "market-level call, not a stock-specific one. Use *Rank today* to compare stocks."
+if ch:
+    st.caption(
+        f"Signals rank stocks by their calibrated chance of **beating the Nifty 50 over the next {ch['horizon']} "
+        f"trading day(s)**. Champion chosen by purged walk-forward testing: mean IC {ch['ic']:.3f}, "
+        f"t-stat {ch['ic_tstat']:.1f}, calibration error {ch['ece']:.1%}. A small, real edge — not a forecast. "
+        "No model passed the gates for 5- or 20-day horizons, so none is shown."
     )
+else:
+    st.warning("No model currently passes the walk-forward gates, so no probabilities are shown.")
 
 st.subheader("Today's signals")
 view = sig[
@@ -30,6 +39,7 @@ view = sig[
         "symbol",
         "close",
         "signal",
+        "p_up",
         "p_up_pct",
         "up_rules",
         "down_rules",
@@ -42,7 +52,8 @@ view = sig[
 ].rename(
     columns={
         "rank_today": "Rank today",
-        "p_up_pct": "UP percentile",
+        "p_up": "P(beats Nifty)",
+        "p_up_pct": "Score percentile",
         "up_rules": "UP rules",
         "down_rules": "DOWN rules",
         "twin_up": "Twins ↑",
@@ -56,28 +67,30 @@ st.dataframe(
     hide_index=True,
     use_container_width=True,
     column_config={
-        "UP percentile": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
+        "P(beats Nifty)": st.column_config.NumberColumn(format="percent"),
+        "Score percentile": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
         "close": st.column_config.NumberColumn("Close ₹", format="%.2f"),
         "sentiment": st.column_config.NumberColumn("Sentiment", format="%.2f"),
         "Twin median %": st.column_config.NumberColumn(format="%+.2f"),
     },
 )
 
-st.subheader("How did similar days turn out?")
-st.caption("Past days grouped by how many of the 10 stocks were flagged at once.")
 bh = meta["breadth_history"].reset_index()
-col1, col2 = st.columns([2, 1])
-col1.plotly_chart(
-    px.bar(
-        bh,
-        x="bucket",
-        y="up_rate",
-        text_auto=".0%",
-        labels={"bucket": "stocks flagged", "up_rate": "actual UP rate next day"},
-    ).add_hline(y=meta["base_up"], line_dash="dash", annotation_text="base rate"),
-    use_container_width=True,
-)
-col2.dataframe(bh, hide_index=True)
+if not bh.empty:
+    st.subheader("How did the champion's top picks do in the past?")
+    st.caption("Past days grouped by how many stocks were in the champion's top 20%.")
+    col1, col2 = st.columns([2, 1])
+    col1.plotly_chart(
+        px.bar(
+            bh,
+            x="bucket",
+            y="beat_rate",
+            text_auto=".0%",
+            labels={"bucket": "stocks flagged that day", "beat_rate": "share that beat the Nifty"},
+        ).add_hline(y=0.5, line_dash="dash", annotation_text="coin flip"),
+        use_container_width=True,
+    )
+    col2.dataframe(bh, hide_index=True)
 
 st.divider()
 st.markdown("""

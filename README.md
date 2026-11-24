@@ -97,3 +97,17 @@ with Alembic; derived tables (master, features, categorical, rules, predictions)
 | Symbol changes | `symbol_map` (TATAMOTORS→TMPV demerger, ZOMATO→ETERNAL rename) |
 
 Known limitation: index membership before the first collection date is unknown, so older history keeps some survivorship bias.
+
+## Research core (Stage C)
+
+| Piece | How it works |
+|---|---|
+| Targets | 1/5/20-day **excess return vs Nifty 50** (removes the market-wide effect); `y_h` = beat the index |
+| Features v2 | V1 features + cross-sectional ranks, relative strength vs Nifty (5/20/60d), 52-week high/low distance, sector-relative returns |
+| Evaluation | Purged monthly walk-forward (label windows + embargo removed); IC, top–bottom spread, AUC; t-stats use an overlap-adjusted sample size |
+| Champion | Per horizon, best model passing ALL gates: IC t-stat ≥ 2, positive IC in ≥ 60% of months, beats momentum/reversal/random baselines. No pass → no champion, no signal |
+| Calibration | Isotonic on out-of-sample scores; checked on held-out months (ECE) |
+| Registry | `model_registry` table + `models/<name>_h<h>/<version>/` |
+| Monitoring | Rule Health (healthy / weakening / dead / dormant, dead rules hidden) and drift (PSI per feature, recent IC) |
+
+`python -m src.research.registry` retrains and re-selects; the daily update does this weekly.

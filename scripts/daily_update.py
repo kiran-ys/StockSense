@@ -19,6 +19,7 @@ from scripts.run_pipeline import (
     phase4_mining,
     phase5_classification,
     phase6_novel,
+    phase7_research,
 )
 from src.acquisition.nse import is_trading_day, session_closed
 from src.utils.db import init_db
@@ -44,6 +45,7 @@ def main(force: bool = False) -> int:
         phase4_mining()
         phase5_classification()
         phase6_novel()
+        phase7_research()
     except Exception as exc:
         log.error("Daily update stopped: %s", exc)
         return 1
