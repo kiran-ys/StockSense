@@ -145,3 +145,10 @@ loses money after costs (−31.5%) while the Nifty returned +0.8%.
 | Demergers | Holdings bought before a recorded demerger are flagged: cost basis must be split, so their P&L is not reliable until you do |
 | Mirror Mode | Uses your real trades once imported (the SAMPLE investor is only for the demo, and never generated over real data); needs ~20 decisive trades |
 | Pre-trade check | Portfolio page or `GET /pretrade?symbol=SBIN&side=BUY&amount_rs=20000`: evidence for and against from your habits, validated market rules, the model, similar past days, concentration and tax term |
+
+## Paper trading (Stage G)
+
+- Only **live** signals count: generated before 09:15 IST on their target day (catch-up or rebuilt signals stay in the journal but out of the record).
+- The paper portfolio (₹1 lakh, top 3 by score each day, next-open execution, full Indian costs and tax) is recomputed daily from the frozen live signals — see the Signal Journal page or `GET /paper`.
+- `python -m src.investor.paper` writes `reports/paper_review.md` with **NOT YET / NO-GO / GO**. GO needs ≥ 60 live days, paper return above the Nifty after costs, a top-20% beat rate significantly above 50%, and an alert-eligible backtest.
+- This only works if `python -m scripts.daily_update` runs **every trading day after 18:00 IST**.

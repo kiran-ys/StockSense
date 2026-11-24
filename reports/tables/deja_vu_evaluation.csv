@@ -1,2 +1,2 @@
 k,test_days,up_roc_auc,down_roc_auc,top20_up_precision,base_up,top20_avg_next_ret,all_avg_next_ret,corr_twin_median_vs_actual
-20,4655,0.5365,0.5091,0.2498,0.2219,0.1845,0.0403,0.0126
+20,4645,0.5342,0.5038,0.2462,0.2213,0.1435,0.0303,0.0043

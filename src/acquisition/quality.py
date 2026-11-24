@@ -36,6 +36,12 @@ def check_duplicates(p: pd.DataFrame):
     return n == 0, n, "duplicate (symbol, date) rows"
 
 
+def check_null_prices(p: pd.DataFrame):
+    """Empty OHLC values (comparisons with NaN are silently False, so test them explicitly)."""
+    bad = p[p[["open", "high", "low", "close"]].isna().any(axis=1)]
+    return bad.empty, len(bad), f"bars with empty prices, e.g. {bad.head(3)[['symbol', 'date']].values.tolist()}"
+
+
 def check_ohlc_sane(p: pd.DataFrame):
     bad = p[
         (p[["open", "high", "low", "close"]] <= 0).any(axis=1)
@@ -107,6 +113,7 @@ def check_news_flow():
 
 CHECKS = [  # name, table, severity, function
     ("duplicates", "prices", "error", check_duplicates),
+    ("null_prices", "prices", "error", check_null_prices),
     ("ohlc_sane", "prices", "error", check_ohlc_sane),
     ("non_trading_bars", "prices", "error", check_non_trading_bars),
     ("zero_volume", "prices", "warn", check_zero_volume),
@@ -149,7 +156,8 @@ def adjust_to_history(bc: pd.DataFrame, p: pd.DataFrame) -> pd.DataFrame:
 def repair_from_bhavcopy(p: pd.DataFrame) -> int:
     """Replace zero-volume vendor bars and fill missing recent days from NSE's official file
     (scaled onto the adjusted price history)."""
-    targets = pd.concat([p.loc[p.volume <= 0, ["symbol", "date"]], missing_days(p)]).drop_duplicates()
+    empty = p[["open", "high", "low", "close"]].isna().any(axis=1)
+    targets = pd.concat([p.loc[(p.volume <= 0) | empty, ["symbol", "date"]], missing_days(p)]).drop_duplicates()
     if targets.empty:
         return 0
     fixed = 0

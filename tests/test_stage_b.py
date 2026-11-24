@@ -98,3 +98,21 @@ def test_missing_days_detected():
     m = missing_days(p)
     assert len(m[m.symbol == "_T3"]) == len(days[1::2])
     execute("DELETE FROM trading_calendar WHERE source = 'test'")
+
+
+def test_empty_price_bars_are_caught():
+    from src.acquisition.quality import check_null_prices
+
+    p = pd.DataFrame(
+        {
+            "symbol": ["_T1", "_T2"],
+            "date": ["2026-11-23"] * 2,
+            "open": [1.0, None],
+            "high": [1.0, None],
+            "low": [1.0, None],
+            "close": [1.0, None],
+            "volume": [10, 792417],
+        }
+    )
+    ok, n, _ = check_null_prices(p)
+    assert not ok and n == 1  # NaN comparisons are False, so the OHLC check alone missed this

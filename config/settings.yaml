@@ -140,6 +140,10 @@ alerts:                          # Stage E.5
   top_n_in_brief: 5
   muted: false                   # true = send nothing (brief still written to file)
 
+paper:                           # Stage G
+  top_k: 3                       # paper portfolio buys the champion's top k each day
+  min_live_days: 60              # trading days of LIVE signals before any go/no-go
+
 investor:
   brokerage_pct: 0.03
   min_signal_probability: 0.65

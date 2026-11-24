@@ -90,7 +90,14 @@ def _last_date(symbol: str) -> str | None:
 
 
 def _drop_non_trading(df: pd.DataFrame) -> pd.DataFrame:
-    """Drop vendor bars on holidays AND today's still-forming intraday bar."""
+    """Drop vendor bars on holidays, today's still-forming intraday bar, and bars without prices
+    (the vendor sometimes returns volume with empty OHLC — the gap is then filled from bhavcopy)."""
+    if df.empty:
+        return df
+    empty = df[["open", "high", "low", "close"]].isna().any(axis=1)
+    if empty.any():
+        log.warning("Dropped %d bars with empty prices: %s", int(empty.sum()), sorted(set(df.date[empty]))[:5])
+        df = df[~empty]
     if df.empty:
         return df
     partial = ~df.date.map(session_closed)

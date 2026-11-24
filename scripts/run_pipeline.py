@@ -15,6 +15,7 @@ from src.backtest.lab import run_lab
 from src.classification.evaluate import run_classification
 from src.investor.brief import deliver
 from src.investor.journal import fill_outcomes, record_signals
+from src.investor.paper import review as paper_review
 from src.mining.rules import run_mining
 from src.novel.deja_vu import evaluate_deja_vu
 from src.novel.mirror_mode import generate_sample_investor, mine_behaviour
@@ -95,6 +96,7 @@ def phase8_service(dry_run: bool = False) -> None:
     log.info("=== Phase 8: Signals, journal and daily brief ===")
     run_job("record_signals", record_signals)
     run_job("fill_outcomes", fill_outcomes)
+    run_job("paper_review", lambda: {"rows": paper_review()["live_days"]})  # Stage G
     run_job("daily_brief", lambda: deliver(dry_run=dry_run)["alerts"])
 
 

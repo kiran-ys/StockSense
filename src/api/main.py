@@ -179,3 +179,13 @@ def pretrade(symbol: str, side: str = Query(pattern="^(BUY|SELL|buy|sell)$"), am
         return pretrade_check(symbol, side, amount_rs)
     except ValueError as exc:
         raise HTTPException(404, str(exc)) from exc
+
+
+@app.get("/paper", dependencies=[Depends(require_key)])
+def paper() -> dict:
+    """Stage G: live paper-trading record and the go / no-go review."""
+    from src.investor.paper import review
+
+    r = review()
+    eq = _safe("SELECT * FROM paper_equity")
+    return {**r, "equity": records(eq) if len(eq) else [], "disclaimer": DISCLAIMER}
