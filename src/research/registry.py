@@ -125,6 +125,7 @@ def run_research() -> dict:
     for h in load_config()["research"]["horizons"]:
         folds, summary = walk_forward(df, feats, h)
         oos = walk_forward.oos
+        oos.to_csv(get_path("processed") / f"oos_scores_h{h}.csv.gz", index=False)  # for backtests (Stage D)
         all_summ.append(summary)
         folds.to_csv(tab / f"research_folds_h{h}.csv", index=False)
         champ, verdicts = select_champion(summary)
