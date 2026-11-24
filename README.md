@@ -134,3 +134,14 @@ loses money after costs (−31.5%) while the Nifty returned +0.8%.
 | Daily brief | `python -m src.investor.brief` writes `reports/briefs/brief_<date>.md` and sends it to your own Telegram bot / e-mail if configured in `.env` (`--dry-run` = file only). One send per channel per day |
 | Alerts | Only when the champion's strategy passed the Stage D after-cost gate; capped by `alerts.max_per_day`. Currently none |
 | Health | System Health page and `/health`: job status, data freshness, data-quality checks |
+
+## Portfolio & real Mirror Mode (Stage F)
+
+| Piece | How to use |
+|---|---|
+| Import trades | Portfolio page → upload, or `python -m src.investor.importer path/to/tradebook.csv`. Detects **Zerodha** Console tradebook, **Groww** order history and a generic CSV (`date,symbol,side,qty,price[,trade_id]`). Equity only; re-imports never duplicate; files stay in `imports/` (git-ignored) |
+| Holdings & P&L | FIFO lots, realised P&L split into STCG / LTCG by holding period, unrealised P&L at the latest close |
+| Risk view | Sector weights + concentration warnings (> 40% sector, > 25% single stock), beta vs Nifty, drawdown, 7-day news mood per holding |
+| Demergers | Holdings bought before a recorded demerger are flagged: cost basis must be split, so their P&L is not reliable until you do |
+| Mirror Mode | Uses your real trades once imported (the SAMPLE investor is only for the demo, and never generated over real data); needs ~20 decisive trades |
+| Pre-trade check | Portfolio page or `GET /pretrade?symbol=SBIN&side=BUY&amount_rs=20000`: evidence for and against from your habits, validated market rules, the model, similar past days, concentration and tax term |

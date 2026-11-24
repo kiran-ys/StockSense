@@ -1,0 +1,4 @@
+Stock name,Symbol,ISIN,Type,Quantity,Value,Exchange,Exchange Order Id,Execution date and time,Order status
+HDFC Bank,HDFCBANK,INE040A01034,BUY,6,5100.00,NSE,G1,05-01-2026 10:15 AM,Executed
+HDFC Bank,HDFCBANK,INE040A01034,SELL,6,5400.00,NSE,G2,20-02-2026 02:30 PM,Executed
+Reliance Industries,RELIANCE,INE002A01018,BUY,3,4200.00,NSE,G3,10-03-2026 09:45 AM,Cancelled
