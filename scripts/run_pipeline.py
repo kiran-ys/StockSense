@@ -13,6 +13,8 @@ from src.acquisition.quality import run_gates
 from src.acquisition.universe import update_universe
 from src.backtest.lab import run_lab
 from src.classification.evaluate import run_classification
+from src.investor.brief import deliver
+from src.investor.journal import fill_outcomes, record_signals
 from src.mining.rules import run_mining
 from src.novel.deja_vu import evaluate_deja_vu
 from src.novel.mirror_mode import generate_sample_investor, mine_behaviour
@@ -22,7 +24,7 @@ from src.preprocessing.feature_selection import run_selection
 from src.preprocessing.features import build_features
 from src.research.monitoring import drift_report, rule_health
 from src.research.registry import run_research
-from src.utils.db import init_db, read_sql
+from src.utils.db import checkpoint, init_db, read_sql
 from src.utils.jobs import last_success, run_job
 from src.utils.logger import get_logger
 from src.wrangling.merger import build_master
@@ -88,6 +90,14 @@ def phase7_research(force: bool = False) -> None:
     run_job("drift", drift_report)
 
 
+def phase8_service(dry_run: bool = False) -> None:
+    """Stage E: freeze today's signals, score past ones, send the daily brief."""
+    log.info("=== Phase 8: Signals, journal and daily brief ===")
+    run_job("record_signals", record_signals)
+    run_job("fill_outcomes", fill_outcomes)
+    run_job("daily_brief", lambda: deliver(dry_run=dry_run)["alerts"])
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-news", action="store_true", help="skip the slow news scrape")
@@ -100,4 +110,6 @@ if __name__ == "__main__":
     phase5_classification()
     phase6_novel()
     phase7_research()
+    phase8_service(dry_run=True)
+    checkpoint()
     log.info("Pipeline finished.")

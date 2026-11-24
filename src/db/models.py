@@ -174,5 +174,54 @@ model_registry = Table(
     UniqueConstraint("name", "horizon", "version", name="uq_model_version"),
 )
 
+# ---- Stage E: frozen signals (signal journal) + delivered messages -----------------------
+signals = Table(
+    "signals",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("generated_at", DateTime(timezone=True), server_default=func.now(), nullable=False),
+    Column("as_of_date", String(10), nullable=False),  # last close used
+    Column("target_date", String(10)),  # first trading day the call is about
+    Column("symbol", String(32), nullable=False),
+    Column("model_name", String(64)),
+    Column("model_version", String(32)),
+    Column("horizon", Integer),
+    Column("score", Float),
+    Column("p_beat", Float),
+    Column("score_pct", Float),
+    Column("rank", Integer),
+    Column("strength", String(16)),
+    Column("up_rules", Integer),
+    Column("down_rules", Integer),
+    Column("twin_up", Integer),
+    Column("twin_flat", Integer),
+    Column("twin_down", Integer),
+    Column("twin_median", Float),
+    Column("sentiment", Float),
+    Column("news_count", Integer),
+    Column("close", Float),
+    Column("alert_eligible", Integer, server_default="0"),
+    # outcome — filled once, after the horizon has passed; never changes the call itself
+    Column("actual_ret", Float),
+    Column("actual_excess", Float),
+    Column("beat", Integer),
+    Column("outcome_filled_at", DateTime(timezone=True)),
+    UniqueConstraint("as_of_date", "symbol", "model_version", name="uq_signal_day_symbol_model"),
+)
+
+deliveries = Table(
+    "deliveries",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("sent_at", DateTime(timezone=True), server_default=func.now(), nullable=False),
+    Column("as_of_date", String(10)),
+    Column("channel", String(16), nullable=False),  # telegram / email / file
+    Column("kind", String(16), nullable=False),  # brief / alert
+    Column("status", String(16), nullable=False),  # sent / dry_run / failed
+    Column("text", Text),
+    Column("error", Text),
+    UniqueConstraint("as_of_date", "channel", "kind", name="uq_delivery_once_per_day"),
+)
+
 CORE_TABLES = [t.name for t in metadata.sorted_tables]
 DERIVED_TABLES = ["master", "features", "categorical", "rules", "predictions"]

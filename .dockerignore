@@ -1,0 +1,10 @@
+.venv
+.git
+data
+models
+backups
+logs
+reports/briefs
+.env
+**/__pycache__
+.claude

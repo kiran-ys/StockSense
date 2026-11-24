@@ -26,10 +26,17 @@ class Settings(BaseSettings):
     backup_dir: str = str(PROJECT_ROOT / "backups")
     backup_retention_days: int = 14
 
+    # API (Stage E): if set, every request except /health must send header X-API-Key
+    api_key: SecretStr | None = None
+
     # Secrets — used from Stage E onwards; optional until then
     telegram_bot_token: SecretStr | None = None
     telegram_chat_id: str | None = None
     smtp_password: SecretStr | None = None
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_user: str | None = None
+    email_to: str | None = None
 
     @property
     def is_sqlite(self) -> bool:

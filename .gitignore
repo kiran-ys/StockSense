@@ -20,3 +20,4 @@ models/
 data/db/*.db-wal
 data/db/*.db-shm
 data/db/*.db-journal
+reports/briefs/

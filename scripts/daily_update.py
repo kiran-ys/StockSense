@@ -20,9 +20,10 @@ from scripts.run_pipeline import (
     phase5_classification,
     phase6_novel,
     phase7_research,
+    phase8_service,
 )
 from src.acquisition.nse import is_trading_day, session_closed
-from src.utils.db import init_db
+from src.utils.db import checkpoint, init_db
 from src.utils.jobs import run_job
 from src.utils.logger import get_logger
 
@@ -46,9 +47,11 @@ def main(force: bool = False) -> int:
         phase5_classification()
         phase6_novel()
         phase7_research()
+        phase8_service()
     except Exception as exc:
         log.error("Daily update stopped: %s", exc)
         return 1
+    checkpoint()
     run_job("backup", backup)
     log.info("Daily update complete for %s", today)
     return 0

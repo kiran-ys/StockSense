@@ -132,3 +132,11 @@ def init_db() -> list[str]:
     tables = list_tables()
     log.info("Database at head (%s): %s", get_engine().dialect.name, ", ".join(tables))
     return tables
+
+
+def checkpoint() -> None:
+    """SQLite only: fold the write-ahead log into the main file, so recent writes never live
+    solely in the -wal side file (which tools like git or file sync can delete or overwrite)."""
+    if get_engine().dialect.name == "sqlite":
+        with get_engine().connect() as conn:
+            conn.exec_driver_sql("PRAGMA wal_checkpoint(TRUNCATE)")
