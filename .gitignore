@@ -17,3 +17,6 @@ config/secrets.yaml
 report/build/
 backups/
 models/
+data/db/*.db-wal
+data/db/*.db-shm
+data/db/*.db-journal

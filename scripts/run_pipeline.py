@@ -11,6 +11,7 @@ from src.acquisition.nse import update_calendar
 from src.acquisition.prices_api import collect_prices
 from src.acquisition.quality import run_gates
 from src.acquisition.universe import update_universe
+from src.backtest.lab import run_lab
 from src.classification.evaluate import run_classification
 from src.mining.rules import run_mining
 from src.novel.deja_vu import evaluate_deja_vu
@@ -82,6 +83,7 @@ def phase7_research(force: bool = False) -> None:
     no_champ = read_sql("SELECT COUNT(*) n FROM model_registry WHERE status = 'champion'").n[0] == 0
     if force or stale or no_champ:
         run_job("research", lambda: {"rows": sum(1 for r in run_research().values() if r["champion"])})
+        run_job("backtest", lambda: run_lab()["table"])  # Stage D: after-cost evidence + promotion gate
     run_job("rule_health", rule_health)
     run_job("drift", drift_report)
 

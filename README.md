@@ -111,3 +111,15 @@ Known limitation: index membership before the first collection date is unknown, 
 | Monitoring | Rule Health (healthy / weakening / dead / dormant, dead rules hidden) and drift (PSI per feature, recent IC) |
 
 `python -m src.research.registry` retrains and re-selects; the daily update does this weekly.
+
+## Backtesting (Stage D)
+
+`python -m src.backtest.lab` (also run weekly after retraining) tests strategies on **out-of-sample** walk-forward
+scores, buying at the **next day's open**, with Indian delivery costs (STT, exchange, SEBI, stamp duty, GST, DP
+charge, slippage) and 20% short-term capital-gains tax per financial year. Benchmarks: Nifty 50, equal-weight hold
+and 200 random-entry runs. A strategy becomes **alert-eligible** only if it beats both benchmarks on return and
+Sharpe after costs and tax, and beats 95% of random runs.
+
+**Current result (Nov 2025 – Nov 2026, ₹1 lakh):** no strategy is alert-eligible. The champion's picks earn
++0.19% per trade before costs (+33.8% in the year), but a delivery round trip costs ~0.37%, so daily trading
+loses money after costs (−31.5%) while the Nifty returned +0.8%.

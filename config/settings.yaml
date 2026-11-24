@@ -115,6 +115,25 @@ research:                      # Stage C
   drift_psi_alert: 0.3
   rule_health_months: 6
 
+costs:                           # Stage D — NSE equity DELIVERY (CNC). Verify against your contract note.
+  brokerage_pct: 0.0             # many discount brokers charge 0 on delivery
+  brokerage_max_rs: 20.0         # per executed order, if brokerage_pct > 0
+  stt_pct: 0.1                   # Securities Transaction Tax, buy AND sell side
+  exchange_txn_pct: 0.00297      # NSE transaction charge
+  sebi_fee_pct: 0.0001           # ₹10 per crore
+  stamp_duty_buy_pct: 0.015      # buy side only
+  gst_pct: 18.0                  # on brokerage + exchange + SEBI fees
+  dp_charge_rs_per_sell: 15.93   # depository charge per scrip per sell day (incl. GST)
+  slippage_pct: 0.05             # per side, vs the open price
+  stcg_tax_pct: 20.0             # short-term capital gains tax on net yearly profit (holding < 1 year)
+
+backtest:
+  initial_capital_rs: 100000
+  risk_free_pct: 6.5             # for Sharpe/Sortino (approx. Indian T-bill yield)
+  top_k: [3, 5]                  # stocks bought per signal day
+  random_runs: 200               # random-entry benchmark simulations
+  min_random_percentile: 95      # promotion gate: beat 95% of random strategies after costs
+
 investor:
   brokerage_pct: 0.03
   min_signal_probability: 0.65
