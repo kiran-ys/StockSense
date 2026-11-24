@@ -12,6 +12,35 @@ st.markdown(
     "the only evidence that counts before any real money is used."
 )
 
+pr = api.get("/paper")
+if pr:
+    colour = {"GO": st.success, "NO-GO": st.error, "NOT YET": st.info}[pr["decision"]]
+    colour(
+        f"**Paper-trading verdict: {pr['decision']}** — {pr['live_days']} live days "
+        f"(needs 60); {pr['excluded_late_signals']} late signals excluded from the record."
+    )
+    with st.expander("Go / no-go checks and live vs backtest"):
+        for k, v in pr["checks"].items():
+            st.write(("✅ " if v else "❌ ") + k)
+        st.write(
+            f"Edge per trade before costs — live: {pr['live_edge_per_trade_pct']}, "
+            f"backtest: {pr['backtest_edge_per_trade_pct']:.2f}%"
+        )
+    if pr["equity"]:
+        eq = pd.DataFrame(pr["equity"])
+        eq["date"] = pd.to_datetime(eq["date"])
+        st.plotly_chart(
+            px.line(
+                eq.melt(id_vars="date", var_name="series", value_name="₹"),
+                x="date",
+                y="₹",
+                color="series",
+                height=320,
+                title="Paper portfolio (₹1 lakh, top 3 daily)",
+            ),
+            use_container_width=True,
+        )
+
 j = api.get("/journal", limit=5000) or {"stats": {"evaluated": 0}, "evaluated": []}
 s = j["stats"]
 latest = api.get("/signals")
