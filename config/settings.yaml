@@ -134,6 +134,12 @@ backtest:
   random_runs: 200               # random-entry benchmark simulations
   min_random_percentile: 95      # promotion gate: beat 95% of random strategies after costs
 
+alerts:                          # Stage E.5
+  max_per_day: 3                 # hard cap on trade alerts per day
+  min_p_beat: 0.55               # calibrated probability needed for an alert
+  top_n_in_brief: 5
+  muted: false                   # true = send nothing (brief still written to file)
+
 investor:
   brokerage_pct: 0.03
   min_signal_probability: 0.65

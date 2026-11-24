@@ -123,3 +123,14 @@ Sharpe after costs and tax, and beats 95% of random runs.
 **Current result (Nov 2025 – Nov 2026, ₹1 lakh):** no strategy is alert-eligible. The champion's picks earn
 +0.19% per trade before costs (+33.8% in the year), but a delivery round trip costs ~0.37%, so daily trading
 loses money after costs (−31.5%) while the Nifty returned +0.8%.
+
+## Service layer (Stage E)
+
+| Piece | How to use |
+|---|---|
+| API | `uvicorn src.api.main:app --host 127.0.0.1 --port 8000` → docs at `/docs`. Endpoints: `/health`, `/signals`, `/stock/{symbol}`, `/backtest`, `/journal`, `/mirror`, `/portfolio`. Set `API_KEY` to require an `X-API-Key` header |
+| Docker | `docker compose up -d` → PostgreSQL, API and dashboard, bound to this machine only (`API_PORT`, `DASHBOARD_PORT` if a port is taken). Run `docker compose run --rm api alembic upgrade head` once |
+| Signal journal | Each day's champion signals are frozen (insert-only) and scored after their horizon; see the Signal Journal page |
+| Daily brief | `python -m src.investor.brief` writes `reports/briefs/brief_<date>.md` and sends it to your own Telegram bot / e-mail if configured in `.env` (`--dry-run` = file only). One send per channel per day |
+| Alerts | Only when the champion's strategy passed the Stage D after-cost gate; capped by `alerts.max_per_day`. Currently none |
+| Health | System Health page and `/health`: job status, data freshness, data-quality checks |
