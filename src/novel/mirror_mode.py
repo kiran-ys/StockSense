@@ -55,9 +55,14 @@ FRIENDLY = {
 
 
 def _context(symbol: str, date: str) -> dict:
-    row = read_sql(
-        "SELECT * FROM categorical WHERE symbol = ? AND date <= ? ORDER BY date DESC LIMIT 1", (symbol, date)
-    )
+    """Market conditions for a trade. Empty if the pipeline has not built them yet (fresh install)
+    or the stock is outside the analysed universe — the trade is still stored."""
+    try:
+        row = read_sql(
+            "SELECT * FROM categorical WHERE symbol = ? AND date <= ? ORDER BY date DESC LIMIT 1", (symbol, date)
+        )
+    except Exception:
+        return {}
     return {} if row.empty else {a: row.iloc[0][a] for a in CONTEXT_ATTRS}
 
 
@@ -83,9 +88,15 @@ def log_trade(
 
 
 def trade_outcomes(horizon: int = HORIZON) -> pd.DataFrame:
-    trades = read_sql("SELECT * FROM trades")
+    """Outcome of each trade after `horizon` days. Uses YOUR trades (imported or logged);
+    the SAMPLE investor is only used when no real trades exist (Stage F.3)."""
+    from src.investor.portfolio import real_trades
+
+    trades, is_sample = real_trades()
+    trade_outcomes.is_sample = is_sample
     if trades.empty:
         return trades
+    trades = trades.assign(date=trades.date.dt.strftime("%Y-%m-%d"))
     px = read_sql("SELECT symbol, date, close FROM prices").sort_values(["symbol", "date"])
     px["fwd_ret"] = px.groupby("symbol")["close"].transform(lambda c: c.shift(-horizon) / c - 1) * 100
     t = trades.merge(px[["symbol", "date", "fwd_ret"]], on=["symbol", "date"], how="left").dropna(subset=["fwd_ret"])
@@ -100,6 +111,9 @@ def generate_sample_investor(n: int = 220, seed: int = 7) -> int:
 
     Behaviour is simulated; outcomes come from REAL price history.
     """
+    if read_sql("SELECT COUNT(*) n FROM trades WHERE COALESCE(reason, '') != 'SAMPLE'").n[0]:
+        log.info("Real trades exist — the SAMPLE investor is not generated")
+        return 0
     rng = np.random.default_rng(seed)
     cat = read_sql("SELECT * FROM categorical")
     px = read_sql("SELECT symbol, date, close FROM prices")
@@ -124,8 +138,21 @@ def generate_sample_investor(n: int = 220, seed: int = 7) -> int:
 
 def mine_behaviour(min_support: float = 0.04, min_lift: float = 1.2, min_trades: int = 10) -> tuple[pd.DataFrame, dict]:
     t = trade_outcomes()
-    t = t[t.outcome != "Neutral"]
-    ctx = pd.DataFrame([json.loads(c) for c in t.context_json], index=t.index)
+    is_sample = getattr(trade_outcomes, "is_sample", True)
+    t = t[t.outcome != "Neutral"] if len(t) else t
+    if len(t) < 20:
+        # too few decisive trades for reliable habits: report that instead of inventing patterns
+        log.warning("Mirror Mode: only %d decisive trades — need about 20+ for habit mining", len(t))
+        stats = {
+            "trades": len(t),
+            "win_rate": float((t.outcome == "Win").mean()) if len(t) else float("nan"),
+            "avg_signed_ret": float(t.signed_ret.mean()) if len(t) else float("nan"),
+            "is_sample": is_sample,
+            "enough_data": False,
+        }
+        empty = pd.DataFrame(columns=["habit", "outcome", "n_trades", "support", "confidence", "lift", "antecedents"])
+        return empty, stats
+    ctx = pd.DataFrame([json.loads(c) if c else {} for c in t.context_json], index=t.index)
     basket = pd.concat(
         [
             ("Action=" + t.side).rename("Action"),
@@ -147,7 +174,13 @@ def mine_behaviour(min_support: float = 0.04, min_lift: float = 1.2, min_trades:
         habit=rules.antecedents.map(lambda a: ", ".join(sorted(a))),
     )
     rules = rules[rules.n_trades >= min_trades].sort_values(["outcome", "lift"], ascending=[True, False])
-    stats = {"trades": len(t), "win_rate": (t.outcome == "Win").mean(), "avg_signed_ret": t.signed_ret.mean()}
+    stats = {
+        "trades": len(t),
+        "win_rate": (t.outcome == "Win").mean(),
+        "avg_signed_ret": t.signed_ret.mean(),
+        "is_sample": is_sample,
+        "enough_data": True,
+    }
     rules[["habit", "outcome", "n_trades", "support", "confidence", "lift"]].round(3).to_csv(
         get_path("tables") / "mirror_mode_rules.csv", index=False
     )

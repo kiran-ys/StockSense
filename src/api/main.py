@@ -153,4 +153,29 @@ def mirror() -> dict:
 
 @app.get("/portfolio", dependencies=[Depends(require_key)])
 def portfolio() -> dict:
-    return {"holdings": records(_safe("SELECT * FROM portfolio")), "note": "Portfolio import arrives in Stage F."}
+    """Holdings (FIFO), realised P&L by tax term, sector concentration, beta, drawdown."""
+    from src.investor.portfolio import risk_report
+
+    r = risk_report()
+    h = r["holdings"]
+    return {
+        "sample_data": r["is_sample"],
+        "holdings": records(h) if len(h) else [],
+        "sectors_pct": r.get("sectors", pd.Series(dtype=float)).round(2).to_dict(),
+        "concentration": r.get("concentration"),
+        "beta_vs_nifty": r.get("beta"),
+        "max_drawdown_pct": r.get("max_drawdown_pct"),
+        "realised_pnl_by_term": r.get("realised_by_term", {}),
+        "disclaimer": DISCLAIMER,
+    }
+
+
+@app.get("/pretrade", dependencies=[Depends(require_key)])
+def pretrade(symbol: str, side: str = Query(pattern="^(BUY|SELL|buy|sell)$"), amount_rs: float | None = None) -> dict:
+    """Evidence for and against a BUY/SELL of `symbol` today (your habits, rules, model, portfolio)."""
+    from src.investor.pretrade import pretrade_check
+
+    try:
+        return pretrade_check(symbol, side, amount_rs)
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc

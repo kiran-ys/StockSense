@@ -76,6 +76,10 @@ trades = Table(
     Column("reason", Text),
     Column("context_json", Text),
     Column("is_paper", Integer, server_default="1"),
+    # Stage F: broker imports
+    Column("source", String(32)),  # manual / SAMPLE / zerodha / groww / generic
+    Column("external_id", String(64)),  # broker trade id → re-imports never duplicate
+    UniqueConstraint("source", "external_id", name="uq_trade_source_external_id"),
 )
 
 portfolio = Table(
