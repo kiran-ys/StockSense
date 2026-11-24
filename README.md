@@ -152,3 +152,14 @@ loses money after costs (−31.5%) while the Nifty returned +0.8%.
 - The paper portfolio (₹1 lakh, top 3 by score each day, next-open execution, full Indian costs and tax) is recomputed daily from the frozen live signals — see the Signal Journal page or `GET /paper`.
 - `python -m src.investor.paper` writes `reports/paper_review.md` with **NOT YET / NO-GO / GO**. GO needs ≥ 60 live days, paper return above the Nifty after costs, a top-20% beat rate significantly above 50%, and an alert-eligible backtest.
 - This only works if `python -m scripts.daily_update` runs **every trading day after 18:00 IST**.
+
+## Daily schedule (macOS)
+
+`scripts/run_daily.sh` is run by the launchd job `com.stocksense.daily` (`~/Library/LaunchAgents/com.stocksense.daily.plist`)
+Monday–Friday at 18:45 IST; holidays are skipped by `daily_update`, and a run missed while the Mac slept happens on wake.
+Log: `logs/launchd_daily.log`. Keep the project **outside** Documents/Desktop/Downloads — macOS blocks background jobs there.
+
+```bash
+launchctl kickstart gui/$(id -u)/com.stocksense.daily        # run now
+launchctl bootout gui/$(id -u)/com.stocksense.daily          # stop scheduling
+```
