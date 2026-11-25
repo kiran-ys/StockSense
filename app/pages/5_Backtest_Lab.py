@@ -68,6 +68,35 @@ if choice:
         use_container_width=True,
     )
 
+try:
+    v = read_sql("SELECT * FROM backtest_variants")
+except Exception:
+    v = pd.DataFrame()
+if len(v):
+    st.subheader("Lower-turnover variants (pre-registered)")
+    st.caption(
+        "Four ideas fixed before their results were seen. Because several were tested on the same period, "
+        "each must beat 99% of random-entry runs (not 95%) as well as the benchmarks."
+    )
+    st.dataframe(
+        v[
+            [
+                "strategy",
+                "trade_days",
+                "trades",
+                "gross_total_return_pct",
+                "total_return_pct",
+                "gross_avg_trade_pct",
+                "cost_drag_pct",
+                "benchmark_return_pct",
+                "random_percentile",
+                "verdict",
+            ]
+        ].round(2),
+        hide_index=True,
+        use_container_width=True,
+    )
+
 st.subheader("All results")
 cols = [
     "strategy",

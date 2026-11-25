@@ -26,3 +26,5 @@ imports/
 *tradebook*.csv
 *tradebook*.xlsx
 !tests/fixtures/*
+logs/*.txt
+logs/*.json

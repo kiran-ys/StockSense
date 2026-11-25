@@ -1,0 +1,4 @@
+rule,outcome,train_days,train_conf,train_lift,test_days,test_conf,test_lift,status
+"Industry=Healthcare, VsSector=Lead",Lag,176,0.5966,1.183,81,0.7284,1.3583,validated
+"Crude=Down, Sector=Flat, USDINR=RupeeUp",Lag,334,0.5839,1.1578,195,0.6,1.1189,validated
+"Breadth=Mixed, Crude=Down, Industry=FinancialServices",Beat,242,0.5762,1.1624,72,0.4167,0.8985,failed

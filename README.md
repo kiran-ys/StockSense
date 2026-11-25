@@ -67,7 +67,7 @@ flowchart LR
 | Mining & ML | pandas, mlxtend (Apriori, FP-Growth), scikit-learn (Decision Tree, Naive Bayes, KNN), VADER + finance lexicon |
 | Evaluation | purged monthly walk-forward, overlap-adjusted t-stats, isotonic calibration, cost-aware backtester |
 | Service | FastAPI, Streamlit, Docker Compose, launchd / in-container scheduler |
-| Quality | 77 tests, ruff, GitHub Actions on SQLite and PostgreSQL |
+| Quality | 81 tests, ruff, GitHub Actions on SQLite and PostgreSQL |
 
 ## Features
 
@@ -82,6 +82,7 @@ flowchart LR
 | **Mirror Mode** | imports Zerodha / Groww tradebooks; mines *your* winning and losing habits |
 | **Pre-trade check** | evidence for and against a buy / sell: your habits, healthy rules, the model, similar past days, concentration, tax term |
 | **Monitoring** | failure alerts, 21:30 watchdog, System Health page, `/health` endpoint |
+| **Experiments** | pre-registered lower-turnover variants, Ripple Effect cross-stock rules, FinBERT vs VADER (optional `requirements-nlp.txt`) |
 
 ## Quick start
 
