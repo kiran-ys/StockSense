@@ -2,7 +2,7 @@
 
   • Exits quietly on NSE holidays/weekends (calendar-aware).
   • Runs the incremental pipeline; any failed job or data-quality gate stops the run
-    and is recorded in job_runs / dq_results (alerts arrive in Stage E).
+    and is recorded in job_runs / dq_results; a failure sends an alert (Stage H).
   • Takes a database backup afterwards.
 Run: python -m scripts.daily_update [--force]
 """
@@ -39,7 +39,8 @@ def main(force: bool = False) -> int:
     if not force and not session_closed(today):
         log.info("Session not closed yet (final data after 18:00 IST) — run again later.")
         return 0
-    try:
+
+    def _all() -> int:
         phase1_acquisition()
         phase2_wrangling()
         phase3_preprocessing()
@@ -48,11 +49,29 @@ def main(force: bool = False) -> int:
         phase6_novel()
         phase7_research()
         phase8_service()
+        checkpoint()
+        run_job("backup", backup)
+        return 1
+
+    try:
+        # recorded as one 'daily_update' job too — the watchdog checks it every evening
+        run_job("daily_update", _all)
     except Exception as exc:
         log.error("Daily update stopped: %s", exc)
+        from src.utils.db import read_sql
+        from src.utils.notify import notify
+
+        failed = read_sql(
+            "SELECT job FROM job_runs WHERE status = 'failed' AND job != 'daily_update' ORDER BY id DESC LIMIT 1"
+        )
+        step = failed.job[0] if len(failed) else "unknown step"
+        notify(
+            "Daily update FAILED",
+            f"{today}: stopped at '{step}' — {str(exc)[:160]}. "
+            "Signals/paper trading not updated. See logs/stocksense.log.",
+            key=f"daily_fail_{today}",
+        )
         return 1
-    checkpoint()
-    run_job("backup", backup)
     log.info("Daily update complete for %s", today)
     return 0
 

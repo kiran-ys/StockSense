@@ -163,3 +163,19 @@ Log: `logs/launchd_daily.log`. Keep the project **outside** Documents/Desktop/Do
 launchctl kickstart gui/$(id -u)/com.stocksense.daily        # run now
 launchctl bootout gui/$(id -u)/com.stocksense.daily          # stop scheduling
 ```
+
+## Deployment & monitoring (Stage H)
+
+**On this Mac (current setup)** — two launchd jobs, both Monday–Friday:
+
+| Job | Time (IST) | Does |
+|---|---|---|
+| `com.stocksense.daily` | 18:45 | full daily update (skips NSE holidays); a failure sends an alert |
+| `com.stocksense.watchdog` | 21:30 | checks today's update succeeded, prices are current and signals were frozen; alerts if not |
+
+Alerts go to a **macOS notification**, `logs/alerts.log`, and Telegram / e-mail if configured in `.env`. The same alert is
+not repeated within 6 hours.
+
+**On a server (Docker)** — `docker compose up -d` starts `db` → `migrate` (schema, then exits) → `worker` (in-container
+scheduler: daily update 18:45, watchdog 21:30 IST) + `api` + `dashboard`, all bound to 127.0.0.1. Data lives in named
+volumes. Run either the Mac jobs **or** the Docker worker, not both.
