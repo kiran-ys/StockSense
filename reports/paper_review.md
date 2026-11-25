@@ -1,4 +1,4 @@
-# StockSense paper-trading review — 2026-11-24
+# StockSense paper-trading review — 2026-11-25
 
 **Decision: NOT YET**
 
