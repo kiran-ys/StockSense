@@ -26,7 +26,7 @@ Indian trading costs.**
 | Models | Decision Tree, Naive Bayes, KNN vs momentum/reversal/random baselines; purged walk-forward; champion registry; isotonic calibration; drift monitor |
 | Evidence | cost-aware backtester (STT, exchange, SEBI, stamp duty, GST, DP, slippage, 20% STCG); frozen signal journal; live-only paper trading with a go / no-go review |
 | Product | FastAPI, Streamlit dashboard (9 pages), daily brief, Mirror Mode on real tradebooks, pre-trade check, alerts and watchdog; Docker deployment |
-| Engineering | 77 tests, CI on SQLite and PostgreSQL, Alembic migrations, 8 merged pull requests |
+| Engineering | 81 tests, CI on SQLite and PostgreSQL, Alembic migrations, 10 merged pull requests |
 
 ## 3. Results
 
@@ -84,6 +84,29 @@ Signals are frozen before the open and scored afterwards; only those count. Pape
 **25 Nov 2026**; the go / no-go review needs 60 live trading days (around mid-February 2027). Until then the
 verdict is **NOT YET**.
 
+### 3.7 Further experiments (Stage I)
+
+**Lower-turnover strategies.** Four variants were fixed in code before their results were seen; because several
+were tested on one period, each had to beat 99% of random runs (not 95%).
+
+| Variant | Before costs | After costs & tax | Cost drag | Verdict |
+|---|---|---|---|---|
+| Weekly: top 3 on the first trading day, hold 5 days | +6.3% | −0.3% | 5% | ❌ below benchmark; beats 96% of random |
+| Conviction: only top-1% scores, 1 stock | +22.9% | −0.6% | 18% | ❌ below benchmark; beats 96% of random |
+| Hold while still in the top 10 | +23.7% | −13.6% | 28% | ❌ |
+| Mean-reversion rule + model top half | +14.5% | −11.7% | 23% | ❌ no better than random |
+
+Trading less nearly removes the cost problem (−31.5% → about −0.5%), and the weekly variant earns +0.66% per trade
+before costs — but none beats simply holding the Nifty yet. Weekly and conviction are the ones to watch live.
+
+**Ripple Effect (cross-stock rules).** Sector moves, the sector leader and market breadth carried little next-day
+information: of the few rules that reached the threshold, 2 held up on unseen data — e.g. a healthcare stock that
+beat its sector today lagged the Nifty tomorrow 73% of the time (81 test days, lift 1.36).
+
+**FinBERT vs VADER.** FinBERT (ProsusAI/finbert) reads headlines better — its daily score correlates 0.289 with the
+same day's return vs 0.241 for VADER — but swapping it into the champion did not help (IC 0.025, t = 2.17 vs
+0.028, t = 2.40). The market has already priced the news by the close, so production keeps VADER.
+
 ## 4. What went wrong — and what it taught me
 
 | Problem | How it was caught | Fix |
@@ -109,9 +132,8 @@ verdict is **NOT YET**.
 
 ## 5. What's next
 
-- Strategies that trade less: hold while still ranked highly, trade only the strongest days — then re-test
-  against the same gate (and treat any winner as a hypothesis until paper trading confirms it).
-- FinBERT sentiment vs VADER, Hindi/Kannada news, Ripple Effect (cross-stock rules).
+- Track the weekly and conviction variants in paper trading; re-run all variants against the same gate as data grows.
+- Hindi/Kannada news; intraday data; more stocks (Nifty 100).
 - Import a real tradebook so Mirror Mode and the pre-trade check work on actual habits.
 - Revisit the go / no-go review after 60 live days.
 

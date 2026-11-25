@@ -64,7 +64,14 @@ with tabs[3]:
     ):
         c.figure(f)
 with tabs[4]:
-    for name in ("surprise_vs_move", "coverage_vs_move", "deja_vu_evaluation", "mirror_mode_rules"):
+    for name in (
+        "surprise_vs_move",
+        "coverage_vs_move",
+        "deja_vu_evaluation",
+        "mirror_mode_rules",
+        "ripple_rules",
+        "finbert_vs_vader",
+    ):
         t = c.table(name)
         if t is not None:
             st.markdown(f"**{name.replace('_', ' ').title()}**")
