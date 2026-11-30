@@ -103,6 +103,7 @@ Daily scheduling, imports, alerts and every other detail: **[docs/OPERATIONS.md]
 |---|---|
 | [docs/CASE_STUDY.md](docs/CASE_STUDY.md) | what was built, what worked, what failed, and why |
 | [docs/OPERATIONS.md](docs/OPERATIONS.md) | setup, daily schedule, Docker, imports, alerts, stage by stage |
+| [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | presentation plan, live-demo order, likely viva questions with answers |
 | [docs/adr/](docs/adr/) | the design decisions and their reasons |
 | [MASTER_PROMPT.md](MASTER_PROMPT.md) · [MASTER_PROMPT_V2.md](MASTER_PROMPT_V2.md) | the academic build plan and the upgrade plan |
 
