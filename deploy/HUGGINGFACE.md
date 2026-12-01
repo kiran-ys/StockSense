@@ -1,4 +1,4 @@
-# StockSense online on Hugging Face (no credit card, no student email)
+# StockSense on a Hugging Face Space (needs HF PRO for Docker Spaces — use STREAMLIT_CLOUD.md for the free setup)
 
 **How it works:** the daily update keeps running on your Mac (18:45 IST). When it finishes, the Mac uploads a snapshot
 (database, models, results) to a **private** Hugging Face dataset. A **public, password-protected** Hugging Face

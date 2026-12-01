@@ -46,9 +46,22 @@ def _require_login() -> None:
     st.stop()
 
 
+@st.cache_resource(ttl=1800, show_spinner="Loading the latest data snapshot…")
+def _sync_snapshot() -> str:
+    """Online copy: pull the newest nightly snapshot from the private dataset (at most every 30 min)."""
+    from scripts.hf_sync import sync_once
+
+    try:
+        return "updated" if sync_once() else "current"
+    except Exception as exc:  # keep serving the previous snapshot
+        return f"sync failed: {exc}"
+
+
 def page(title: str, icon: str = "📈") -> None:
     st.set_page_config(page_title=f"StockSense · {title}", page_icon=icon, layout="wide")
     _require_login()
+    if os.environ.get("HF_DATASET_ID") and os.environ.get("HF_DATA_TOKEN"):
+        _sync_snapshot()
     st.title(f"{icon} {title}")
     if READ_ONLY:
         st.caption("Online copy · data refreshed after each trading day's update · read-only")

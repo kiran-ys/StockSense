@@ -1,6 +1,7 @@
 """Publish StockSense to Hugging Face from this Mac (online dashboard, no credit card).
 
-  python -m scripts.hf_publish setup    # once: create the public Space + private dataset, password, settings
+  python -m scripts.hf_publish setup-dataset   # once: private dataset + password (Streamlit Community Cloud hosting)
+  python -m scripts.hf_publish setup    # once: public Space + private dataset (Docker Spaces need HF PRO)
   python -m scripts.hf_publish code     # upload the committed code (git HEAD) → the Space rebuilds
   python -m scripts.hf_publish data     # upload tonight's snapshot (database, models, reports) → Space reloads
   python -m scripts.hf_publish all      # code + data
@@ -95,6 +96,19 @@ def publish_code() -> str:
     return commit
 
 
+def target_dataset_only(dataset_name: str = "stocksense-data") -> dict:
+    """Streamlit Community Cloud hosting: only the private dataset is needed (Docker Spaces need PRO)."""
+    api, user = _api()
+    t = {"space": None, "dataset": f"{user}/{dataset_name}"}
+    api.create_repo(t["dataset"], repo_type="dataset", private=True, exist_ok=True)
+    if not PASSWORD_FILE.exists():
+        PASSWORD_FILE.write_text(secrets.token_urlsafe(12))
+        PASSWORD_FILE.chmod(0o600)
+    CFG.write_text(json.dumps(t, indent=1))
+    log.info("Private dataset %s ready (dashboard hosted on Streamlit Community Cloud)", t["dataset"])
+    return t
+
+
 def publish_data() -> dict:
     api, _ = _api()
     t = _target()
@@ -122,7 +136,10 @@ def publish_data() -> dict:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
-    if cmd == "setup":
+    if cmd == "setup-dataset":
+        t = target_dataset_only()
+        print(f"Dataset: {t['dataset']} (private)")
+    elif cmd == "setup":
         t = setup()
         print(f"Space:   https://huggingface.co/spaces/{t['space']}\nDataset: {t['dataset']} (private)")
     elif cmd == "code":
