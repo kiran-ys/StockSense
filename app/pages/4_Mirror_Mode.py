@@ -20,27 +20,30 @@ if is_sample:
         "Log your own trades below and clear the sample to see your real habits."
     )
 
-with st.expander("➕ Log a trade"):
-    px_ = c.prices()
-    with st.form("trade"):
-        col = st.columns(5)
-        sym = col[0].selectbox("Stock", c.watchlist())
-        date = col[1].date_input("Date", value=px_.date.max())
-        side = col[2].selectbox("Side", ["BUY", "SELL"])
-        qty = col[3].number_input("Qty", 1.0, step=1.0)
-        price = col[4].number_input("Price ₹", 0.0, step=1.0)
-        reason = st.text_input("Why? (optional)")
-        paper = st.checkbox("Paper trade", value=True)
-        if st.form_submit_button("Save trade"):
-            log_trade(str(date), sym, side, qty, price, reason or "manual", paper)
-            st.success("Saved — market context captured automatically.")
-b1, b2 = st.columns(2)
-if b1.button("Clear SAMPLE trades"):
-    execute("DELETE FROM trades WHERE reason = 'SAMPLE'")
-    st.rerun()
-if b2.button("Load SAMPLE investor (demo)"):
-    generate_sample_investor()
-    st.rerun()
+if c.READ_ONLY:
+    st.caption("Logging trades and loading the sample investor are available in the local app on your Mac.")
+else:
+    with st.expander("➕ Log a trade"):
+        px_ = c.prices()
+        with st.form("trade"):
+            col = st.columns(5)
+            sym = col[0].selectbox("Stock", c.watchlist())
+            date = col[1].date_input("Date", value=px_.date.max())
+            side = col[2].selectbox("Side", ["BUY", "SELL"])
+            qty = col[3].number_input("Qty", 1.0, step=1.0)
+            price = col[4].number_input("Price ₹", 0.0, step=1.0)
+            reason = st.text_input("Why? (optional)")
+            paper = st.checkbox("Paper trade", value=True)
+            if st.form_submit_button("Save trade"):
+                log_trade(str(date), sym, side, qty, price, reason or "manual", paper)
+                st.success("Saved — market context captured automatically.")
+    b1, b2 = st.columns(2)
+    if b1.button("Clear SAMPLE trades"):
+        execute("DELETE FROM trades WHERE reason = 'SAMPLE'")
+        st.rerun()
+    if b2.button("Load SAMPLE investor (demo)"):
+        generate_sample_investor()
+        st.rerun()
 
 t = trade_outcomes()
 if t.empty or (t.outcome != "Neutral").sum() < 20:

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hmac
+import os
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,11 +23,35 @@ DISCLAIMER = (
     "patterns from past data and are often wrong. Do your own research."
 )
 COLORS = {"UP": "#2e9e44", "DOWN": "#d9534f", "FLAT": "#8a8a8a"}
+# Online copy (Hugging Face Space): data is a nightly snapshot, so pages hide anything that writes.
+READ_ONLY = os.environ.get("STOCKSENSE_READ_ONLY") == "1"
+
+
+def _require_login() -> None:
+    """Password gate, active only when DASHBOARD_PASSWORD is set (the online deployment)."""
+    expected = os.environ.get("DASHBOARD_PASSWORD")
+    if not expected or st.session_state.get("authed"):
+        return
+    st.title("🔒 StockSense")
+    st.caption("Private research dashboard. Decision-support tool, not investment advice.")
+    with st.form("login"):
+        pw = st.text_input("Password", type="password")
+        ok = st.form_submit_button("Open dashboard")
+    if ok:
+        if hmac.compare_digest(pw.encode(), expected.encode()):
+            st.session_state["authed"] = True
+            st.rerun()
+        time.sleep(1.5)  # slow down guessing
+        st.error("Wrong password.")
+    st.stop()
 
 
 def page(title: str, icon: str = "📈") -> None:
     st.set_page_config(page_title=f"StockSense · {title}", page_icon=icon, layout="wide")
+    _require_login()
     st.title(f"{icon} {title}")
+    if READ_ONLY:
+        st.caption("Online copy · data refreshed after each trading day's update · read-only")
 
 
 def disclaimer() -> None:
