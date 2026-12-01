@@ -10,28 +10,31 @@ from src.utils.helpers import PROJECT_ROOT
 c.page("Portfolio", "💼")
 c.disclaimer()
 
-with st.expander("📥 Import trades from your broker (Zerodha tradebook, Groww order history, or generic CSV)"):
-    st.caption(
-        "The file stays on this computer (saved under imports/, which is never committed). "
-        "Importing the same file again adds nothing new."
-    )
-    up = st.file_uploader("Tradebook (.csv or .xlsx)", type=["csv", "xlsx", "xls"])
-    paper = st.checkbox("These are paper (simulated) trades")
-    if up and st.button("Import"):
-        dest = PROJECT_ROOT / "imports" / up.name
-        dest.parent.mkdir(exist_ok=True)
-        dest.write_bytes(up.getvalue())
-        try:
-            rep = import_trades(dest, paper=paper)
-            st.success(
-                f"{rep['format']}: {rep['new']} new trades ({rep['duplicates_skipped']} already imported), "
-                f"{rep['date_range'][0]} → {rep['date_range'][1]}"
-            )
-            if rep["symbols_without_price_data"]:
-                st.warning("No price data for: " + ", ".join(rep["symbols_without_price_data"]))
-            st.cache_data.clear()
-        except ValueError as exc:
-            st.error(str(exc))
+if c.READ_ONLY:
+    st.caption("Tradebook import is available in the local app on your Mac (files never leave it).")
+else:
+    with st.expander("📥 Import trades from your broker (Zerodha tradebook, Groww order history, or generic CSV)"):
+        st.caption(
+            "The file stays on this computer (saved under imports/, which is never committed). "
+            "Importing the same file again adds nothing new."
+        )
+        up = st.file_uploader("Tradebook (.csv or .xlsx)", type=["csv", "xlsx", "xls"])
+        paper = st.checkbox("These are paper (simulated) trades")
+        if up and st.button("Import"):
+            dest = PROJECT_ROOT / "imports" / up.name
+            dest.parent.mkdir(exist_ok=True)
+            dest.write_bytes(up.getvalue())
+            try:
+                rep = import_trades(dest, paper=paper)
+                st.success(
+                    f"{rep['format']}: {rep['new']} new trades ({rep['duplicates_skipped']} already imported), "
+                    f"{rep['date_range'][0]} → {rep['date_range'][1]}"
+                )
+                if rep["symbols_without_price_data"]:
+                    st.warning("No price data for: " + ", ".join(rep["symbols_without_price_data"]))
+                st.cache_data.clear()
+            except ValueError as exc:
+                st.error(str(exc))
 
 p = api.get("/portfolio")
 if not p or not p["holdings"]:
