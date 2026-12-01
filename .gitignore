@@ -28,3 +28,4 @@ imports/
 !tests/fixtures/*
 logs/*.txt
 logs/*.json
+deploy/.env.prod

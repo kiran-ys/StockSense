@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import secrets
 from datetime import date
 
@@ -24,6 +25,7 @@ app = FastAPI(
     title="StockSense API",
     version="2.0",
     description="Explainable investment research data. Decision support only — not investment advice.",
+    root_path=os.environ.get("API_ROOT_PATH", ""),  # "/api" behind the production reverse proxy
 )
 DISCLAIMER = "Decision-support tool, not investment advice."
 

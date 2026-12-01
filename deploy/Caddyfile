@@ -1,0 +1,29 @@
+# Production front door: automatic HTTPS (Let's Encrypt) for {$DOMAIN}, password on everything
+# except the public health check. Dashboard at /, API at /api (docs at /api/docs).
+{$DOMAIN} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	handle /api/health {
+		uri strip_prefix /api
+		reverse_proxy api:8000
+	}
+
+	@protected not path /api/health
+	basic_auth @protected {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
+
+	handle_path /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy dashboard:8501
+	}
+}
