@@ -1,4 +1,4 @@
-# Deploying StockSense on Oracle Cloud Free Tier
+# Deploying StockSense on Oracle Cloud Free Tier (needs a credit card for verification — see AZURE.md for a no-card option)
 
 Total time ≈ 20 minutes. Cost: ₹0 (Always Free). You do steps 1–4 in your browser; step 5 is one command on your Mac.
 
