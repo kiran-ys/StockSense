@@ -9,8 +9,8 @@ sp500_ret_prev
 close_ma5
 close_ma20
 ret_1d
+ma5_ma20
 ret_5d
 usdinr_ret
 crude_ret_prev
 vol_ratio
-rsi14

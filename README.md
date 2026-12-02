@@ -7,6 +7,8 @@ association rules and classifiers, tests every idea honestly (out-of-sample, aft
 and tracks its own live record through paper trading. It also mines **your** trading history for costly habits
 and gives a pre-trade check before you buy or sell.
 
+**Live dashboard:** https://stocksense-kiran.streamlit.app (read-only online copy, refreshed after each trading day)
+
 > Decision-support and research tool. **Not investment advice**, and it never places orders.
 
 Built as a B.E. CSE mini project for *Data Mining and Wrangling* (24BECSE521) and extended into a daily-running system.
@@ -21,7 +23,7 @@ Built as a B.E. CSE mini project for *Data Mining and Wrangling* (24BECSE521) an
 | Is there any real edge? | **Yes, small:** a calibrated Naive Bayes model ranks which stocks beat the Nifty 50 next day (IC 0.029, t = 2.48, positive in 11 of 13 months) |
 | Can you trade that edge daily? | **No.** It earns ~**0.19%** per trade before costs; a delivery round trip costs ~**0.37%** (STT alone 0.20%). Daily trading made **+33.8%** before costs and **−31.5%** after, while the Nifty made +0.8% |
 | What is it useful for then? | Explaining market conditions, flagging your own bad habits (e.g. panic selling), and testing ideas without fooling yourself |
-| Is it running? | Yes — every weekday evening, with a live paper-trading record and a go / no-go review after 60 live days |
+| Is it running? | Yes — every weekday evening, with a live paper-trading record and a go / no-go review after 60 live days (6 of 60 live days done as of 3 Dec 2026: verdict NOT YET) |
 
 Full story: **[docs/CASE_STUDY.md](docs/CASE_STUDY.md)**.
 
@@ -55,6 +57,8 @@ flowchart LR
     A & F & M & R & S & P --- DB
     DB --> API[FastAPI]
     API --> D[Streamlit dashboard]
+    DB -.nightly snapshot.-> HF[(Private Hugging Face dataset)]
+    HF --> SC[Streamlit Community Cloud<br/>online read-only copy]
     MM --> PT[Pre-trade check]
     W[Watchdog 21:30 IST] -.alerts.-> X[macOS / Telegram / e-mail]
     Q -.failure.-> X
@@ -67,7 +71,8 @@ flowchart LR
 | Mining & ML | pandas, mlxtend (Apriori, FP-Growth), scikit-learn (Decision Tree, Naive Bayes, KNN), VADER + finance lexicon |
 | Evaluation | purged monthly walk-forward, overlap-adjusted t-stats, isotonic calibration, cost-aware backtester |
 | Service | FastAPI, Streamlit, Docker Compose, launchd / in-container scheduler |
-| Quality | 81 tests, ruff, GitHub Actions on SQLite and PostgreSQL |
+| Hosting | Streamlit Community Cloud (free) + private Hugging Face dataset for the data snapshot |
+| Quality | 84 tests, ruff, GitHub Actions on SQLite and PostgreSQL |
 
 ## Features
 
@@ -94,6 +99,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/streamlit run app/Home.py               # dashboard
 ```
 
+Online copy: see **[deploy/STREAMLIT_CLOUD.md](deploy/STREAMLIT_CLOUD.md)** (free, no card). Optional login: set the `DASHBOARD_PASSWORD` secret.
 Server option: `docker compose up -d` (database, migrations, scheduled worker, API, dashboard).
 Daily scheduling, imports, alerts and every other detail: **[docs/OPERATIONS.md](docs/OPERATIONS.md)**.
 
@@ -104,6 +110,7 @@ Daily scheduling, imports, alerts and every other detail: **[docs/OPERATIONS.md]
 | [docs/CASE_STUDY.md](docs/CASE_STUDY.md) | what was built, what worked, what failed, and why |
 | [docs/OPERATIONS.md](docs/OPERATIONS.md) | setup, daily schedule, Docker, imports, alerts, stage by stage |
 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | presentation plan, live-demo order, likely viva questions with answers |
+| [deploy/](deploy/) | online hosting (Streamlit Cloud), plus Docker server kits for Azure / Oracle / any Ubuntu host |
 | [docs/adr/](docs/adr/) | the design decisions and their reasons |
 | [MASTER_PROMPT.md](MASTER_PROMPT.md) · [MASTER_PROMPT_V2.md](MASTER_PROMPT_V2.md) | the academic build plan and the upgrade plan |
 
@@ -116,3 +123,15 @@ Daily scheduling, imports, alerts and every other detail: **[docs/OPERATIONS.md]
 | M3 Classification | `src/classification/`, `src/research/`, `src/novel/deja_vu.py` |
 | M4 pandas wrangling | `src/wrangling/` |
 | M5 APIs, XML/HTML, HDF5, Excel, databases | `src/acquisition/`, `src/utils/db.py` |
+
+## Project status (December 2026)
+
+| Part | State |
+|---|---|
+| Academic build (Phases 0–8) and report | complete |
+| Upgrade stages A–I (data, research core, backtests, API, portfolio, paper trading, monitoring, experiments) | complete |
+| Daily automation on the Mac (18:45 run, 21:30 watchdog) | running |
+| Online dashboard | live at https://stocksense-kiran.streamlit.app |
+| Live paper-trading review | collecting evidence — decision after 60 live days |
+
+Planned next: Telegram alerts, real tradebook import, Nifty 100 coverage, an always-on server, and FinBERT on Indian news.

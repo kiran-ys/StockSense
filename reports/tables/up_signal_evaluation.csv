@@ -1,4 +1,4 @@
 model,roc_auc,signal_days,precision_UP,base_rate_UP,lift,avg_next_ret_signal_%,avg_next_ret_all_%
-"Decision Tree (gini, d4)",0.5634,1601,0.2936,0.2273,1.2916,0.2588,0.0636
-Naive Bayes (Gaussian),0.5274,931,0.2932,0.2273,1.2902,0.3046,0.0636
-KNN (k=25),0.5156,931,0.2449,0.2273,1.0775,0.1889,0.0636
+"Decision Tree (gini, d4)",0.5578,1661,0.283,0.2247,1.2593,0.2076,0.0454
+Naive Bayes (Gaussian),0.5162,941,0.271,0.2247,1.206,0.1983,0.0454
+KNN (k=25),0.5147,941,0.2423,0.2247,1.0783,0.1299,0.0454
