@@ -50,7 +50,7 @@ def sync_once() -> bool:
         f = hf_hub_download(repo, "snapshot.tgz", repo_type="dataset", token=token, revision=sha, cache_dir=tmp)
         stage = Path(tmp) / "x"
         with tarfile.open(f) as tar:
-            tar.extractall(stage, members=list(_safe_members(tar)))
+            tar.extractall(stage, members=list(_safe_members(tar)), filter="data")
         for t in TARGETS:
             src, dst = stage / t, PROJECT_ROOT / t
             if not src.exists():

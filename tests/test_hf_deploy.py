@@ -57,3 +57,13 @@ def test_sync_swaps_in_snapshot_and_skips_unchanged(tmp_path, monkeypatch):
         assert c.execute("SELECT x FROM t").fetchone()[0] == 42
     assert (root / "models/m/v1/model.joblib").read_bytes() == b"model"
     assert hs.sync_once() is False  # same revision → nothing downloaded
+
+
+def test_paper_review_is_json_serialisable():
+    import json
+
+    from src.investor.paper import review
+
+    r = review()
+    json.dumps(r["checks"])  # numpy.bool used to break the /paper endpoint
+    assert all(isinstance(v, bool) for v in r["checks"].values())

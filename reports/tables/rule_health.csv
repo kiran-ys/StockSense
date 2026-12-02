@@ -1,375 +1,353 @@
 rule_id,rule,test_lift,recent_days,recent_lift,lift_trend,health
-0,"Gap=GapDown, Nifty=Down, USDINR=RupeeDown → UP",1.064,40,1.022,2.12 0.95 1.61 0.82 1.85 0.46,weakening
-1,"Crude=Down, US=Down, VIX=High → UP",1.257,98,0.787,1.64 0.79,dead
-2,"Nifty=Down, USDINR=RupeeDown, VIX=High → UP",2.155,98,1.667,2.49 0.84,healthy
-3,"Ret5d=WeekDown, US=Down, VIX=High → UP",1.354,65,0.992,1.59 1.00 0.98,weakening
-4,"Ret1d=BigDrop, USDINR=RupeeDown, VIX=High → UP",2.38,61,1.939,0.98 2.28 0.79,healthy
-5,"Ret1d=BigDrop, US=Down, VIX=High → UP",2.161,57,1.452,1.52 2.02 1.32,healthy
-6,"Gap=GapDown, USDINR=RupeeDown, VIX=High → UP",1.269,52,1.03,1.49 1.23 0.42,weakening
-7,"Nifty=Down, USDINR=RupeeDown, Volatility=Wild → UP",1.252,91,1.251,1.18 0.67 0.81 1.10 1.63 0.66,healthy
-8,"Gap=GapDown, Ret1d=BigDrop, USDINR=RupeeDown → UP",1.488,38,1.028,1.00 1.82 3.62 0.73 1.62 0.00,weakening
-9,"Nifty=Down, Ret1d=BigDrop, USDINR=RupeeDown → UP",1.806,65,1.839,1.25 1.22 1.04 1.98 1.97 1.10,healthy
-10,"Gap=GapDown, Ret5d=WeekDown, US=Down → UP",1.447,49,1.203,1.69 2.00 3.11 1.16 1.85 0.92,healthy
-11,"US=Down, VIX=High, Volatility=Wild → UP",1.553,187,1.022,1.38 1.16 0.99,weakening
-12,"Trend=BelowMA20, US=Down, VIX=High → UP",1.486,74,1.122,1.76 1.09 1.20,healthy
-14,"Gap=GapDown, VIX=High, Volatility=Wild → UP",1.11,107,0.783,1.32 0.97 0.68,dead
-15,"Ret1d=BigDrop, Ret5d=WeekDown, US=Down → UP",1.553,51,1.317,1.30 2.33 2.90 1.41 1.01 1.38,healthy
-17,"Ret5d=WeekDown, US=Down, Volatility=Wild → UP",1.425,50,1.38,1.61 1.54 1.81 1.88 0.53 1.47,healthy
-18,"Gap=GapDown, Nifty=Down, Volatility=Wild → UP",1.191,99,1.122,1.32 1.39 2.64 1.60 0.95 0.58,healthy
-19,"Nifty=Down, Trend=BelowMA20, USDINR=RupeeDown → UP",1.203,94,1.351,1.06 0.43 1.28 0.66 1.73 0.00,healthy
-20,"Nifty=Down, US=Down, VIX=High → UP",2.649,98,1.657,1.64 1.66,healthy
-21,"Gap=GapDown, Ret5d=WeekDown, VIX=High → UP",1.711,36,1.307,1.36 1.51 0.98,healthy
-22,"Nifty=Down, Ret5d=WeekDown, US=Down → UP",1.467,50,1.287,1.41 2.00 2.17 1.32 0.00 1.38,healthy
-23,"Gap=GapDown, USDINR=RupeeDown, Volatility=Wild → UP",1.158,61,0.857,1.37 1.43 3.22 0.94 1.13 0.00,dead
-24,"Ret5d=WeekDown, USDINR=RupeeDown, VIX=High → UP",1.749,83,1.448,1.13 1.59 0.50,healthy
-25,"Gap=GapDown, US=Down, VIX=High → UP",1.22,101,0.829,1.94 1.44 0.70,dead
-26,"Crude=Up, Gap=GapDown, USDINR=RupeeDown → UP",1.055,98,0.695,1.51 1.37 1.98 0.52 1.29 0.46,dead
-27,"US=Down, USDINR=RupeeDown, VIX=High → UP",1.257,98,1.057,1.60 1.06,weakening
-28,"Gap=GapDown, Nifty=Down, VIX=High → UP",1.294,68,0.907,1.75 0.70 1.15,weakening
-29,"Ret1d=BigDrop, USDINR=RupeeDown, Volatility=Wild → UP",1.663,58,1.487,0.60 1.20 3.62 1.65 1.68 0.85,healthy
-30,"Gap=GapDown, Ret1d=BigDrop, US=Down → UP",1.309,59,1.048,1.19 2.20 2.90 1.18 1.23 0.59,weakening
-31,"Gap=GapDown, Ret5d=WeekDown, Volatility=Wild → UP",1.438,72,1.544,1.95 1.22 3.11 1.78 1.32 1.18,healthy
-32,"Ret1d=BigDrop, US=Down, Volatility=Wild → UP",1.637,66,1.352,1.59 1.78 3.62 1.88 0.74 1.28,healthy
-33,"Gap=GapDown, Nifty=Down, Ret5d=WeekDown → UP",1.482,74,1.22,1.85 2.10 2.90 1.10 1.33 1.10,healthy
-34,"Gap=GapDown, Volatility=Wild, Volume=Normal → UP",1.165,136,0.985,1.53 1.50 1.45 1.29 0.92 0.72,weakening
-35,"Crude=Down, Trend=BelowMA20, VIX=High → UP",1.12,55,0.873,0.77 0.80 1.22,dead
-36,"Gap=GapDown, Ret1d=BigDrop, VIX=High → UP",1.63,54,1.195,1.03 1.68 0.86,healthy
-37,"Gap=GapDown, Trend=BelowMA20, USDINR=RupeeDown → UP",1.048,75,0.982,1.35 1.04 2.72 0.66 1.69 0.00,weakening
-38,"Crude=Up, Gap=GapDown, Volatility=Wild → UP",1.135,67,0.699,1.28 1.62 2.90 1.27 0.65 0.11,dead
-39,"Nifty=Down, VIX=High, Volatility=Wild → UP",1.955,144,1.44,1.54 1.74 1.15,healthy
-40,"Ret1d=BigDrop, Ret5d=WeekDown, VIX=High → UP",2.359,69,1.873,0.75 2.06 1.30,healthy
-41,"Nifty=Down, Ret5d=WeekDown, VIX=High → UP",2.405,75,1.896,1.02 2.16 1.25,healthy
-42,"Ret1d=BigDrop, Trend=BelowMA20, US=Down → UP",1.043,74,1.176,1.47 1.23 1.45 1.21 1.23 0.79,healthy
-43,"Gap=GapDown, US=Down, Volatility=Wild → UP",1.232,92,1.016,1.32 1.86 2.90 1.45 0.99 0.54,weakening
-44,"Gap=GapDown, Nifty=Down, Ret1d=BigDrop → UP",1.289,91,1.209,1.37 1.33 2.90 1.29 1.33 0.50,healthy
-45,"Gap=GapDown, Trend=BelowMA20, Volatility=Wild → UP",1.082,97,1.206,1.85 0.87 3.62 1.45 1.06 0.00,healthy
-46,"Nifty=Down, Ret1d=BigDrop, VIX=High → UP",2.501,95,1.863,1.21 2.31 1.41,healthy
-47,"Ret5d=WeekDown, VIX=High, Volatility=Wild → UP",1.908,83,1.456,1.04 1.55 1.28,healthy
-50,"Gap=GapDown, Trend=BelowMA20, VIX=High → UP",1.533,66,1.231,1.39 1.30 0.92,healthy
-52,"Trend=BelowMA20, US=Down, Volatility=Wild → UP",1.021,82,1.084,1.75 1.00 2.17 1.48 0.56 1.22,weakening
-53,"Nifty=Down, Ret1d=BigDrop, US=Down → UP",1.467,93,1.31,1.34 1.71 1.04 1.41 0.53 1.49,healthy
-54,"Crude=Up, Gap=GapDown, VIX=High → UP",1.069,70,0.817,1.48 1.36 0.41,dead
-55,"Gap=GapDown, MAcross=MA5<MA20, Volatility=Wild → UP",1.134,126,1.226,1.69 1.21 2.07 1.48 1.05 0.00,healthy
-59,"MAcross=MA5<MA20, Ret1d=BigDrop, US=Down → UP",1.181,81,1.202,1.35 1.89 0.91 1.27 1.18 0.79,healthy
-62,"Gap=GapDown, Ret1d=BigDrop, Volatility=Wild → UP",1.489,84,1.38,1.65 1.65 3.34 2.02 1.10 0.66,healthy
-63,"MAcross=MA5<MA20, US=Down, VIX=High → UP",1.845,124,1.307,1.59 1.10 1.55,healthy
-65,"Gap=GapDown, MAcross=MA5<MA20, VIX=High → UP",1.501,85,1.206,1.39 1.25 0.98,healthy
-66,"Ret1d=BigDrop, VIX=High, Volatility=Wild → UP",2.044,99,1.499,0.83 1.93 1.15,healthy
-67,"Ret5d=WeekDown, Trend=BelowMA20, US=Down → UP",1.025,104,1.063,1.41 1.14 2.42 1.36 0.74 0.50,weakening
-72,"Gap=GapDown, VIX=High, Volume=Normal → UP",1.222,144,0.87,1.65 0.97 0.80,dead
-73,"Gap=GapDown, Ret1d=BigDrop, Ret5d=WeekDown → UP",1.48,77,1.538,1.63 1.33 2.17 1.75 1.46 1.10,healthy
-74,"MAcross=MA5<MA20, Ret5d=WeekDown, US=Down → UP",1.086,108,1.119,1.33 1.38 2.17 1.45 0.78 0.50,healthy
-75,"VIX=High, Volatility=Wild, Volume=Spike → UP",1.545,94,1.077,0.53 1.56 0.89,weakening
-76,"Nifty=Down, US=Down, Volatility=Wild → UP",1.351,114,1.262,1.49 0.94 0.81 1.41 0.68 1.47,healthy
-77,"Gap=GapDown, Sent=NoNews, USDINR=RupeeDown → UP",1.052,69,0.692,1.46 1.26 2.17 0.66 0.87 0.00,dead
-78,"Gap=GapDown, NewsFlow=None, USDINR=RupeeDown → UP",1.052,69,0.692,1.46 1.26 2.17 0.66 0.87 0.00,dead
-80,"Gap=GapDown, VIX=High → UP",1.247,254,0.885,1.51 1.00 0.81,dead
-81,"Gap=GapDown, Volatility=Wild → UP",1.138,222,1.003,1.39 1.29 1.87 1.32 0.96 0.68,weakening
-82,"Gap=GapDown, US=Down, USDINR=RupeeDown → UP",1.149,87,0.795,1.83 1.63 1.98 0.62 1.29,dead
-83,"Nifty=Down, Ret5d=WeekDown, Volatility=Wild → UP",1.722,89,1.639,1.69 1.45 1.81 1.49 1.69 1.84,healthy
-85,"Ret5d=WeekDown, Sent=NoNews, US=Down → UP",1.4,61,1.238,1.49 1.47 2.67 1.28 1.06 1.53,healthy
-86,"NewsFlow=None, Ret5d=WeekDown, US=Down → UP",1.4,61,1.238,1.49 1.47 2.67 1.28 1.06 1.53,healthy
-87,"Gap=GapDown, Nifty=Down, Volume=Normal → UP",1.006,136,0.813,1.83 1.12 2.13 0.60 0.91 1.48,dead
-88,"US=Down, VIX=High, Volume=Normal → UP",1.727,265,1.137,1.89 1.00 1.18,healthy
-90,"Ret5d=WeekDown, USDINR=RupeeDown, Volatility=Wild → UP",1.325,65,1.23,1.23 1.22 4.14 1.10 1.37 0.92,healthy
-91,"Nifty=Down, Ret1d=BigDrop, Volatility=Wild → UP",1.69,126,1.63,1.31 1.25 2.42 1.86 1.67 1.30,healthy
-92,"Trend=BelowMA20, USDINR=RupeeDown, VIX=High → UP",1.805,117,1.517,1.30 1.57 0.00,healthy
-94,"US=Down, USDINR=RupeeDown, Volatility=Wild → UP",1.1,92,0.961,1.20 1.33 2.23 1.00 0.94,weakening
-96,"Crude=Up, US=Down, Volatility=Wild → UP",1.23,141,1.006,1.31 1.19 2.23 1.20 0.94 0.96,weakening
-97,"Ret5d=WeekDown, US=Down → UP",1.234,131,1.147,1.41 1.57 2.03 1.36 0.92 0.98,healthy
-100,"Gap=GapDown, Ret5d=WeekDown, Trend=BelowMA20 → UP",1.059,123,1.1,1.57 1.00 1.81 1.08 1.21 0.39,weakening
-101,"Ret1d=BigDrop, VIX=High, Volume=Normal → UP",2.241,106,1.661,1.24 1.92 1.38,healthy
-102,"Crude=Down, MAcross=MA5<MA20, VIX=High → UP",1.613,90,1.177,0.75 0.94 1.73,healthy
-105,"Gap=GapDown, Ret1d=BigDrop, Volume=Normal → UP",1.342,90,1.128,1.33 1.78 1.93 1.00 1.43 0.85,healthy
-106,"Crude=Down, VIX=High, Volatility=Wild → UP",1.412,162,0.942,0.98 1.00 0.92,weakening
-107,"MAcross=MA5<MA20, US=Down, Volatility=Wild → UP",1.143,128,1.085,1.37 1.11 2.23 1.51 0.58 1.44,weakening
-109,"Gap=GapDown, MAcross=MA5<MA20, Ret5d=WeekDown → UP",1.107,124,1.121,1.49 1.20 1.45 1.06 1.25 0.46,healthy
-114,"Trend=BelowMA20, VIX=High, Volatility=Wild → UP",1.955,90,1.591,1.21 1.66 1.15,healthy
-116,"Sent=NoNews, US=Down, VIX=High → UP",1.302,125,0.906,1.64 0.92 0.89,weakening
-117,"NewsFlow=None, US=Down, VIX=High → UP",1.302,125,0.906,1.64 0.92 0.89,weakening
-118,"Gap=GapDown, Ret1d=BigDrop, Trend=BelowMA20 → UP",1.043,103,1.232,1.52 0.52 1.45 1.29 1.26 0.69,healthy
-119,"Gap=GapDown, Ret5d=WeekDown, Sent=NoNews → UP",1.275,59,1.284,1.57 1.30 2.42 1.28 1.34 0.00,healthy
-120,"Gap=GapDown, NewsFlow=None, Ret5d=WeekDown → UP",1.275,59,1.284,1.57 1.30 2.42 1.28 1.34 0.00,healthy
-121,"Nifty=Down, Trend=BelowMA20, Volatility=Wild → UP",1.288,140,1.356,1.61 0.63 1.45 1.24 1.44 1.10,healthy
-122,"Ret1d=BigDrop, Sent=NoNews, USDINR=RupeeDown → UP",1.63,40,1.657,1.06 1.41 3.02 1.43 2.38 0.00,healthy
-123,"NewsFlow=None, Ret1d=BigDrop, USDINR=RupeeDown → UP",1.63,40,1.657,1.06 1.41 3.02 1.43 2.38 0.00,healthy
-124,"USDINR=RupeeDown, VIX=High, Volatility=Wild → UP",1.612,131,1.232,0.93 1.61 0.78,healthy
-126,"Ret1d=BigDrop, Sent=NoNews, US=Down → UP",1.485,44,1.277,1.37 2.07 1.61 1.16 2.22 1.10,healthy
-127,"NewsFlow=None, Ret1d=BigDrop, US=Down → UP",1.485,44,1.277,1.37 2.07 1.61 1.16 2.22 1.10,healthy
-128,"US=Down, VIX=High → UP",1.576,441,1.046,1.61 1.06 1.04,weakening
-129,"Ret1d=BigDrop, USDINR=RupeeDown → UP",1.627,116,1.456,1.06 1.51 2.56 1.10 1.79 0.79,healthy
-130,"Ret1d=BigDrop, US=Down → UP",1.475,132,1.233,1.33 2.07 1.21 1.21 1.14 1.32,healthy
-131,"Ret1d=BigDrop, Trend=BelowMA20, VIX=High → UP",2.226,83,1.826,0.93 1.95 1.00,healthy
-133,"Crude=Up, Nifty=Down, Ret1d=BigDrop → UP",1.148,41,1.092,1.13 1.04 1.55 0.53 1.10,weakening
-134,"Gap=GapDown, Ret5d=WeekDown → UP",1.286,139,1.227,1.50 1.43 1.93 1.18 1.34 0.98,healthy
-135,"Gap=GapDown, MAcross=MA5<MA20, Ret1d=BigDrop → UP",1.144,111,1.262,1.57 1.14 1.21 1.32 1.26 0.79,healthy
-137,"Ret1d=BigDrop, Ret5d=WeekDown, Volatility=Wild → UP",1.687,100,1.667,1.46 1.86 2.42 2.02 1.49 1.38,healthy
-140,"MAcross=MA5<MA20, Nifty=Down, Volatility=Wild → UP",1.198,179,1.311,1.24 0.64 0.81 1.40 1.27 1.10,healthy
-142,"Ret5d=WeekDown, Trend=BelowMA20, VIX=High → UP",1.567,132,1.288,0.92 1.41 0.58,healthy
-143,"Nifty=Down, USDINR=Flat, Volatility=Wild → DOWN",1.132,120,1.081,1.09 0.79 0.82 1.31,weakening
-144,"Nifty=Down, Ret1d=BigDrop, Ret5d=WeekDown → UP",1.898,126,1.914,1.41 1.63 2.90 1.94 1.93 1.65,healthy
-148,"Gap=GapDown, MAcross=MA5<MA20, US=Down → UP",1.009,126,0.929,1.51 1.43 2.90 0.80 1.74 0.83,weakening
-150,"Ret1d=BigDrop, VIX=High → UP",2.174,168,1.608,0.87 1.89 1.31,healthy
-151,"Crude=Down, US=Up, USDINR=RupeeUp → UP",1.033,196,1.162,1.34 0.90 1.04 1.48 0.23 1.46,healthy
-152,"Ret1d=BigRise, US=Flat, Volatility=Wild → DOWN",1.284,106,1.248,3.01 0.91 1.98 1.69 1.38 0.45,healthy
-154,"Crude=Up, Nifty=Down, VIX=High → UP",1.347,49,0.843,0.84,dead
-155,"Crude=Down, US=Down, Volume=Normal → UP",1.257,91,0.955,1.36 0.98 0.95,weakening
-156,"Nifty=Down, Trend=BelowMA20, VIX=High → UP",2.162,116,1.785,1.18 1.90 0.85,healthy
-157,"Nifty=Down, VIX=High, Volume=Normal → UP",2.187,167,1.623,1.84 1.73 1.47,healthy
-158,"Gap=GapDown, US=Down, Volume=Normal → UP",1.03,154,0.803,1.87 1.39 1.45 0.61 1.97 0.79,dead
-162,"Crude=Down, MAcross=MA5<MA20, Nifty=Up → UP",1.138,69,0.839,1.83 1.11 0.25 1.95,dead
-163,"Gap=GapUp, US=Flat, Volatility=Wild → DOWN",1.218,96,1.234,2.23 0.61 2.17 1.71 1.16 0.32,healthy
-164,"MAcross=MA5>MA20, Nifty=Down, VIX=High → UP",2.062,160,1.332,1.58 0.92 1.42,healthy
-165,"US=Flat, VIX=Mid, Volatility=Wild → DOWN",1.057,170,1.098,1.81 0.91 1.15 1.08,weakening
-166,"MAcross=MA5<MA20, VIX=High, Volatility=Wild → UP",1.977,138,1.545,1.02 1.57 1.46,healthy
-167,"Gap=GapDown, Ret1d=BigDrop, Sent=NoNews → UP",1.434,62,1.435,1.32 1.49 2.52 1.70 1.34 0.00,healthy
-168,"Gap=GapDown, NewsFlow=None, Ret1d=BigDrop → UP",1.434,62,1.435,1.32 1.49 2.52 1.70 1.34 0.00,healthy
-169,"MAcross=MA5<MA20, Volatility=Wild, Volume=Spike → UP",1.292,98,1.266,2.01 1.27 2.42 1.56 1.14 0.69,healthy
-170,"Crude=Flat, USDINR=RupeeUp, Volatility=Wild → UP",1.489,176,1.304,0.26 1.33 0.33 2.11 1.36 1.08,healthy
-171,"Crude=Up, Ret5d=WeekDown, VIX=High → UP",1.152,42,0.946,1.13 0.97 0.69,weakening
-174,"USDINR=RupeeUp, VIX=High, Volatility=Wild → UP",1.433,218,0.914,0.98 0.35 1.05,weakening
-176,"Nifty=Down, Volatility=Wild, Volume=Normal → UP",1.338,169,1.256,1.06 0.97 0.66 1.12 1.32 1.28,healthy
-179,"MAcross=MA5<MA20, Ret5d=WeekDown, VIX=High → UP",1.6,132,1.316,0.83 1.44 0.58,healthy
-180,"Trend=BelowMA20, USDINR=Flat, Volatility=Wild → DOWN",1.167,168,1.051,1.73 0.85 1.49 0.67 1.33 1.81,weakening
-184,"Gap=GapDown, Ret1d=BigDrop → UP",1.304,159,1.173,1.31 1.52 2.15 1.23 1.28 0.86,healthy
-185,"Trend=BelowMA20, US=Flat, Volatility=Wild → DOWN",1.02,170,0.878,1.80 0.87 1.12 0.95 0.77 1.81,dead
-187,"Crude=Down, USDINR=RupeeUp, Volatility=Wild → UP",1.06,110,0.708,1.09 1.56 0.97 0.80 0.34 0.80,dead
-188,"USDINR=RupeeDown, VIX=High, Volume=Normal → UP",1.51,169,1.23,1.12 1.41 0.55,healthy
-189,"Crude=Flat, USDINR=Flat, Volatility=Wild → DOWN",1.286,207,1.238,1.48 1.22 1.34 1.38 0.97 1.81,healthy
-190,"Gap=GapDown, Sent=NoNews, US=Down → UP",1.001,108,0.607,1.74 1.59 1.67 0.58 0.85 0.52,dead
-191,"Gap=GapDown, NewsFlow=None, US=Down → UP",1.001,108,0.607,1.74 1.59 1.67 0.58 0.85 0.52,dead
-192,"Ret5d=WeekDown, VIX=High → UP",1.644,174,1.289,0.83 1.45 0.90,healthy
-193,"Nifty=Down, Sent=NoNews, VIX=High → UP",1.98,80,1.499,1.49 1.56 1.38,healthy
-194,"NewsFlow=None, Nifty=Down, VIX=High → UP",1.98,80,1.499,1.49 1.56 1.38,healthy
-195,"Nifty=Down, Ret1d=BigDrop, Trend=BelowMA20 → UP",1.467,169,1.71,1.41 0.61 1.21 1.74 1.74 0.92,healthy
-196,"Crude=Down, VIX=High, Volume=Normal → UP",1.254,200,0.837,1.06 0.70 0.89,dead
-197,"MAcross=MA5>MA20, USDINR=RupeeDown, VIX=High → UP",1.338,148,0.946,1.00 1.14 0.83,weakening
-198,"MAcross=MA5<MA20, USDINR=RupeeUp, Volatility=Wild → UP",1.138,160,1.089,1.23 1.67 0.52 1.39 0.82 1.46,weakening
-202,"MAcross=MA5<MA20, Ret1d=BigDrop, Volatility=Wild → UP",1.583,128,1.654,1.26 2.00 1.67 1.90 1.53 0.92,healthy
-203,"Ret1d=BigDrop, Trend=BelowMA20, Volatility=Wild → UP",1.496,119,1.606,1.13 1.67 1.81 1.86 1.51 0.79,healthy
-204,"Nifty=Down, VIX=High → UP",2.095,294,1.523,1.38 1.66 1.39,healthy
-206,"Sent=NoNews, USDINR=RupeeDown, VIX=High → UP",1.441,116,1.138,1.12 1.23 0.85,healthy
-207,"NewsFlow=None, USDINR=RupeeDown, VIX=High → UP",1.441,116,1.138,1.12 1.23 0.85,healthy
-208,"Trend=BelowMA20, VIX=Mid, Volatility=Wild → DOWN",1.25,185,1.16,1.73 1.18 0.00 0.67 1.41,healthy
-209,"Nifty=Down, Sent=NoNews, Volatility=Wild → UP",1.138,120,1.163,1.08 1.07 1.16 1.01 1.28 1.27,healthy
-210,"NewsFlow=None, Nifty=Down, Volatility=Wild → UP",1.138,120,1.163,1.08 1.07 1.16 1.01 1.28 1.27,healthy
-211,"Nifty=Down, Volatility=Wild → UP",1.288,297,1.238,1.14 0.97 1.07 1.29 1.25 1.15,healthy
-216,"Crude=Up, USDINR=RupeeDown, Volatility=Wild → UP",1.023,144,0.748,1.29 1.24 2.23 0.59 0.94 0.66,dead
-218,"Ret5d=WeekDown, USDINR=Flat, Volatility=Wild → DOWN",1.361,97,1.24,0.64 1.26 1.24 0.94 1.57 1.21,healthy
-222,"Crude=Up, USDINR=RupeeDown, VIX=High → UP",1.287,147,0.985,1.30 1.06 0.84,weakening
-224,"USDINR=RupeeDown, VIX=High → UP",1.511,294,1.18,1.12 1.38 0.79,healthy
-225,"MAcross=MA5<MA20, Nifty=Down, Ret1d=BigDrop → UP",1.467,177,1.691,1.33 0.80 1.21 1.73 1.71 0.92,healthy
-228,"VIX=High, Volatility=Wild, Volume=Normal → UP",1.475,331,1.032,1.02 1.19 0.94,weakening
-229,"MAcross=MA5<MA20, US=Flat, Volatility=Wild → DOWN",1.268,264,1.121,1.79 0.97 1.41 1.31 0.95 0.91,healthy
-231,"Ret1d=BigDrop, Ret5d=WeekDown, Volume=Normal → UP",1.551,124,1.477,1.28 2.07 1.45 1.04 1.92 1.50,healthy
-232,"Ret1d=BigDrop, Volatility=Wild, Volume=Normal → UP",1.499,124,1.323,0.96 1.62 1.21 1.13 1.47 1.30,healthy
-233,"Crude=Down, US=Down → UP",1.078,147,0.883,1.15 1.08 0.79,dead
-235,"Trend=BelowMA20, USDINR=RupeeDown, Volatility=Wild → UP",1.092,105,1.046,1.24 0.86 4.03 0.86 1.21 0.00,weakening
-237,"US=Down, Volatility=Wild, Volume=Normal → UP",1.447,175,1.184,1.00 1.20 1.04 1.70 0.92 1.15,healthy
-238,"Crude=Flat, Ret5d=WeekDown, Volatility=Wild → DOWN",1.202,110,1.051,2.12 2.23 1.08 0.78 1.04 1.51,weakening
-239,"US=Flat, USDINR=Flat, Volatility=Wild → DOWN",1.224,208,1.07,2.38 0.99 1.61 1.43 0.89 0.56,weakening
-240,"Crude=Up, Nifty=Up, US=Flat → DOWN",1.566,196,1.438,1.44,healthy
-242,"Sent=NoNews, US=Down, Volatility=Wild → UP",1.188,116,1.05,1.11 1.08 2.59 1.22 1.05 0.86,weakening
-243,"NewsFlow=None, US=Down, Volatility=Wild → UP",1.188,116,1.05,1.11 1.08 2.59 1.22 1.05 0.86,weakening
-246,"MAcross=MA5<MA20, USDINR=Flat, Volatility=Wild → DOWN",1.318,263,1.129,1.22 1.31 1.80 1.08 1.17 1.09,healthy
-250,"Ret1d=BigDrop, Volatility=Wild → UP",1.561,207,1.455,1.07 1.55 2.28 1.70 1.46 1.15,healthy
-251,"Trend=BelowMA20, US=Up, VIX=High → UP",1.338,125,1.124,1.12,healthy
-252,"MAcross=MA5<MA20, Ret1d=BigDrop, Ret5d=WeekDown → UP",1.493,178,1.55,1.32 2.00 2.07 1.47 1.68 0.79,healthy
-255,"US=Down, Volatility=Wild → UP",1.268,306,1.04,1.12 1.03 1.91 1.26 0.97 0.99,weakening
-257,"US=Flat, Volatility=Wild, Volume=Normal → DOWN",1.045,260,0.929,1.71 0.97 1.63 1.17 0.79 0.83,weakening
-258,"Crude=Up, US=Flat, Volatility=Wild → DOWN",1.176,177,1.259,1.04 0.47 1.65 1.11 1.39 1.13,healthy
-259,"VIX=High, Volume=Spike → UP",1.622,179,1.126,0.88 1.49 0.98,healthy
-260,"USDINR=RupeeUp, Volatility=Wild, Volume=Normal → UP",1.226,216,0.937,0.88 1.55 0.76 1.07 0.56 1.14,weakening
-262,"Nifty=Down, Ret1d=BigDrop, Volume=Normal → UP",1.578,156,1.627,1.45 1.18 1.36 1.44 1.88 1.51,healthy
-263,"Nifty=Down, Ret1d=BigDrop → UP",1.532,244,1.575,1.26 1.13 1.74 1.58 1.65 1.41,healthy
-264,"Crude=Up, Ret1d=BigDrop, Sent=NoNews → UP",1.252,27,1.144,1.65 1.26 1.71 0.94 2.22 0.00,healthy
-265,"Crude=Up, NewsFlow=None, Ret1d=BigDrop → UP",1.252,27,1.144,1.65 1.26 1.71 0.94 2.22 0.00,healthy
-266,"Ret5d=WeekDown, US=Flat, Volatility=Wild → DOWN",1.145,105,1.005,1.35 1.31 0.95 1.15 0.74 1.26,weakening
-267,"VIX=High, Volatility=Wild → UP",1.514,555,1.058,0.96 1.29 0.94,weakening
-268,"Sent=NoNews, Volatility=Wild, Volume=Spike → UP",1.343,34,1.424,1.59 1.39 1.32 1.32 1.99 0.46,healthy
-269,"NewsFlow=None, Volatility=Wild, Volume=Spike → UP",1.343,34,1.424,1.59 1.39 1.32 1.32 1.99 0.46,healthy
-270,"Crude=Up, Ret1d=BigDrop → UP",1.152,81,0.942,1.35 1.26 1.38 0.77 1.10 1.25,weakening
-271,"Nifty=Up, US=Flat, Volatility=Wild → DOWN",1.171,197,1.182,2.86 0.57 0.79 2.73 1.23 0.70,healthy
-273,"Ret1d=BigDrop, Ret5d=WeekDown, Trend=BelowMA20 → UP",1.46,179,1.541,1.27 1.70 2.31 1.47 1.68 0.69,healthy
-274,"Nifty=Down, Ret5d=WeekDown, Trend=BelowMA20 → UP",1.48,186,1.563,1.41 0.87 2.64 1.52 1.68 0.61,healthy
-275,"Gap=GapUp, Ret1d=BigRise, US=Up → UP",1.222,77,1.032,1.99 1.48 1.00 1.20 0.85 1.10,weakening
-276,"Ret5d=WeekDown, Trend=BelowMA20, Volatility=Wild → UP",1.207,185,1.311,1.28 1.37 1.81 1.50 1.21 0.69,healthy
-279,"Sent=NoNews, Trend=BelowMA20, Volume=Spike → UP",1.025,45,0.751,1.06 1.42 2.00 0.78 0.67,dead
-280,"NewsFlow=None, Trend=BelowMA20, Volume=Spike → UP",1.025,45,0.751,1.06 1.42 2.00 0.78 0.67,dead
-281,"Crude=Flat, Gap=GapDown, US=Flat → UP",1.073,89,1.455,0.00 0.32 0.67 0.82 1.90 1.38,healthy
-282,"Ret1d=BigDrop, Ret5d=WeekDown, Sent=NoNews → UP",1.72,75,1.956,1.06 1.95 2.42 1.99 1.98 1.38,healthy
-283,"NewsFlow=None, Ret1d=BigDrop, Ret5d=WeekDown → UP",1.72,75,1.956,1.06 1.95 2.42 1.99 1.98 1.38,healthy
-291,"Ret5d=WeekDown, Sent=NoNews, USDINR=RupeeDown → UP",1.49,74,1.374,1.21 1.54 3.62 1.28 1.54 0.00,healthy
-292,"NewsFlow=None, Ret5d=WeekDown, USDINR=RupeeDown → UP",1.49,74,1.374,1.21 1.54 3.62 1.28 1.54 0.00,healthy
-294,"Ret1d=BigDrop, Ret5d=WeekDown → UP",1.543,202,1.582,1.21 1.87 2.00 1.54 1.67 1.30,healthy
-295,"Nifty=Flat, USDINR=RupeeUp, Volatility=Wild → UP",1.129,183,1.01,0.67 1.28 0.97 1.32 1.36 0.62,weakening
-297,"MAcross=MA5<MA20, Ret5d=WeekDown, Volatility=Wild → UP",1.265,185,1.331,1.28 1.62 2.01 1.48 1.23 0.92,healthy
-301,"Ret5d=WeekDown, Trend=BelowMA20, Volume=Spike → UP",1.432,87,1.461,1.21 1.44 3.05 1.65 1.33 0.69,healthy
-305,"Ret5d=WeekDown, Trend=BelowMA20, USDINR=RupeeDown → UP",1.273,149,1.242,1.13 1.21 2.42 1.08 1.40 0.00,healthy
-306,"Volatility=Wild, Volume=Spike → UP",1.333,197,1.187,1.53 1.28 1.51 1.40 1.31 0.89,healthy
-307,"Ret1d=BigRise, US=Up, Volatility=Wild → UP",1.141,72,0.887,2.34 1.67 0.66 1.47 0.72 0.92,dead
-308,"Crude=Up, Nifty=Up, Volume=Normal → DOWN",1.309,196,1.265,1.38 0.97,healthy
-310,"Crude=Down, Volatility=Wild → UP",1.094,281,0.968,1.21 1.43 0.95 1.18 0.73 0.92,weakening
-311,"Nifty=Down, Ret5d=WeekDown, Sent=NoNews → UP",1.658,88,1.686,1.06 1.57 3.22 1.65 1.68 1.97,healthy
-312,"NewsFlow=None, Nifty=Down, Ret5d=WeekDown → UP",1.658,88,1.686,1.06 1.57 3.22 1.65 1.68 1.97,healthy
-313,"Gap=GapUp, US=Up, USDINR=RupeeUp → UP",1.119,91,1.272,1.32 0.90 0.46 1.98 0.35 1.38,healthy
-314,"Nifty=Down, US=Down, Volume=Normal → UP",1.134,170,1.036,2.42 0.76 0.81 0.72 0.50 1.77,weakening
-315,"Ret5d=WeekDown, USDINR=RupeeDown → UP",1.391,171,1.261,1.12 1.58 2.54 1.06 1.47 0.50,healthy
-316,"Ret1d=BigRise, VIX=High, Volume=Normal → DOWN",1.015,149,1.131,1.41 0.86 1.24,healthy
-317,"Ret5d=WeekFlat, USDINR=RupeeUp, Volatility=Wild → UP",1.075,170,0.883,1.03 1.30 1.04 1.15 0.67 0.92,dead
-319,"USDINR=Flat, Volatility=Wild, Volume=Normal → DOWN",1.231,260,1.133,0.84 1.11 1.86 1.34 1.06 1.08,healthy
-320,"MAcross=MA5<MA20, Nifty=Down, Ret5d=WeekDown → UP",1.521,183,1.588,1.30 1.17 2.17 1.56 1.70 0.61,healthy
-321,"MAcross=MA5<MA20, Ret1d=BigDrop, Volatility=Wild → DOWN",1.09,128,0.977,1.55 0.83 1.83 0.47 1.20 2.72,weakening
-323,"Ret5d=WeekDown, Sent=NoNews, Volatility=Wild → UP",1.209,100,1.25,1.15 1.49 1.88 1.24 1.20 1.57,healthy
-324,"NewsFlow=None, Ret5d=WeekDown, Volatility=Wild → UP",1.209,100,1.25,1.15 1.49 1.88 1.24 1.20 1.57,healthy
-325,"Trend=BelowMA20, VIX=High → UP",1.724,268,1.403,0.96 1.44 1.12,healthy
-326,"Nifty=Flat, VIX=Mid, Volatility=Wild → DOWN",1.054,87,1.017,1.39 1.12 0.79 1.45 0.15,weakening
-327,"Crude=Down, Nifty=Up, US=Up → UP",1.145,147,0.775,1.50 1.14 0.30 1.01,dead
-328,"Nifty=Down, USDINR=Flat, Volume=Normal → DOWN",1.061,223,0.941,1.43 0.61 0.67 1.34,weakening
-329,"Nifty=Down, US=Down → UP",1.078,294,0.974,1.64 0.90 0.74 0.72 0.38 1.66,weakening
-330,"Gap=NoGap, Nifty=Down, Volatility=Wild → DOWN",1.124,159,1.005,0.99 1.53 1.27 0.81 1.35 0.60,weakening
-331,"Ret1d=BigRise, US=Flat, Volume=Normal → DOWN",1.08,113,0.945,1.70 0.68 2.26 0.93 1.20 0.54,weakening
-332,"Nifty=Down, Ret5d=WeekDown → UP",1.576,206,1.536,1.15 1.44 2.42 1.45 1.67 1.25,healthy
-333,"Crude=Down, Ret1d=BigDrop → UP",1.076,100,1.247,1.09 2.66 1.67 1.43 0.82 0.85,healthy
-334,"Ret5d=WeekDown, Volatility=Wild → UP",1.269,221,1.315,1.16 1.47 1.45 1.42 1.23 1.28,healthy
-335,"RSI=Oversold, Ret5d=WeekDown, Trend=BelowMA20 → UP",1.413,124,1.42,1.11 1.87 4.83 1.61 1.31,healthy
-336,"MAcross=MA5<MA20, RSI=Oversold, Ret5d=WeekDown → UP",1.413,124,1.42,1.11 1.87 4.83 1.61 1.31,healthy
-337,"MAcross=MA5<MA20, Trend=BelowMA20, Volume=Spike → UP",1.26,141,1.293,1.25 1.52 2.34 1.32 1.28 0.92,healthy
-338,"MAcross=MA5<MA20, US=Up, VIX=High → UP",1.425,176,1.176,1.15 2.20,healthy
-341,"Trend=BelowMA20, Volatility=Wild, Volume=Normal → DOWN",1.23,216,1.048,1.61 1.33 1.59 0.84 1.20 1.09,weakening
-342,"RSI=Oversold, Ret5d=WeekDown → UP",1.413,124,1.42,1.11 1.87 4.83 1.61 1.31,healthy
-343,"Gap=GapUp, US=Up, Volatility=Wild → UP",1.418,108,1.059,2.07 2.07 0.69 0.73 1.23 0.97,weakening
-345,"Gap=NoGap, VIX=Mid, Volatility=Wild → DOWN",1.276,198,1.3,1.19 1.14 1.19 0.84 1.44,healthy
-352,"Ret1d=BigDrop, Ret5d=WeekDown, Volatility=Wild → DOWN",1.24,100,1.068,1.49 1.45 1.59 0.88 1.13 1.36,weakening
-353,"Ret5d=WeekDown, Volatility=Wild, Volume=Normal → DOWN",1.41,127,1.24,1.17 1.26 1.73 1.31 1.35 0.64,healthy
-355,"Ret5d=WeekDown, Volume=Spike → UP",1.497,95,1.533,1.14 1.52 2.52 1.72 1.35 1.38,healthy
-358,"Ret1d=BigDrop, Trend=BelowMA20, Volatility=Wild → DOWN",1.161,119,0.961,1.59 1.45 1.98 0.46 1.08 3.11,weakening
-359,"Crude=Up, Nifty=Flat, VIX=High → UP",1.706,49,1.434,1.17 1.43,healthy
-360,"Ret1d=Drop, VIX=High, Volume=Normal → UP",1.359,136,0.996,1.24 0.98 1.01,weakening
-361,"Crude=Down, Sent=NoNews, VIX=High → UP",1.328,116,0.912,0.89 0.84 0.96,weakening
-362,"Crude=Down, NewsFlow=None, VIX=High → UP",1.328,116,0.912,0.89 0.84 0.96,weakening
-363,"Crude=Up, Sent=NoNews, Volume=Spike → UP",1.056,27,0.757,1.63 1.25 0.99 0.47 1.23 0.69,dead
-364,"Crude=Up, NewsFlow=None, Volume=Spike → UP",1.056,27,0.757,1.63 1.25 0.99 0.47 1.23 0.69,dead
-367,"Crude=Down, USDINR=RupeeUp, VIX=High → UP",1.048,147,0.675,0.84 0.23 0.90,dead
-369,"MAcross=MA5<MA20, Ret1d=BigRise, Volatility=Wild → DOWN",1.284,123,1.088,1.54 1.57 1.98 1.42 1.05 0.39,weakening
-370,"Crude=Down, VIX=High → UP",1.36,343,0.911,0.84 0.83 0.94,weakening
-374,"Nifty=Down, RSI=Neutral, USDINR=Flat → DOWN",1.001,297,0.884,1.35 0.55 0.67 1.19,dead
-376,"Ret5d=WeekFlat, US=Flat, Volatility=Wild → DOWN",1.015,235,0.959,1.85 0.85 1.33 1.17 1.01 0.61,weakening
-380,"MAcross=MA5<MA20, Nifty=Down, USDINR=Flat → DOWN",1.084,281,0.924,1.74 0.37 0.62 1.26,weakening
-384,"RSI=Neutral, USDINR=Flat, Volatility=Wild → DOWN",1.12,397,1.053,0.87 1.08 1.31 1.12 0.94 1.15,weakening
-385,"MAcross=MA5<MA20, VIX=Mid, Volatility=Wild → DOWN",1.258,280,1.225,1.40 1.04 1.36 0.93 1.34,healthy
-386,"USDINR=RupeeUp, Volatility=Wild → UP",1.237,365,1.004,0.99 1.39 0.59 1.24 0.80 1.05,weakening
-387,"Ret1d=BigRise, Volatility=Wild, Volume=Normal → DOWN",1.108,142,1.127,1.82 0.85 1.49 1.17 0.96 1.33,healthy
-388,"MAcross=MA5<MA20, Volatility=Wild, Volume=Normal → DOWN",1.27,335,1.079,1.47 1.50 1.68 0.99 1.17 0.82,weakening
-389,"Crude=Flat, Trend=BelowMA20, Volatility=Wild → DOWN",1.042,177,0.891,2.04 1.45 1.25 0.80 0.75 3.89,dead
-392,"Trend=BelowMA20, Volume=Spike → UP",1.212,145,1.257,1.13 1.37 2.26 1.29 1.28 0.55,healthy
-393,"USDINR=RupeeUp, VIX=High, Volume=Normal → UP",1.444,262,0.914,0.96 0.17 1.17,weakening
-396,"Crude=Down, Gap=GapUp, US=Up → UP",1.331,114,1.15,1.52 1.18 0.43 2.20 0.69 1.09,healthy
-399,"Crude=Up, Volume=Spike → UP",1.012,107,0.816,1.41 1.26 0.95 0.66 1.03 0.69,dead
-402,"Gap=NoGap, Trend=BelowMA20, Volatility=Wild → DOWN",1.052,211,0.939,1.91 1.06 1.30 0.64 1.09 1.81,weakening
-403,"Crude=Up, MAcross=MA5<MA20, Nifty=Down → DOWN",1.009,110,0.803,1.57 0.68 0.29 1.92 0.00,dead
-405,"Trend=BelowMA20, Volatility=Wild → UP",1.048,368,1.094,1.07 1.11 1.76 1.14 1.05 1.15,weakening
-406,"Ret5d=WeekFlat, USDINR=Flat, Volatility=Wild → DOWN",1.07,202,1.051,1.87 1.05 1.22 0.81 1.04 1.51,weakening
-410,"Ret1d=BigRise, VIX=High, Volatility=Wild → DOWN",1.002,128,1.104,2.65 1.05 1.12,healthy
-411,"MAcross=MA5<MA20, Ret1d=BigDrop, Trend=BelowMA20 → UP",1.328,265,1.517,1.11 1.31 1.59 1.49 1.57 1.10,healthy
-412,"Gap=GapUp, MAcross=MA5<MA20, US=Flat → DOWN",1.183,118,1.176,1.77 0.92 0.95 1.14 1.17 2.72,healthy
-413,"Ret1d=BigDrop, Volatility=Wild, Volume=Normal → DOWN",1.049,124,0.945,1.84 1.24 1.59 0.80 1.27 0.60,weakening
-416,"MAcross=MA5<MA20, USDINR=RupeeDown, Volatility=Wild → UP",1.052,140,1.017,1.20 0.87 3.02 0.73 1.25,weakening
-417,"Crude=Up, Ret5d=WeekDown, Trend=BelowMA20 → UP",1.006,124,1.066,1.15 1.12 2.42 1.41 0.64 0.00,weakening
-419,"Sent=NoNews, USDINR=Flat, Volatility=Wild → DOWN",1.071,179,0.884,1.01 1.17 1.34 1.13 0.53 1.09,dead
-420,"NewsFlow=None, USDINR=Flat, Volatility=Wild → DOWN",1.071,179,0.884,1.01 1.17 1.34 1.13 0.53 1.09,dead
-421,"RSI=Neutral, US=Flat, Volatility=Wild → DOWN",1.102,417,1.018,1.64 0.96 1.29 1.25 0.97 0.73,weakening
-422,"Sent=NoNews, US=Flat, Volatility=Wild → DOWN",1.027,212,0.888,1.61 0.97 1.31 1.33 0.55 0.44,dead
-423,"NewsFlow=None, US=Flat, Volatility=Wild → DOWN",1.027,212,0.888,1.61 0.97 1.31 1.33 0.55 0.44,dead
-425,"Ret1d=BigDrop, Sent=NoNews, Trend=BelowMA20 → UP",1.274,111,1.668,0.97 1.20 1.76 1.65 1.71 1.38,healthy
-426,"NewsFlow=None, Ret1d=BigDrop, Trend=BelowMA20 → UP",1.274,111,1.668,0.97 1.20 1.76 1.65 1.71 1.38,healthy
-427,"Crude=Flat, MAcross=MA5<MA20, Volatility=Wild → DOWN",1.277,256,1.046,2.04 1.82 1.49 1.31 0.78 2.97,weakening
-430,"Crude=Up, Nifty=Up, RSI=Neutral → DOWN",1.266,304,1.211,1.36 0.81,healthy
-434,"VIX=Mid, Volatility=Wild, Volume=Normal → DOWN",1.266,195,1.245,1.21 1.13 1.06 1.17 1.28,healthy
-435,"Crude=Flat, Nifty=Flat, Volatility=Wild → DOWN",1.175,179,1.019,1.48 2.09 1.32 0.92 0.91 1.24,weakening
-436,"US=Flat, Volatility=Wild → DOWN",1.06,469,0.963,1.72 0.93 1.41 1.26 0.88 0.71,weakening
-437,"Ret1d=BigDrop, Trend=BelowMA20 → UP",1.278,274,1.467,1.05 1.21 1.61 1.44 1.54 1.00,healthy
-438,"RSI=Neutral, Ret5d=WeekDown, Volatility=Wild → DOWN",1.256,175,1.188,1.15 1.27 1.09 0.99 1.34 1.36,healthy
-439,"Crude=Up, Trend=BelowMA20, Volume=Normal → DOWN",1.204,225,1.023,0.83 1.21 1.40 0.97 1.12 0.00,weakening
-440,"Nifty=Down, USDINR=Flat → DOWN",1.0,343,0.888,1.30 0.68 0.61 1.26,dead
-441,"USDINR=Flat, Volatility=Wild → DOWN",1.142,458,1.075,1.00 1.10 1.40 1.11 1.03 1.11,weakening
-445,"Gap=NoGap, Ret5d=WeekDown, VIX=Mid → DOWN",1.05,147,1.05,1.19 0.68 0.00 0.82 1.38,weakening
-447,"Crude=Down, Nifty=Up, Volume=Normal → UP",1.363,144,0.899,1.06 1.38 0.34 1.07,dead
-448,"Crude=Up, MAcross=MA5<MA20, Ret5d=WeekDown → UP",1.005,130,1.046,1.14 1.24 1.98 1.37 0.66 0.00,weakening
-449,"Nifty=Up, Ret1d=BigRise, US=Up → UP",1.129,69,1.053,1.76 1.16 0.27 0.89 1.17,weakening
-452,"Ret1d=BigRise, Sent=NoNews, USDINR=RupeeUp → UP",1.057,43,1.097,0.90 1.02 0.71 1.32 0.23 1.78,weakening
-453,"NewsFlow=None, Ret1d=BigRise, USDINR=RupeeUp → UP",1.057,43,1.097,0.90 1.02 0.71 1.32 0.23 1.78,weakening
-454,"MAcross=MA5<MA20, VIX=High, Volume=Normal → UP",1.833,264,1.426,0.99 1.34 1.80,healthy
-459,"Gap=GapUp, MAcross=MA5<MA20, US=Up → UP",1.33,88,1.298,1.91 1.48 1.09 1.94 1.06 2.20,healthy
-460,"Crude=Down, Nifty=Up, Sent=NoNews → UP",1.17,72,0.879,1.40 1.07 0.00 1.13,dead
-461,"Crude=Down, NewsFlow=None, Nifty=Up → UP",1.17,72,0.879,1.40 1.07 0.00 1.13,dead
-462,"Trend=BelowMA20, USDINR=Flat, Volume=Normal → DOWN",1.127,314,1.034,1.71 1.07 0.81 0.85 1.30 0.68,weakening
-466,"MAcross=MA5<MA20, Ret1d=BigDrop → UP",1.304,290,1.457,1.11 1.43 1.56 1.42 1.52 1.10,healthy
-467,"Nifty=Down, Trend=BelowMA20 → UP",1.088,378,1.257,1.19 0.45 0.86 1.15 1.38 0.85,healthy
-470,"MAcross=MA5<MA20, USDINR=RupeeUp, Volume=Normal → UP",1.004,272,1.068,0.97 1.22 0.82 1.41 0.61 1.88,weakening
-472,"Crude=Up, Volatility=Wild, Volume=Normal → DOWN",1.171,178,1.135,1.32 1.13 1.79 0.91 1.30 1.09,healthy
-475,"Crude=Up, Nifty=Up → DOWN",1.229,343,1.186,1.30 0.89,healthy
-477,"MAcross=MA5<MA20, Volatility=Wild → UP",1.001,563,1.029,1.27 1.04 1.15 1.09 0.94 1.46,weakening
-478,"Trend=NearMA20, Volatility=Wild, Volume=Normal → UP",1.1,150,0.96,1.13 1.20 0.99 1.00 0.76 1.49,weakening
-479,"MAcross=MA5<MA20, Nifty=Down, Volatility=Wild → DOWN",1.312,179,1.231,1.19 1.39 0.53 0.80 1.40 3.27,healthy
-480,"MAcross=MA5<MA20, Nifty=Flat, USDINR=RupeeUp → UP",1.078,229,1.344,0.40 1.25 0.52 1.56 0.95 0.00,healthy
-484,"Trend=BelowMA20, VIX=Mid, Volume=Normal → DOWN",1.272,345,1.145,1.59 1.04 0.53 1.09 1.21,healthy
-485,"Ret5d=WeekDown, Sent=NoNews, Volatility=Wild → DOWN",1.179,100,1.176,1.02 1.14 0.71 1.06 1.26 1.56,healthy
-486,"NewsFlow=None, Ret5d=WeekDown, Volatility=Wild → DOWN",1.179,100,1.176,1.02 1.14 0.71 1.06 1.26 1.56,healthy
-489,"Nifty=Flat, USDINR=RupeeDown, Volatility=Wild → DOWN",1.309,101,1.244,1.37 2.10 0.79 1.27 1.18,healthy
-495,"Ret1d=BigRise, USDINR=RupeeUp → UP",1.214,140,1.083,0.91 1.07 0.67 1.27 0.79 1.19,weakening
-502,"Crude=Down, Nifty=Up → UP",1.313,245,0.937,1.36 1.06 0.30 1.10,weakening
-503,"Crude=Flat, MAcross=MA5<MA20, USDINR=RupeeUp → UP",1.007,165,1.325,1.18 1.05 0.59 1.69 0.95 1.27,healthy
-505,"Ret1d=BigRise, USDINR=RupeeDown → DOWN",1.047,73,1.015,1.59 1.19 0.53 1.56 0.62 0.91,weakening
-507,"Nifty=Up, US=Up, VIX=Low → FLAT",1.178,0,,1.00,dormant
-512,"Crude=Up, MAcross=MA5<MA20, Volatility=Wild → DOWN",1.23,182,1.245,1.23 0.82 1.06 0.98 1.52 0.00,healthy
-513,"RSI=Neutral, Trend=BelowMA20, Volatility=Wild → DOWN",1.126,317,1.03,1.44 1.06 1.15 0.75 1.16 2.72,weakening
-516,"MAcross=MA5<MA20, VIX=High → UP",1.831,411,1.435,0.91 1.41 1.55,healthy
-517,"Crude=Flat, US=Up, VIX=High → DOWN",1.145,196,1.165,0.89 2.00,healthy
-519,"VIX=Mid, Volatility=Wild → DOWN",1.193,351,1.243,1.11 1.05 0.79 1.03 1.34,healthy
-521,"Ret5d=WeekDown, Volatility=Wild → DOWN",1.247,221,1.163,1.13 1.22 1.09 0.96 1.28 1.36,healthy
-522,"Nifty=Up, Trend=BelowMA20, Volume=Normal → DOWN",1.053,129,1.124,1.76 0.31 0.37 2.51 1.08 0.60,healthy
-523,"Crude=Up, Ret5d=WeekDown → UP",1.157,139,1.051,1.18 1.50 2.25 1.28 0.77 0.69,weakening
-526,"Crude=Flat, USDINR=RupeeUp, Volume=Normal → UP",1.374,237,1.291,0.81 0.84 0.91 1.92 0.92 1.21,healthy
-527,"RSI=Neutral, Ret1d=BigRise, Volatility=Wild → DOWN",1.213,206,1.166,1.42 1.16 1.54 1.52 1.11 1.00,healthy
-532,"Gap=GapUp, Ret1d=BigRise, Volatility=Wild → UP",1.373,123,1.114,2.06 1.53 1.04 1.20 1.26 0.92,healthy
-533,"Ret1d=Drop, Sent=NoNews, VIX=High → UP",1.422,99,1.052,1.38 1.14 0.94,weakening
-534,"NewsFlow=None, Ret1d=Drop, VIX=High → UP",1.422,99,1.052,1.38 1.14 0.94,weakening
-535,"USDINR=RupeeDown, Volatility=Wild → UP",1.137,257,0.963,1.05 0.96 2.42 0.65 1.28 0.78,weakening
-541,"Crude=Flat, US=Up, Volatility=Wild → DOWN",1.279,153,1.381,0.30 2.36 1.02 0.84 1.28 2.30,healthy
-543,"RSI=Neutral, Ret1d=BigRise, US=Up → UP",1.041,100,1.038,1.87 1.09 0.81 1.39 0.91 1.03,weakening
-544,"Crude=Up, Nifty=Down, Volume=Normal → DOWN",1.02,102,0.797,1.48 1.06 0.38 1.34 1.81,dead
-548,"Ret1d=BigRise, US=Up → UP",1.051,121,0.972,1.84 1.25 0.68 1.32 0.82 1.00,weakening
-551,"Crude=Flat, Volatility=Wild, Volume=Normal → DOWN",1.076,284,0.943,1.36 1.94 1.50 1.22 0.85 0.93,weakening
-552,"Crude=Up, MAcross=MA5>MA20, VIX=High → UP",1.335,178,0.909,1.23 0.98 0.88,weakening
-553,"Nifty=Up, US=Up, Volatility=Wild → UP",1.043,100,0.745,1.89 1.53 0.45 0.53 0.90,dead
-554,"Gap=NoGap, MAcross=MA5<MA20, Nifty=Down → DOWN",1.036,261,0.935,1.12 1.34 0.79 0.71 1.17 0.00,weakening
-555,"Crude=Down, MAcross=MA5<MA20, Volume=Normal → UP",1.046,242,1.188,1.10 1.67 0.75 1.39 0.57 1.88,healthy
-560,"Gap=GapUp, MAcross=MA5<MA20, Volatility=Wild → DOWN",1.055,114,0.997,0.89 0.60 1.10 1.66 0.83 0.00,weakening
-565,"Nifty=Up, Ret1d=Rise, VIX=Low → FLAT",1.171,12,0.591,1.17 1.18 0.59,dead
-567,"Gap=NoGap, MAcross=MA5<MA20, Volatility=Wild → DOWN",1.306,323,1.13,1.77 1.43 1.66 1.03 1.20 0.99,healthy
-570,"Crude=Up, US=Flat, Volume=Normal → DOWN",1.103,266,1.237,0.53 0.65 0.74 1.00 1.44 1.81,healthy
-571,"Nifty=Down, RSI=Neutral, Trend=BelowMA20 → DOWN",1.03,302,0.947,0.71 1.23 0.79 0.66 1.12 2.09,weakening
-572,"Nifty=Down, RSI=Neutral, Volatility=Wild → DOWN",1.041,256,1.009,0.97 1.18 0.60 0.76 1.35 0.71,weakening
-573,"Crude=Down, VIX=Low, Volatility=Calm → FLAT",1.22,27,1.314,1.53 0.95 1.31,healthy
-576,"Trend=BelowMA20, Volatility=Wild → DOWN",1.131,368,1.032,1.46 1.03 1.15 0.74 1.16 2.72,weakening
-577,"Crude=Flat, RSI=Neutral, Volatility=Wild → DOWN",1.089,409,0.963,1.41 1.76 1.14 1.40 0.70 1.01,weakening
-582,"Nifty=Down, Volume=Spike → UP",1.277,93,1.03,1.61 1.45 4.03 0.87 1.10 1.38,weakening
-583,"Gap=NoGap, Nifty=Down, VIX=Mid → DOWN",1.272,157,1.367,0.67 1.27 0.85 0.57 2.08,healthy
-584,"Crude=Flat, Sent=NoNews, Volatility=Wild → DOWN",1.097,198,0.859,1.50 1.73 1.25 1.38 0.60 0.75,dead
-585,"Crude=Flat, NewsFlow=None, Volatility=Wild → DOWN",1.097,198,0.859,1.50 1.73 1.25 1.38 0.60 0.75,dead
-588,"MAcross=MA5<MA20, Nifty=Flat, Volatility=Wild → DOWN",1.101,202,0.865,1.50 1.32 1.59 0.94 0.66,dead
-590,"Crude=Up, RSI=Neutral, Trend=BelowMA20 → DOWN",1.113,295,1.082,0.69 0.91 0.89 1.04 1.19 0.00,weakening
-591,"MAcross=MA5<MA20, Ret1d=BigRise, Volume=Normal → DOWN",1.095,137,0.905,1.51 1.10 1.85 0.94 1.02 0.30,weakening
-594,"Ret1d=BigDrop, Volume=Normal → UP",1.34,263,1.332,1.10 1.39 1.09 1.07 1.60 1.38,healthy
-596,"Crude=Down, Gap=GapUp, Sent=NoNews → UP",1.154,56,1.238,1.26 1.06 0.56 1.52 0.00 1.27,healthy
-597,"Crude=Down, Gap=GapUp, NewsFlow=None → UP",1.154,56,1.238,1.26 1.06 0.56 1.52 0.00 1.27,healthy
-599,"Crude=Flat, Gap=NoGap, Volatility=Wild → DOWN",1.175,284,1.067,1.46 1.94 1.27 1.49 0.83 1.11,weakening
-602,"RSI=Neutral, VIX=High, Volume=Normal → UP",1.605,592,1.14,1.05 1.18 1.11,healthy
-605,"Crude=Up, MAcross=MA5<MA20, US=Flat → DOWN",1.242,297,1.299,0.35 0.47 0.87 1.19 1.43 0.00,healthy
-606,"Ret1d=BigRise, Volatility=Wild → DOWN",1.189,247,1.166,1.54 1.18 1.68 1.52 1.06 1.12,healthy
-607,"Ret1d=BigRise, Trend=AboveMA20, Volatility=Wild → UP",1.202,135,0.86,1.56 1.42 0.63 0.00 1.23 0.75,dead
-608,"VIX=High, Volume=Normal → UP",1.537,727,1.097,1.04 1.22 1.00,weakening
-609,"Nifty=Up, VIX=Low, Volatility=Calm → FLAT",1.159,12,0.444,1.42 1.01 0.44,dead
-610,"NewsFlow=None, RSI=Oversold, Trend=BelowMA20 → UP",1.484,67,1.604,0.85 1.65 3.62 1.65 1.55,healthy
-611,"RSI=Oversold, Sent=NoNews, Trend=BelowMA20 → UP",1.484,67,1.604,0.85 1.65 3.62 1.65 1.55,healthy
+0,"Gap=GapDown, Nifty=Down, USDINR=RupeeDown → UP",1.148,26,1.307,0.95 1.61 0.82 1.85 0.84,healthy
+1,"Nifty=Down, USDINR=RupeeDown, VIX=High → UP",2.271,147,1.672,2.49 1.26,healthy
+2,"Ret5d=WeekDown, US=Down, VIX=High → UP",1.369,65,1.022,1.00 1.05,weakening
+3,"Ret1d=BigDrop, USDINR=RupeeDown, VIX=High → UP",2.479,79,1.917,2.28 1.38,healthy
+4,"Ret1d=BigDrop, US=Down, VIX=High → UP",2.186,57,1.526,2.02 1.41,healthy
+5,"Gap=GapDown, USDINR=RupeeDown, VIX=High → UP",1.376,55,1.088,1.23 0.74,weakening
+6,"Gap=GapDown, Ret1d=BigDrop, USDINR=RupeeDown → UP",1.571,22,1.445,1.82 3.62 0.73 1.62 0.98,healthy
+7,"Nifty=Down, USDINR=RupeeDown, Volatility=Wild → UP",1.455,105,1.364,0.67 0.81 1.10 1.63 1.12,healthy
+8,"Nifty=Down, Ret1d=BigDrop, USDINR=RupeeDown → UP",1.947,72,1.806,1.22 1.04 1.98 1.97 1.53,healthy
+9,"Gap=GapDown, Ret5d=WeekDown, US=Down → UP",1.464,15,1.329,2.00 3.11 1.16 1.85 0.98,healthy
+10,"Trend=BelowMA20, US=Down, VIX=High → UP",1.503,74,1.148,1.09 1.28,healthy
+11,"US=Down, VIX=High, Volatility=Wild → UP",1.579,186,1.086,1.16 1.07,weakening
+13,"Gap=GapDown, VIX=High, Volatility=Wild → UP",1.049,123,0.865,0.97 0.72 1.48,dead
+14,"Ret1d=BigDrop, Ret5d=WeekDown, US=Down → UP",1.571,23,1.251,2.33 2.90 1.41 1.01 1.47,healthy
+16,"Ret5d=WeekDown, US=Down, Volatility=Wild → UP",1.442,29,1.068,1.54 1.81 1.88 0.53 1.57,weakening
+17,"Gap=GapDown, Nifty=Down, Volatility=Wild → UP",1.047,72,0.904,1.39 2.64 1.60 0.88 0.62 1.48,weakening
+18,"Nifty=Down, Trend=BelowMA20, USDINR=RupeeDown → UP",1.276,68,1.707,0.43 1.28 0.66 1.73 1.47,healthy
+19,"Nifty=Down, US=Down, VIX=High → UP",2.679,98,1.774,1.77,healthy
+20,"Gap=GapDown, Ret5d=WeekDown, VIX=High → UP",1.826,39,1.382,1.51 1.29 0.00,healthy
+21,"Nifty=Down, Ret5d=WeekDown, US=Down → UP",1.483,20,1.326,2.00 2.17 1.32 0.00 1.47,healthy
+22,"Gap=GapDown, USDINR=RupeeDown, Volatility=Wild → UP",1.136,34,0.761,1.43 3.22 0.94 1.13 0.00,dead
+23,"Ret5d=WeekDown, USDINR=RupeeDown, VIX=High → UP",1.838,92,1.47,1.59 1.03,healthy
+24,"Gap=GapDown, US=Down, VIX=High → UP",1.234,101,0.869,1.44 0.75,dead
+25,"Crude=Up, Gap=GapDown, USDINR=RupeeDown → UP",1.038,35,1.014,1.37 1.98 0.52 1.29 0.49,weakening
+26,"US=Down, USDINR=RupeeDown, VIX=High → UP",1.272,98,1.057,1.06,weakening
+27,"Gap=GapDown, Nifty=Down, VIX=High → UP",1.264,81,1.067,0.70 1.34 1.48,weakening
+28,"Gap=GapDown, Ret1d=BigDrop, US=Down → UP",1.325,20,0.812,2.20 2.90 1.18 1.23 0.63,dead
+29,"Ret1d=BigDrop, USDINR=RupeeDown, Volatility=Wild → UP",1.809,58,1.515,1.20 3.62 1.65 1.68 1.30,healthy
+30,"Gap=GapDown, Ret5d=WeekDown, Volatility=Wild → UP",1.437,36,1.252,1.22 3.11 1.78 1.23 1.47 0.00,healthy
+31,"Gap=GapDown, Nifty=Down, Ret5d=WeekDown → UP",1.452,46,1.318,2.10 2.90 1.10 1.33 1.47 0.00,healthy
+32,"Ret1d=BigDrop, US=Down, Volatility=Wild → UP",1.675,44,1.19,1.78 3.62 1.88 0.74 1.42,healthy
+33,"Crude=Down, Trend=BelowMA20, VIX=High → UP",1.292,62,0.977,0.80 1.47,weakening
+34,"Gap=GapDown, Ret1d=BigDrop, VIX=High → UP",1.551,66,1.343,1.68 0.98 2.04,healthy
+35,"Gap=GapDown, Volatility=Wild, Volume=Normal → UP",1.119,101,0.915,1.50 1.45 1.29 0.87 0.79 1.81,weakening
+36,"Crude=Up, Gap=GapDown, Volatility=Wild → UP",1.018,44,0.319,1.62 2.90 1.27 0.65 0.11,dead
+37,"Gap=GapDown, Trend=BelowMA20, USDINR=RupeeDown → UP",1.07,25,1.627,1.04 2.72 0.66 1.69 0.00,healthy
+38,"Ret1d=BigDrop, Ret5d=WeekDown, VIX=High → UP",2.427,77,2.064,2.06 1.61 5.44,healthy
+39,"Nifty=Down, VIX=High, Volatility=Wild → UP",1.745,204,1.408,1.74 1.34 0.93,healthy
+40,"Nifty=Down, Ret5d=WeekDown, VIX=High → UP",2.442,82,2.064,2.16 1.47 5.44,healthy
+41,"Ret1d=BigDrop, Trend=BelowMA20, US=Down → UP",1.055,25,1.123,1.23 1.45 1.21 1.23 0.84,healthy
+42,"Gap=GapDown, US=Down, Volatility=Wild → UP",1.246,51,0.694,1.86 2.90 1.45 0.99 0.57,dead
+43,"Gap=GapDown, Nifty=Down, Ret1d=BigDrop → UP",1.232,60,1.332,1.33 2.90 1.29 1.33 0.91 2.04,healthy
+44,"Ret5d=WeekDown, VIX=High, Volatility=Wild → UP",1.973,97,1.622,1.55 1.44 5.44,healthy
+45,"Nifty=Down, Ret1d=BigDrop, VIX=High → UP",2.225,132,1.847,2.31 1.57 1.63,healthy
+48,"Gap=GapDown, Trend=BelowMA20, Volatility=Wild → UP",1.094,48,0.909,0.87 3.62 1.45 0.99 0.49 0.00,weakening
+49,"Gap=GapDown, Trend=BelowMA20, VIX=High → UP",1.571,68,1.25,1.30 1.13 0.00,healthy
+50,"Trend=BelowMA20, US=Down, Volatility=Wild → UP",1.033,42,0.721,1.00 2.17 1.48 0.56 1.31,dead
+51,"Nifty=Down, Ret1d=BigDrop, US=Down → UP",1.483,51,1.3,1.71 1.04 1.41 0.53 1.59,healthy
+53,"Crude=Up, Gap=GapDown, VIX=High → UP",1.009,75,0.778,1.36 0.39,dead
+54,"Gap=GapDown, MAcross=MA5<MA20, Volatility=Wild → UP",1.148,62,1.146,1.21 2.07 1.48 1.00 0.42 5.44,healthy
+55,"MAcross=MA5<MA20, Nifty=Down, USDINR=RupeeDown → UP",1.037,91,1.349,0.49 0.78 0.87 1.42 0.91,healthy
+56,"Nifty=Down, RSI=Neutral, USDINR=RupeeDown → UP",1.02,161,1.136,0.55 0.74 0.75 0.96 1.30,healthy
+58,"Gap=GapDown, Ret1d=BigDrop, Volatility=Wild → UP",1.356,57,0.999,1.65 3.34 2.02 1.00 0.64 2.04,weakening
+59,"MAcross=MA5<MA20, Ret1d=BigDrop, US=Down → UP",1.195,29,1.096,1.89 0.91 1.27 1.18 0.84,weakening
+60,"Nifty=Down, USDINR=RupeeDown → UP",1.169,196,1.348,0.53 0.74 0.67 1.43 1.26,healthy
+62,"Gap=GapDown, MAcross=MA5>MA20, USDINR=RupeeDown → UP",1.008,34,0.673,1.45 1.71 0.00 0.62 0.74,dead
+63,"MAcross=MA5<MA20, US=Down, VIX=High → UP",1.866,124,1.357,1.10 1.65,healthy
+64,"Gap=GapDown, MAcross=MA5<MA20, VIX=High → UP",1.55,89,1.379,1.25 1.18 5.44,healthy
+65,"Ret5d=WeekDown, Trend=BelowMA20, US=Down → UP",1.036,46,0.691,1.14 2.42 1.36 0.74 0.54,dead
+66,"Ret1d=BigDrop, VIX=High, Volatility=Wild → UP",1.819,137,1.526,1.93 1.23 1.72,healthy
+67,"Gap=GapDown, Sent=NoNews, VIX=High → UP",1.0,89,0.78,0.98 0.49,dead
+68,"Gap=GapDown, NewsFlow=None, VIX=High → UP",1.0,89,0.78,0.98 0.49,dead
+70,"Gap=GapDown, VIX=High, Volume=Normal → UP",1.176,159,0.938,0.97 0.83 1.81,weakening
+72,"Nifty=Down, Ret5d=WeekDown, Volatility=Wild → UP",1.654,63,1.901,1.45 1.81 1.49 1.64 1.96 5.44,healthy
+73,"MAcross=MA5<MA20, Ret5d=WeekDown, US=Down → UP",1.098,49,0.724,1.38 2.17 1.45 0.78 0.54,dead
+74,"Gap=GapDown, Ret1d=BigDrop, Ret5d=WeekDown → UP",1.512,45,1.396,1.33 2.17 1.75 1.46 1.34 0.00,healthy
+75,"Nifty=Down, US=Down, Volatility=Wild → UP",1.377,71,1.256,0.94 0.81 1.41 0.68 1.61,healthy
+76,"Gap=GapDown, Sent=NoNews, USDINR=RupeeDown → UP",1.07,20,0.887,1.26 2.17 0.66 0.87 0.98,dead
+77,"Gap=GapDown, NewsFlow=None, USDINR=RupeeDown → UP",1.07,20,0.887,1.26 2.17 0.66 0.87 0.98,dead
+79,"Gap=GapDown, VIX=High → UP",1.23,275,0.939,1.00 0.87 1.48,weakening
+80,"Gap=GapDown, US=Down, USDINR=RupeeDown → UP",1.162,23,1.286,1.63 1.98 0.62 1.29,healthy
+81,"Gap=GapDown, Volatility=Wild → UP",1.116,157,0.866,1.29 1.87 1.32 0.92 0.72 1.48,dead
+84,"Ret5d=WeekDown, Sent=NoNews, US=Down → UP",1.416,30,1.231,1.47 2.67 1.28 1.06 1.64,healthy
+85,"NewsFlow=None, Ret5d=WeekDown, US=Down → UP",1.416,30,1.231,1.47 2.67 1.28 1.06 1.64,healthy
+86,"US=Down, VIX=High, Volume=Normal → UP",1.747,265,1.202,1.00 1.26,healthy
+88,"Ret5d=WeekDown, USDINR=RupeeDown, Volatility=Wild → UP",1.437,48,1.37,1.22 4.14 1.10 1.37 1.36,healthy
+89,"Nifty=Down, Ret1d=BigDrop, Volatility=Wild → UP",1.584,115,1.587,1.25 2.42 1.86 1.64 1.47 1.72,healthy
+90,"Trend=BelowMA20, USDINR=RupeeDown, VIX=High → UP",1.866,124,1.527,1.57 1.07,healthy
+93,"Gap=GapDown, USDINR=RupeeDown → UP",1.005,65,1.092,1.30 1.89 0.47 1.21 0.74,weakening
+95,"US=Down, USDINR=RupeeDown, Volatility=Wild → UP",1.113,59,0.94,1.33 2.23 1.00 0.94,weakening
+96,"Ret5d=WeekDown, US=Down → UP",1.248,68,0.977,1.57 2.03 1.36 0.92 1.05,weakening
+97,"Crude=Up, US=Down, Volatility=Wild → UP",1.244,108,0.977,1.19 2.23 1.20 0.94 1.02,weakening
+98,"Gap=GapDown, Ret1d=BigDrop, Volume=Normal → UP",1.232,51,1.421,1.78 1.93 1.00 1.43 0.84 2.72,healthy
+99,"Gap=GapDown, Ret5d=WeekDown, Trend=BelowMA20 → UP",1.07,64,1.132,1.00 1.81 1.08 1.21 0.74 0.00,healthy
+100,"Ret1d=BigDrop, VIX=High, Volume=Normal → UP",1.955,132,1.561,1.92 1.31 1.26,healthy
+101,"Crude=Down, MAcross=MA5<MA20, VIX=High → UP",1.659,110,1.207,0.94 1.57,healthy
+105,"Crude=Down, VIX=High, Volatility=Wild → UP",1.269,214,0.875,1.00 0.85,dead
+106,"Gap=GapDown, MAcross=MA5>MA20, Nifty=Down → UP",1.177,49,1.204,1.40 2.07 0.00 1.14 1.58 0.00,healthy
+107,"MAcross=MA5<MA20, US=Down, Volatility=Wild → UP",1.157,80,0.858,1.11 2.23 1.51 0.58 1.54,dead
+109,"Gap=GapDown, MAcross=MA5<MA20, Ret5d=WeekDown → UP",1.12,64,1.19,1.20 1.45 1.06 1.25 0.84 0.00,healthy
+112,"Trend=BelowMA20, VIX=High, Volatility=Wild → UP",1.968,104,1.556,1.66 1.41 0.00,healthy
+113,"Sent=NoNews, US=Down, VIX=High → UP",1.317,125,0.944,0.92 0.96,weakening
+114,"NewsFlow=None, US=Down, VIX=High → UP",1.317,125,0.944,0.92 0.96,weakening
+115,"Nifty=Down, Trend=BelowMA20, Volatility=Wild → UP",1.279,93,1.391,0.63 1.45 1.24 1.42 1.64 0.00,healthy
+116,"Crude=Down, Trend=BelowMA20, Volatility=Wild → UP",1.02,34,0.89,1.88 0.00 1.48 0.71 1.47,dead
+118,"Gap=GapDown, Ret5d=WeekDown, Sent=NoNews → UP",1.298,23,1.286,1.30 2.42 1.28 1.34 0.00,healthy
+119,"Gap=GapDown, NewsFlow=None, Ret5d=WeekDown → UP",1.298,23,1.286,1.30 2.42 1.28 1.34 0.00,healthy
+120,"USDINR=RupeeDown, VIX=High, Volatility=Wild → UP",1.578,189,1.168,1.61 0.90,healthy
+121,"Ret1d=BigDrop, Sent=NoNews, USDINR=RupeeDown → UP",1.748,22,1.915,1.41 3.02 1.43 2.38 1.10,healthy
+122,"NewsFlow=None, Ret1d=BigDrop, USDINR=RupeeDown → UP",1.748,22,1.915,1.41 3.02 1.43 2.38 1.10,healthy
+123,"Ret1d=BigDrop, Sent=NoNews, US=Down → UP",1.502,10,1.699,2.07 1.61 1.16 2.22 1.18,healthy
+124,"NewsFlow=None, Ret1d=BigDrop, US=Down → UP",1.502,10,1.699,2.07 1.61 1.16 2.22 1.18,healthy
+125,"US=Down, VIX=High → UP",1.594,441,1.103,1.06 1.12,healthy
+126,"Ret1d=BigDrop, US=Down → UP",1.492,72,1.311,2.07 1.21 1.21 1.14 1.41,healthy
+127,"Ret1d=BigDrop, Trend=BelowMA20, VIX=High → UP",2.225,90,1.791,1.95 1.37 0.00,healthy
+129,"Ret1d=BigDrop, USDINR=RupeeDown → UP",1.755,98,1.658,1.51 2.56 1.10 1.79 1.38,healthy
+130,"Gap=GapDown, Ret1d=BigDrop, Trend=BelowMA20 → UP",1.086,53,1.158,0.52 1.45 1.29 1.26 0.74 0.00,healthy
+132,"Gap=GapDown, Ret5d=WeekDown → UP",1.333,75,1.31,1.43 1.93 1.18 1.34 1.29 0.00,healthy
+134,"Ret1d=BigDrop, Ret5d=WeekDown, Volatility=Wild → UP",1.704,70,1.669,1.86 2.42 2.07 1.45 1.66 5.44,healthy
+136,"Gap=GapDown, MAcross=MA5<MA20, Ret1d=BigDrop → UP",1.191,53,1.466,1.14 1.21 1.32 1.26 0.84 8.17,healthy
+137,"MAcross=MA5<MA20, Nifty=Down, Volatility=Wild → UP",1.199,124,1.324,0.64 0.81 1.40 1.24 1.34 2.72,healthy
+139,"Nifty=Down, Ret1d=BigDrop, Ret5d=WeekDown → UP",1.924,81,2.045,1.63 2.90 1.94 1.93 1.81 5.44,healthy
+140,"Ret5d=WeekDown, Trend=BelowMA20, VIX=High → UP",1.598,142,1.286,1.41 0.87 0.00,healthy
+143,"Gap=GapDown, MAcross=MA5<MA20, US=Down → UP",1.021,27,1.423,1.43 2.90 0.80 1.74 0.88,healthy
+144,"Ret1d=BigDrop, VIX=High → UP",1.999,216,1.6,1.89 1.37 1.63,healthy
+146,"Ret1d=BigRise, US=Flat, Volatility=Wild → DOWN",1.28,86,1.205,0.91 1.98 1.62 1.38 0.90,healthy
+148,"Nifty=Down, USDINR=Flat, Volatility=Wild → DOWN",1.163,63,1.335,1.09 0.79 0.82 1.34,healthy
+149,"Crude=Up, Nifty=Down, VIX=High → UP",1.362,49,0.902,0.90,weakening
+150,"Crude=Down, US=Down, Volume=Normal → UP",1.272,64,1.013,0.98 1.01,weakening
+151,"Nifty=Down, Trend=BelowMA20, VIX=High → UP",2.153,124,1.747,1.90 1.21 0.00,healthy
+152,"Nifty=Down, VIX=High, Volume=Normal → UP",1.899,225,1.467,1.73 1.52 0.51,healthy
+153,"Ret1d=BigDrop, USDINR=Flat, Volatility=Wild → DOWN",1.002,38,0.996,0.88 1.33 0.65 1.22 0.00,weakening
+154,"Gap=GapDown, US=Down, Volume=Normal → UP",1.042,67,1.101,1.39 1.45 0.61 1.97 0.85,healthy
+158,"MAcross=MA5>MA20, Nifty=Down, VIX=High → UP",1.875,235,1.321,0.92 1.58 0.44,healthy
+159,"Gap=GapUp, US=Flat, Volatility=Wild → DOWN",1.209,66,1.054,0.61 2.17 1.66 1.16 0.90,weakening
+160,"Crude=Down, MAcross=MA5<MA20, Nifty=Up → UP",1.191,89,0.952,1.11 0.25 1.67,weakening
+161,"MAcross=MA5<MA20, VIX=High, Volatility=Wild → UP",1.877,166,1.527,1.57 1.31 2.72,healthy
+162,"Crude=Flat, USDINR=RupeeUp, Volatility=Wild → UP",1.324,185,1.173,1.33 0.33 2.11 1.36 1.17 0.93,healthy
+163,"Nifty=Down, Volatility=Wild, Volume=Normal → UP",1.237,159,1.236,0.97 0.66 1.12 1.29 1.39 0.68,healthy
+164,"Crude=Up, Ret5d=WeekDown, VIX=High → UP",1.138,43,0.929,0.97 0.59,weakening
+165,"Gap=GapDown, Ret1d=BigDrop, Sent=NoNews → UP",1.483,28,1.162,1.49 2.52 1.70 1.34 0.49,healthy
+166,"Gap=GapDown, NewsFlow=None, Ret1d=BigDrop → UP",1.483,28,1.162,1.49 2.52 1.70 1.34 0.49,healthy
+167,"MAcross=MA5<MA20, Volatility=Wild, Volume=Spike → UP",1.297,66,1.03,1.27 2.42 1.60 1.14 0.74 0.00,weakening
+170,"USDINR=RupeeUp, VIX=High, Volatility=Wild → UP",1.181,275,0.89,0.35 1.00 0.93,dead
+171,"Crude=Down, US=Up, USDINR=RupeeUp → UP",1.054,98,0.895,0.90 1.04 1.48 0.23 1.56,dead
+172,"Trend=BelowMA20, USDINR=Flat, Volatility=Wild → DOWN",1.13,96,1.319,0.85 1.49 0.67 1.36 0.78,healthy
+174,"MAcross=MA5<MA20, Ret5d=WeekDown, VIX=High → UP",1.61,141,1.3,1.44 0.79 0.00,healthy
+176,"Crude=Flat, USDINR=Flat, Volatility=Wild → DOWN",1.193,140,1.117,1.22 1.34 1.38 0.98 1.55,healthy
+179,"Gap=GapDown, Ret1d=BigDrop → UP",1.277,96,1.232,1.52 2.15 1.23 1.28 0.98 2.04,healthy
+181,"MAcross=MA5<MA20, USDINR=RupeeUp, Volatility=Wild → UP",1.064,115,0.984,1.67 0.52 1.41 0.82 1.15 2.72,weakening
+182,"US=Flat, VIX=Mid, Volatility=Wild → DOWN",1.026,120,1.087,0.91 1.10 1.09,weakening
+184,"USDINR=RupeeDown, VIX=High, Volume=Normal → UP",1.477,220,1.152,1.41 0.75,healthy
+185,"Gap=GapDown, Sent=NoNews, US=Down → UP",1.013,29,0.687,1.59 1.67 0.58 0.85 0.55,dead
+186,"Gap=GapDown, NewsFlow=None, US=Down → UP",1.013,29,0.687,1.59 1.67 0.58 0.85 0.55,dead
+187,"Ret5d=WeekDown, VIX=High → UP",1.71,190,1.392,1.45 1.09 5.44,healthy
+189,"Nifty=Down, Sent=NoNews, VIX=High → UP",2.058,93,1.54,1.56 1.51,healthy
+190,"NewsFlow=None, Nifty=Down, VIX=High → UP",2.058,93,1.54,1.56 1.51,healthy
+193,"Crude=Down, USDINR=RupeeUp, Volatility=Wild → UP",1.029,77,0.708,1.56 0.97 0.80 0.34 0.86,dead
+194,"MAcross=MA5<MA20, Ret1d=BigDrop, Volatility=Wild → UP",1.591,83,1.622,2.00 1.67 1.94 1.50 1.47 4.08,healthy
+196,"Crude=Down, VIX=High, Volume=Normal → UP",1.186,259,0.817,0.70 0.85,dead
+197,"MAcross=MA5>MA20, USDINR=RupeeDown, VIX=High → UP",1.47,224,1.03,1.14 0.99,weakening
+202,"Ret1d=BigDrop, Trend=BelowMA20, Volatility=Wild → UP",1.503,79,1.404,1.67 1.81 1.91 1.48 1.34 0.00,healthy
+203,"Nifty=Down, Sent=NoNews, Volatility=Wild → UP",1.095,72,1.303,1.07 1.16 1.01 1.28 1.39,healthy
+204,"NewsFlow=None, Nifty=Down, Volatility=Wild → UP",1.095,72,1.303,1.07 1.16 1.01 1.28 1.39,healthy
+205,"Nifty=Down, VIX=High → UP",1.93,392,1.507,1.66 1.52 1.00,healthy
+206,"Nifty=Down, Volatility=Wild → UP",1.251,269,1.233,0.97 1.07 1.29 1.23 1.34 0.93,healthy
+207,"Sent=NoNews, USDINR=RupeeDown, VIX=High → UP",1.552,129,1.197,1.23 1.12,healthy
+208,"NewsFlow=None, USDINR=RupeeDown, VIX=High → UP",1.552,129,1.197,1.23 1.12,healthy
+209,"Gap=GapDown, US=Down → UP",1.002,110,0.899,1.55 1.36 0.60 1.37 0.75,dead
+212,"Ret5d=WeekDown, USDINR=Flat, Volatility=Wild → DOWN",1.328,54,1.505,1.26 1.24 0.94 1.60 1.16,healthy
+215,"Nifty=Down, Ret1d=BigDrop, Trend=BelowMA20 → UP",1.528,99,1.651,0.61 1.21 1.74 1.74 1.31 0.00,healthy
+218,"Crude=Up, USDINR=RupeeDown, VIX=High → UP",1.302,147,1.005,1.06 0.90,weakening
+219,"Ret1d=BigDrop, Volatility=Wild, Volume=Normal → UP",1.364,109,1.342,1.62 1.21 1.13 1.42 1.24 1.36,healthy
+220,"Ret1d=BigDrop, Ret5d=WeekDown, Volume=Normal → UP",1.523,69,1.81,2.07 1.45 1.04 1.92 1.47 0.00,healthy
+223,"Trend=BelowMA20, VIX=Mid, Volatility=Wild → DOWN",1.261,120,1.437,1.18 0.67 1.44,healthy
+224,"USDINR=RupeeDown, VIX=High → UP",1.533,392,1.155,1.38 0.93,healthy
+225,"Crude=Flat, Ret5d=WeekDown, Volatility=Wild → DOWN",1.083,88,1.029,2.23 1.08 0.78 1.05 1.11 0.00,weakening
+226,"VIX=High, Volatility=Wild, Volume=Normal → UP",1.35,412,0.996,1.19 0.94 0.68,weakening
+228,"Crude=Down, US=Down → UP",1.09,98,0.842,1.08 0.84,dead
+230,"MAcross=MA5<MA20, US=Flat, Volatility=Wild → DOWN",1.238,146,0.963,0.97 1.41 1.30 0.95 1.03,weakening
+231,"Crude=Up, Nifty=Up, US=Flat → DOWN",1.501,196,1.438,1.44,healthy
+232,"Trend=BelowMA20, USDINR=RupeeDown, Volatility=Wild → UP",1.193,65,1.262,0.86 4.03 0.86 1.21 1.68,healthy
+235,"US=Down, Volatility=Wild, Volume=Normal → UP",1.47,143,1.134,1.20 1.04 1.70 0.92 1.24,healthy
+236,"US=Flat, USDINR=Flat, Volatility=Wild → DOWN",1.157,114,0.754,0.99 1.61 1.41 0.90 0.48,dead
+237,"MAcross=MA5<MA20, Nifty=Down, Ret1d=BigDrop → UP",1.546,104,1.764,0.80 1.21 1.73 1.71 1.31 4.08,healthy
+239,"Crude=Up, Nifty=Down, USDINR=Flat → DOWN",1.076,0,,1.30 0.50,dormant
+240,"MAcross=MA5<MA20, USDINR=Flat, Volatility=Wild → DOWN",1.266,162,1.153,1.31 1.80 1.06 1.18 0.93,healthy
+241,"Sent=NoNews, US=Down, Volatility=Wild → UP",1.202,78,0.994,1.08 2.59 1.22 1.05 0.92,weakening
+242,"NewsFlow=None, US=Down, Volatility=Wild → UP",1.202,78,0.994,1.08 2.59 1.22 1.05 0.92,weakening
+249,"Ret1d=BigDrop, Volatility=Wild → UP",1.512,178,1.382,1.55 2.28 1.73 1.44 1.23 1.72,healthy
+250,"Trend=BelowMA20, US=Up, VIX=High → UP",1.374,136,1.12,1.12 1.68 0.00,healthy
+251,"MAcross=MA5<MA20, Ret1d=BigDrop, Ret5d=WeekDown → UP",1.511,100,1.605,2.00 2.07 1.47 1.68 1.10 0.00,healthy
+252,"US=Down, Volatility=Wild → UP",1.286,242,1.033,1.03 1.91 1.26 0.97 1.07,weakening
+253,"USDINR=RupeeUp, Volatility=Wild, Volume=Normal → UP",1.097,204,0.886,1.55 0.76 1.07 0.56 1.15 0.68,dead
+254,"Nifty=Down, Ret1d=BigDrop, Volume=Normal → UP",1.511,113,1.681,1.18 1.36 1.44 1.88 1.51 1.26,healthy
+256,"VIX=High, Volume=Spike → UP",1.451,227,1.089,1.49 0.91 2.72,weakening
+258,"Nifty=Down, Ret1d=BigDrop → UP",1.536,185,1.618,1.13 1.74 1.58 1.65 1.57 1.63,healthy
+260,"Crude=Up, Ret1d=BigDrop, Sent=NoNews → UP",1.187,6,1.849,1.26 1.71 0.94 2.22 0.00,dormant
+261,"Crude=Up, NewsFlow=None, Ret1d=BigDrop → UP",1.187,6,1.849,1.26 1.71 0.94 2.22 0.00,dormant
+262,"Crude=Up, Ret1d=BigDrop → UP",1.01,47,0.943,1.26 1.38 0.77 1.10 0.74,weakening
+263,"Ret5d=WeekDown, Sent=NoNews, USDINR=RupeeDown → UP",1.407,38,1.46,1.54 3.62 1.28 1.54 0.00,healthy
+264,"NewsFlow=None, Ret5d=WeekDown, USDINR=RupeeDown → UP",1.407,38,1.46,1.54 3.62 1.28 1.54 0.00,healthy
+265,"VIX=High, Volatility=Wild → UP",1.393,690,1.032,1.29 0.94 0.93,weakening
+266,"Ret5d=WeekDown, US=Flat, Volatility=Wild → DOWN",1.074,56,0.775,1.31 0.95 1.17 0.75 0.82,dead
+267,"Sent=NoNews, Volatility=Wild, Volume=Spike → UP",1.365,19,1.518,1.39 1.32 1.32 1.99 0.49,healthy
+268,"NewsFlow=None, Volatility=Wild, Volume=Spike → UP",1.365,19,1.518,1.39 1.32 1.32 1.99 0.49,healthy
+269,"Nifty=Up, US=Flat, Volatility=Wild → DOWN",1.122,179,0.986,0.57 0.79 2.73 1.23 0.60,weakening
+270,"Nifty=Down, Ret5d=WeekDown, Trend=BelowMA20 → UP",1.49,113,1.577,0.87 2.64 1.52 1.68 0.98 0.00,healthy
+273,"Ret5d=WeekDown, Trend=BelowMA20, Volatility=Wild → UP",1.221,114,1.161,1.37 1.81 1.52 1.18 1.18 0.00,healthy
+275,"Ret1d=BigDrop, Ret5d=WeekDown, Trend=BelowMA20 → UP",1.49,103,1.586,1.70 2.31 1.47 1.68 1.07 0.00,healthy
+278,"Ret1d=BigDrop, Ret5d=WeekDown, Sent=NoNews → UP",1.743,32,1.918,1.95 2.42 1.99 1.98 1.47,healthy
+279,"NewsFlow=None, Ret1d=BigDrop, Ret5d=WeekDown → UP",1.743,32,1.918,1.95 2.42 1.99 1.98 1.47,healthy
+284,"Gap=GapUp, Ret1d=BigRise, US=Up → UP",1.151,97,0.897,1.48 1.00 1.20 0.85 0.97 0.00,dead
+285,"Nifty=Flat, USDINR=RupeeUp, Volatility=Wild → UP",1.041,156,0.786,1.28 0.97 1.35 1.36 0.52,dead
+288,"Ret5d=WeekDown, Trend=BelowMA20, USDINR=RupeeDown → UP",1.255,99,1.33,1.21 2.42 1.08 1.40 0.65,healthy
+291,"Ret1d=BigDrop, Ret5d=WeekDown → UP",1.597,120,1.756,1.87 2.00 1.54 1.67 1.61 5.44,healthy
+295,"MAcross=MA5<MA20, Ret5d=WeekDown, Volatility=Wild → UP",1.261,112,1.188,1.62 2.01 1.50 1.21 1.23 0.00,healthy
+296,"Ret5d=WeekDown, USDINR=RupeeDown → UP",1.394,118,1.397,1.58 2.54 1.06 1.47 1.03,healthy
+297,"Nifty=Down, Trend=BelowMA20, USDINR=Flat → DOWN",1.002,103,1.184,1.63 0.00 0.54 1.18,healthy
+299,"Ret5d=WeekDown, Trend=BelowMA20, Volume=Spike → UP",1.448,47,1.29,1.44 3.05 1.65 1.33 1.26 0.00,healthy
+300,"Crude=Up, Nifty=Up, Volume=Normal → DOWN",1.255,196,1.225,1.38 0.83,healthy
+301,"Nifty=Down, Ret5d=WeekDown, Sent=NoNews → UP",1.608,40,1.755,1.57 3.22 1.65 1.68 2.10,healthy
+302,"NewsFlow=None, Nifty=Down, Ret5d=WeekDown → UP",1.608,40,1.755,1.57 3.22 1.65 1.68 2.10,healthy
+304,"Crude=Up, US=Flat, Volatility=Wild → DOWN",1.382,146,1.531,0.47 1.65 1.13 1.39 1.79,healthy
+305,"Ret1d=BigRise, VIX=High, Volume=Normal → DOWN",1.187,185,1.223,0.86 1.35 0.71,healthy
+306,"Volatility=Wild, Volume=Spike → UP",1.289,178,1.033,1.28 1.51 1.43 1.31 0.82 0.00,weakening
+307,"Crude=Down, Volatility=Wild → UP",1.056,237,0.821,1.43 0.95 1.19 0.74 0.85,dead
+308,"USDINR=Flat, Volatility=Wild, Volume=Normal → DOWN",1.203,210,1.093,1.11 1.86 1.30 1.08 1.11,weakening
+309,"Nifty=Down, US=Down, Volume=Normal → UP",1.147,78,1.502,0.76 0.81 0.72 0.50 1.89,healthy
+312,"MAcross=MA5<MA20, Nifty=Down, Ret5d=WeekDown → UP",1.525,110,1.593,1.17 2.17 1.56 1.70 0.88 0.00,healthy
+315,"Nifty=Down, Ret5d=WeekDown → UP",1.591,131,1.716,1.44 2.42 1.45 1.67 1.47 5.44,healthy
+316,"Ret5d=WeekDown, Sent=NoNews, Volatility=Wild → UP",1.171,47,1.274,1.49 1.88 1.24 1.20 1.68,healthy
+317,"NewsFlow=None, Ret5d=WeekDown, Volatility=Wild → UP",1.171,47,1.274,1.49 1.88 1.24 1.20 1.68,healthy
+318,"Trend=BelowMA20, VIX=High → UP",1.749,285,1.401,1.44 1.31 0.00,healthy
+319,"MAcross=MA5<MA20, Ret1d=BigDrop, Volatility=Wild → DOWN",1.038,83,1.182,0.83 1.83 0.48 1.22 1.40 0.00,healthy
+322,"Nifty=Down, US=Down → UP",1.09,147,1.308,0.90 0.74 0.72 0.38 1.77,healthy
+323,"Ret5d=WeekDown, Volatility=Wild → UP",1.299,146,1.356,1.47 1.45 1.44 1.21 1.44 5.44,healthy
+324,"MAcross=MA5<MA20, Trend=BelowMA20, Volume=Spike → UP",1.242,65,1.229,1.52 2.34 1.32 1.28 1.18 0.00,healthy
+325,"Ret1d=BigRise, US=Flat, Volume=Normal → DOWN",1.059,85,0.967,0.68 2.26 0.93 1.20 0.65,weakening
+326,"Gap=NoGap, Nifty=Down, Volatility=Wild → DOWN",1.139,162,0.969,1.53 1.27 0.81 1.35 0.48 1.23,weakening
+327,"RSI=Oversold, Ret5d=WeekDown, Trend=BelowMA20 → UP",1.451,80,1.331,1.87 4.83 1.61 1.31 2.95,healthy
+328,"MAcross=MA5<MA20, RSI=Oversold, Ret5d=WeekDown → UP",1.451,80,1.331,1.87 4.83 1.61 1.31 2.95,healthy
+330,"MAcross=MA5<MA20, US=Up, VIX=High → UP",1.434,208,1.269,1.15 1.41 2.72,healthy
+331,"Gap=GapUp, US=Up, USDINR=RupeeUp → UP",1.12,80,1.217,0.90 0.46 1.98 0.35 1.47 1.81,healthy
+332,"Trend=BelowMA20, Volatility=Wild, Volume=Normal → DOWN",1.188,135,1.159,1.33 1.59 0.84 1.22 0.78 0.00,healthy
+333,"Ret1d=BigDrop, Ret5d=WeekDown, Volatility=Wild → DOWN",1.132,70,1.041,1.45 1.59 0.90 1.15 0.87 0.00,weakening
+334,"RSI=Oversold, Ret5d=WeekDown → UP",1.451,80,1.331,1.87 4.83 1.61 1.31 2.95,healthy
+335,"Nifty=Up, Ret1d=BigRise, VIX=High → DOWN",1.139,243,1.192,0.93 1.24,healthy
+339,"Gap=GapUp, US=Up, Volatility=Wild → UP",1.246,136,0.928,2.07 0.69 0.73 1.23 0.82 0.00,weakening
+341,"Ret1d=BigDrop, Trend=BelowMA20, Volatility=Wild → DOWN",1.076,79,1.141,1.45 1.98 0.47 1.10 1.69 0.00,healthy
+342,"Nifty=Down, USDINR=Flat, Volume=Normal → DOWN",1.074,91,1.34,1.43 0.61 0.67 1.34,healthy
+345,"Ret5d=WeekDown, Volatility=Wild, Volume=Normal → DOWN",1.374,83,1.187,1.26 1.73 1.31 1.38 0.78 0.00,healthy
+347,"Ret5d=WeekDown, Volume=Spike → UP",1.525,55,1.384,1.52 2.52 1.72 1.35 1.59 0.00,healthy
+349,"Gap=NoGap, VIX=Mid, Volatility=Wild → DOWN",1.277,151,1.448,1.14 0.87 0.84 1.45,healthy
+351,"Ret1d=Drop, VIX=High, Volume=Normal → UP",1.361,157,1.001,0.98 1.07 0.00,weakening
+352,"Crude=Down, Sent=NoNews, VIX=High → UP",1.343,116,0.954,0.84 1.02,weakening
+353,"Crude=Down, NewsFlow=None, VIX=High → UP",1.343,116,0.954,0.84 1.02,weakening
+355,"Crude=Down, Nifty=Up, US=Up → UP",1.09,245,0.734,1.14 0.30 0.84,dead
+356,"Crude=Down, USDINR=RupeeUp, VIX=High → UP",1.06,147,0.717,0.23 0.96,dead
+357,"Crude=Flat, Gap=GapDown, US=Flat → UP",1.364,67,1.764,0.32 0.67 0.82 1.90 1.58,healthy
+362,"Crude=Down, VIX=High → UP",1.272,441,0.879,0.83 0.89,dead
+365,"RSI=Neutral, USDINR=Flat, Volatility=Wild → DOWN",1.084,278,1.027,1.08 1.31 1.11 0.95 1.14,weakening
+367,"Ret1d=BigRise, Volatility=Wild, Volume=Normal → DOWN",1.204,135,1.276,0.85 1.49 1.08 0.97 1.57 1.07,healthy
+368,"MAcross=MA5<MA20, Volatility=Wild, Volume=Normal → DOWN",1.212,225,1.106,1.50 1.68 0.97 1.18 0.78 0.53,healthy
+370,"USDINR=RupeeUp, Volatility=Wild → UP",1.122,353,0.924,1.39 0.59 1.26 0.80 1.00 0.93,weakening
+371,"MAcross=MA5<MA20, Ret1d=BigRise, Volatility=Wild → DOWN",1.283,91,1.009,1.57 1.98 1.37 1.07 0.73 2.13,weakening
+377,"MAcross=MA5<MA20, Nifty=Down, USDINR=Flat → DOWN",1.06,133,1.265,1.74 0.37 0.62 1.26,healthy
+382,"USDINR=RupeeUp, VIX=High, Volume=Normal → UP",1.242,319,0.871,0.17 1.14 0.51,dead
+384,"Trend=BelowMA20, Volume=Spike → UP",1.222,68,1.218,1.37 2.26 1.29 1.28 1.10 0.00,healthy
+386,"Nifty=Down, RSI=Neutral, USDINR=Flat → DOWN",1.021,120,1.192,1.35 0.55 0.67 1.19,healthy
+389,"Crude=Flat, Nifty=Flat, Volatility=Wild → DOWN",1.072,122,0.979,2.09 1.32 0.92 0.91 1.06,weakening
+392,"Gap=NoGap, Trend=BelowMA20, Volatility=Wild → DOWN",1.016,136,1.092,1.06 1.30 0.65 1.10 1.16 0.00,weakening
+394,"Gap=GapUp, MAcross=MA5<MA20, US=Flat → DOWN",1.118,46,1.117,0.92 0.95 1.14 1.17 0.93,healthy
+397,"Ret5d=WeekFlat, USDINR=Flat, Volatility=Wild → DOWN",1.059,142,1.232,1.05 1.22 0.77 1.05 1.66,healthy
+398,"MAcross=MA5<MA20, VIX=Mid, Volatility=Wild → DOWN",1.257,199,1.353,1.04 1.59 0.90 1.35,healthy
+399,"Trend=BelowMA20, Volatility=Wild → UP",1.072,224,1.069,1.11 1.76 1.15 1.05 1.41 0.00,weakening
+402,"Sent=NoNews, USDINR=Flat, Volatility=Wild → DOWN",1.0,101,0.651,1.17 1.34 1.13 0.53 0.93,dead
+403,"NewsFlow=None, USDINR=Flat, Volatility=Wild → DOWN",1.0,101,0.651,1.17 1.34 1.13 0.53 0.93,dead
+405,"Ret1d=BigRise, VIX=High, Volatility=Wild → DOWN",1.393,164,1.421,1.05 1.53 1.42,healthy
+408,"Crude=Flat, MAcross=MA5<MA20, Volatility=Wild → DOWN",1.213,184,0.861,1.82 1.49 1.31 0.78 1.64 0.71,dead
+410,"Crude=Up, Nifty=Up, RSI=Neutral → DOWN",1.214,304,1.18,1.36 0.69,healthy
+412,"MAcross=MA5<MA20, USDINR=RupeeDown, Volatility=Wild → UP",1.083,88,1.227,0.87 3.02 0.73 1.25 1.07,healthy
+413,"Nifty=Down, USDINR=Flat, Volatility=Normal → DOWN",1.001,73,1.268,1.57 0.65 0.47 1.27,healthy
+417,"VIX=Mid, Volatility=Wild, Volume=Normal → DOWN",1.262,133,1.297,1.13 1.13 1.30,healthy
+419,"Crude=Down, Gap=GapUp, US=Up → UP",1.34,157,0.971,1.18 0.43 2.20 0.69 1.00,weakening
+420,"RSI=Neutral, US=Flat, Volatility=Wild → DOWN",1.082,302,0.918,0.96 1.29 1.25 0.98 0.86,weakening
+425,"Gap=GapUp, Ret1d=BigRise, Volatility=Wild → DOWN",1.017,127,1.094,0.62 1.02 1.17 0.87 1.25 1.42,weakening
+426,"Crude=Flat, VIX=Mid, Volatility=Wild → DOWN",1.115,114,0.959,1.65 0.79 1.28 0.96,weakening
+427,"USDINR=Flat, Volatility=Wild → DOWN",1.117,343,1.078,1.10 1.40 1.09 1.04 1.13,weakening
+428,"RSI=Neutral, Ret5d=WeekDown, Volatility=Wild → DOWN",1.207,109,1.276,1.27 1.09 1.00 1.36 1.22 0.00,healthy
+429,"MAcross=MA5<MA20, Ret1d=BigDrop, Trend=BelowMA20 → UP",1.374,142,1.531,1.31 1.59 1.49 1.57 1.47 0.00,healthy
+431,"US=Flat, Volatility=Wild → DOWN",1.052,355,0.871,0.93 1.41 1.25 0.88 0.86,dead
+435,"RSI=Neutral, Ret1d=BigRise, VIX=High → DOWN",1.18,227,1.205,0.93 1.29 1.07,healthy
+438,"Ret1d=BigDrop, Sent=NoNews, Trend=BelowMA20 → UP",1.333,43,1.703,1.20 1.76 1.65 1.71 1.47,healthy
+439,"NewsFlow=None, Ret1d=BigDrop, Trend=BelowMA20 → UP",1.333,43,1.703,1.20 1.76 1.65 1.71 1.47,healthy
+441,"Gap=GapUp, MAcross=MA5<MA20, US=Up → UP",1.425,85,1.365,1.48 1.09 1.94 1.06 1.84 5.44,healthy
+442,"Nifty=Down, Sent=NoNews, USDINR=Flat → DOWN",1.003,53,1.27,1.27 0.71 0.67 1.27,healthy
+443,"NewsFlow=None, Nifty=Down, USDINR=Flat → DOWN",1.003,53,1.27,1.27 0.71 0.67 1.27,healthy
+444,"Trend=BelowMA20, USDINR=Flat, Volume=Normal → DOWN",1.073,140,1.235,1.07 0.81 0.85 1.30 0.42,healthy
+445,"Ret1d=BigDrop, Trend=BelowMA20 → UP",1.33,148,1.489,1.21 1.61 1.44 1.54 1.37 0.00,healthy
+447,"MAcross=MA5<MA20, VIX=High, Volume=Normal → UP",1.801,299,1.433,1.34 1.61 2.33,healthy
+452,"Crude=Down, Nifty=Up, Volume=Normal → UP",1.289,203,0.853,1.38 0.34 0.95,dead
+460,"Ret1d=BigRise, Sent=NoNews, USDINR=RupeeUp → UP",1.073,33,1.094,1.02 0.71 1.32 0.23 1.91,weakening
+461,"NewsFlow=None, Ret1d=BigRise, USDINR=RupeeUp → UP",1.073,33,1.094,1.02 0.71 1.32 0.23 1.91,weakening
+462,"Crude=Up, Ret5d=WeekDown → UP",1.033,63,0.751,1.50 2.25 1.28 0.77 0.59,dead
+463,"Nifty=Down, USDINR=Flat → DOWN",1.016,147,1.259,1.30 0.68 0.61 1.26,healthy
+465,"Crude=Up, Nifty=Up → DOWN",1.178,343,1.149,1.30 0.76,healthy
+467,"Trend=NearMA20, Volatility=Wild, Volume=Normal → UP",1.032,111,1.018,1.20 0.99 1.01 0.76 1.25 3.27,weakening
+469,"Crude=Up, Trend=BelowMA20, Volume=Normal → DOWN",1.21,88,1.099,1.21 1.40 0.97 1.12 0.00,weakening
+470,"MAcross=MA5<MA20, Nifty=Down, Volatility=Wild → DOWN",1.243,124,1.368,1.39 0.53 0.80 1.42 1.27 0.71,healthy
+473,"Ret5d=WeekDown, Sent=NoNews, Volatility=Wild → DOWN",1.127,47,1.272,1.14 0.71 1.06 1.26 1.33,healthy
+474,"NewsFlow=None, Ret5d=WeekDown, Volatility=Wild → DOWN",1.127,47,1.272,1.14 0.71 1.06 1.26 1.33,healthy
+477,"MAcross=MA5<MA20, Nifty=Flat, USDINR=RupeeUp → UP",1.069,87,0.841,1.25 0.52 1.56 0.95 0.23,dead
+478,"MAcross=MA5<MA20, Ret1d=BigDrop → UP",1.354,154,1.585,1.43 1.56 1.42 1.52 1.47 4.08,healthy
+481,"Nifty=Down, Trend=BelowMA20 → UP",1.117,214,1.341,0.45 0.86 1.15 1.38 1.21 0.00,healthy
+482,"MAcross=MA5<MA20, Volatility=Wild → UP",1.009,365,1.019,1.04 1.15 1.10 0.93 1.31 2.72,weakening
+484,"Crude=Down, Nifty=Up, Sent=NoNews → UP",1.247,72,0.941,1.07 0.00 1.21,weakening
+485,"Crude=Down, NewsFlow=None, Nifty=Up → UP",1.247,72,0.941,1.07 0.00 1.21,weakening
+490,"Crude=Flat, MAcross=MA5<MA20, USDINR=RupeeUp → UP",1.004,99,1.218,1.05 0.59 1.69 0.95 1.36 2.72,healthy
+493,"Crude=Flat, US=Up, VIX=High → DOWN",1.291,245,1.074,0.89 1.71 1.00,weakening
+496,"RSI=Neutral, Ret1d=BigRise, USDINR=RupeeUp → UP",1.155,101,1.03,0.92 0.62 1.37 0.92 1.16 0.00,weakening
+497,"Ret1d=BigRise, VIX=High → DOWN",1.166,309,1.202,0.83 1.30 0.85,healthy
+501,"VIX=Mid, Volatility=Wild → DOWN",1.188,240,1.349,1.05 0.79 1.01 1.35,healthy
+502,"Ret1d=BigRise, USDINR=RupeeUp → UP",1.161,129,0.966,1.07 0.67 1.27 0.79 1.11 0.00,weakening
+504,"Crude=Up, Volatility=Wild, Volume=Normal → DOWN",1.225,132,1.252,1.13 1.79 0.91 1.30 1.16,healthy
+505,"Ret5d=WeekDown, Volatility=Wild → DOWN",1.194,146,1.241,1.22 1.09 0.97 1.29 1.19 0.00,healthy
+508,"MAcross=MA5<MA20, VIX=High → UP",1.784,464,1.443,1.41 1.41 2.72,healthy
+510,"RSI=Neutral, Trend=BelowMA20, Volatility=Wild → DOWN",1.095,182,1.221,1.06 1.15 0.75 1.18 1.69 0.00,healthy
+511,"Trend=BelowMA20, VIX=Mid, Volume=Normal → DOWN",1.275,167,1.209,1.04 0.79 1.09 1.21,healthy
+513,"Gap=GapUp, Ret1d=BigRise, Volatility=Wild → UP",1.265,127,0.965,1.53 1.04 1.26 1.26 0.79 0.00,weakening
+515,"Crude=Flat, USDINR=RupeeUp, Volume=Normal → UP",1.264,214,1.058,0.84 0.91 1.92 0.92 1.29 0.51,weakening
+516,"Crude=Flat, Volatility=Wild, Volume=Normal → DOWN",1.039,275,0.811,1.94 1.50 1.22 0.86 0.70 1.07,dead
+517,"Crude=Up, MAcross=MA5<MA20, Volatility=Wild → DOWN",1.242,120,1.448,0.82 1.06 1.00 1.52 0.93,healthy
+518,"RSI=Neutral, USDINR=RupeeDown, Volatility=Wild → UP",1.116,185,1.049,1.01 2.42 0.68 1.17 0.94,weakening
+520,"USDINR=RupeeDown, Volatility=Wild → UP",1.158,234,1.085,0.96 2.42 0.65 1.28 0.90,weakening
+521,"Nifty=Up, Trend=BelowMA20, Volume=Normal → DOWN",1.037,127,1.034,0.31 0.37 2.51 1.08 0.66,weakening
+522,"Nifty=Flat, USDINR=RupeeDown, Volatility=Wild → DOWN",1.382,32,1.183,2.10 0.79 1.27 1.18,healthy
+523,"RSI=Neutral, Ret1d=BigRise, Volatility=Wild → DOWN",1.339,185,1.316,1.16 1.54 1.47 1.12 1.53 2.13,healthy
+526,"Crude=Up, Gap=GapUp → DOWN",1.039,92,1.105,1.06 1.19 0.76 0.97 1.28,healthy
+527,"Ret1d=Drop, Sent=NoNews, VIX=High → UP",1.498,104,1.114,1.14 1.08,healthy
+528,"NewsFlow=None, Ret1d=Drop, VIX=High → UP",1.498,104,1.114,1.14 1.08,healthy
+531,"Crude=Down, Nifty=Up → UP",1.272,343,0.885,1.06 0.30 0.98,dead
+532,"Crude=Flat, US=Up, Volatility=Wild → DOWN",1.382,163,1.349,2.36 1.02 0.84 1.28 1.97 1.10,healthy
+535,"Crude=Up, US=Flat, VIX=High → DOWN",1.285,147,1.331,0.86 1.57,healthy
+540,"Crude=Down, MAcross=MA5<MA20, Volume=Normal → UP",1.064,103,0.938,1.67 0.75 1.39 0.57 1.75,weakening
+549,"Crude=Flat, RSI=Neutral, Volatility=Wild → DOWN",1.04,364,0.754,1.76 1.14 1.40 0.70 0.76 1.03,dead
+552,"Crude=Up, MAcross=MA5>MA20, VIX=High → UP",1.128,217,0.795,0.98 0.74,dead
+557,"Ret1d=BigRise, USDINR=RupeeDown → DOWN",1.503,68,1.473,1.19 0.53 1.56 0.62 2.33,healthy
+562,"MAcross=MA5<MA20, Ret1d=BigRise, Volume=Normal → DOWN",1.025,101,0.883,1.10 1.85 0.94 1.02 0.40,dead
+563,"Nifty=Down, Volume=Spike → UP",1.217,63,1.315,1.45 4.03 0.87 1.10 1.47 2.72,healthy
+565,"Crude=Down, VIX=Low, Volatility=Calm → FLAT",1.243,0,,1.53 0.97 1.31,dormant
+567,"Gap=NoGap, MAcross=MA5<MA20, Volatility=Wild → DOWN",1.278,215,1.206,1.43 1.66 1.04 1.20 1.33 0.00,healthy
+570,"Nifty=Up, Ret1d=Rise, VIX=Low → FLAT",1.185,0,,1.17 1.18 0.59,dormant
+572,"Crude=Flat, Gap=NoGap, Volatility=Wild → DOWN",1.134,267,0.867,1.94 1.27 1.49 0.83 0.85 1.23,dead
+574,"Ret1d=BigDrop, Volume=Normal → UP",1.296,178,1.469,1.39 1.09 1.07 1.60 1.31 1.26,healthy
+576,"Trend=BelowMA20, Volatility=Wild → DOWN",1.096,224,1.199,1.03 1.15 0.75 1.17 1.62 0.00,healthy
+577,"Gap=GapUp, MAcross=MA5<MA20, Volatility=Wild → DOWN",1.07,88,0.756,0.60 1.10 1.61 0.83 0.54 2.13,dead
+581,"MAcross=MA5<MA20, Nifty=Flat, Volatility=Wild → DOWN",1.091,63,0.823,1.32 1.59 0.93 0.66 2.33,dead
+582,"Nifty=Down, RSI=Neutral, Volatility=Wild → DOWN",1.066,226,0.997,1.18 0.60 0.76 1.36 0.50 1.03,weakening
+586,"Nifty=Flat, Volatility=Wild, Volume=Normal → DOWN",1.184,119,1.167,1.62 1.86 0.95 0.81 1.55,healthy
+588,"RSI=Neutral, VIX=High, Volume=Normal → UP",1.5,715,1.101,1.18 1.08 0.58,healthy
+589,"Crude=Flat, Volatility=Wild → DOWN",1.087,439,0.851,1.70 1.27 1.36 0.81 0.85 1.10,dead

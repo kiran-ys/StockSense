@@ -129,7 +129,7 @@ def review() -> dict:
     bt_edge = float(bt_row.gross_avg_trade_pct) if bt_row is not None else np.nan
     rep = {
         "decision": decision,
-        "checks": checks,
+        "checks": {k: bool(v) for k, v in checks.items()},  # numpy.bool is not JSON-serialisable
         "live_days": pp["live_days"],
         "excluded_late_signals": pp["excluded_late_signals"],
         "live_top20_beat_rate": beats / n if n else None,
