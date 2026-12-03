@@ -1,10 +1,12 @@
 import common as c
+import components
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
 from src.investor.market import latest_moves
+from src.utils.format import signed_pct
 
 c.page("Market Mood", "🌡️")
 c.disclaimer()
@@ -12,7 +14,6 @@ g = c.global_ind()
 wide = g.pivot_table(index="date", columns="name", values="close").sort_index()  # charts only, no ffill
 moves = latest_moves(g)
 
-cols = st.columns(6)
 labels = {
     "nifty50": "Nifty 50",
     "india_vix": "India VIX",
@@ -21,24 +22,24 @@ labels = {
     "usd_inr": "USD/INR",
     "crude_oil": "Crude oil",
 }
-for col, (k, name) in zip(cols, labels.items()):
+cards = []
+for k, name in labels.items():
     if k not in moves.index:
-        col.metric(name, "—")
+        cards.append((name, "—", "no data"))
         continue
     m = moves.loc[k]
-    col.metric(
-        name,
-        f"{m.close:,.2f}",
-        None if pd.isna(m.change_pct) else f"{m.change_pct:+.2f}%",
-        delta_color="inverse" if k in ("india_vix", "usd_inr") else "normal",
-    )
-    note = f"close of {pd.Timestamp(m.as_of):%d %b}"
-    col.caption(note + (" · no newer close yet" if m.behind else ""))
+    arrow = "" if pd.isna(m.change_pct) else ("▲ " if m.change_pct > 0 else "▼ " if m.change_pct < 0 else "")
+    note = f"close of {pd.Timestamp(m.as_of):%d %b}" + (" · no newer close yet" if m.behind else "")
+    cards.append((name, f"{m.close:,.2f}", f"{arrow}{signed_pct(m.change_pct)} · {note}"))
+components.kpis(cards)
 
 vix = wide["india_vix"].dropna()
 pct = (vix < vix.iloc[-1]).mean()
-mood = "😨 Fear" if pct > 0.67 else "😌 Calm" if pct < 0.33 else "😐 Normal"
-st.subheader(f"Fear gauge: {mood}  (VIX higher than {pct:.0%} of the last 2 years)")
+mood, tone = ("Fear", "bad") if pct > 0.67 else ("Calm", "good") if pct < 0.33 else ("Normal", "info")
+components.verdict(
+    f"**Fear gauge: {mood}.** India VIX is {vix.iloc[-1]:.2f}, higher than {pct:.0%} of days in the last 2 years.",
+    tone,
+)
 st.caption(
     "Phases 4–6 found that fear-driven drops tend to rebound: high-VIX days after a fall "
     "had UP rates well above normal, and panic selling was the costliest habit in Mirror Mode."

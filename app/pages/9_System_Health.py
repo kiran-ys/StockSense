@@ -1,5 +1,6 @@
 import api_client as api
 import common as c
+import components
 import pandas as pd
 import streamlit as st
 
@@ -11,23 +12,21 @@ if not h:
     api.unavailable("The health summary")
     st.stop()
 ICON = {"healthy": "✅", "warnings": "⚠️", "stale": "🕒", "degraded": "🟠", "failed": "❌"}
-BOX = {"healthy": st.success, "warnings": st.warning, "stale": st.warning, "degraded": st.error, "failed": st.error}
+TONE = {"healthy": "good", "warnings": "warn", "stale": "warn", "degraded": "bad", "failed": "bad"}
 status = h.get("status", "failed")
-BOX.get(status, st.info)(
-    f"{ICON.get(status, '')} **{h.get('level', status)}** — {h.get('next_action', '')}"
-    + "".join(f"\n- {r}" for r in h.get("reasons", []))
-)
+components.verdict(f"**{h.get('level', status)}** — {h.get('next_action', '')}", TONE.get(status, "info"))
+if h.get("reasons"):
+    st.markdown("\n".join(f"- {r}" for r in h["reasons"]))
 if h.get("last_good_daily_update"):
     st.caption(f"Last successful daily update: {date_ist(h['last_good_daily_update'], with_time=True)}")
-k = st.columns(3)
-k[0].metric("Status", h.get("level", status))
-k[1].metric(
-    "Latest prices",
-    h["latest_price_date"] or "–",
-    f"{h['days_since_latest_price']} days old" if h["days_since_latest_price"] is not None else None,
-    delta_color="off",
+days = h["days_since_latest_price"]
+components.kpis(
+    [
+        ("Status", f"{ICON.get(status, '')} {h.get('level', status)}"),
+        ("Latest prices", date_ist(h["latest_price_date"]), f"{days} day(s) old" if days is not None else "none"),
+        ("Failed jobs", len(h["failed_jobs"]), ", ".join(h["failed_jobs"]) or "all jobs succeeded"),
+    ]
 )
-k[2].metric("Failed jobs", len(h["failed_jobs"]))
 if h["failed_jobs"]:
     st.error("Failed: " + ", ".join(h["failed_jobs"]))
 

@@ -1,8 +1,11 @@
 import api_client as api
 import common as c
+import components
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+
+from src.utils.format import pct
 
 c.page("Signal Journal", "📓")
 c.disclaimer()
@@ -49,11 +52,14 @@ if j is None:
 s = j["stats"]
 latest = api.get("/signals")
 
-k = st.columns(4)
-k[0].metric("Signals with outcomes", s.get("evaluated", 0))
-k[1].metric("Days tracked", s.get("days", 0))
-k[2].metric("Top-20% beat the Nifty", f"{s['beat_rate_top20']:.0%}" if s.get("beat_rate_top20") is not None else "–")
-k[3].metric("All signals beat the Nifty", f"{s['beat_rate_all']:.0%}" if s.get("beat_rate_all") is not None else "–")
+components.kpis(
+    [
+        ("Signals with outcomes", s.get("evaluated", 0), "scored after their horizon ended"),
+        ("Days tracked", s.get("days", 0), "live trading days in the journal"),
+        ("Top-20% beat the Nifty", pct(s.get("beat_rate_top20"), 0), "coin flip = 50%"),
+        ("All signals beat the Nifty", pct(s.get("beat_rate_all"), 0), "coin flip = 50%"),
+    ]
+)
 
 if not s.get("evaluated"):
     st.info(

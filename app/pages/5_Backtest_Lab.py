@@ -1,9 +1,11 @@
 import common as c
+import components
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
 from src.utils.db import read_sql
+from src.utils.format import date_ist, signed_pct
 
 c.page("Backtest Lab", "🧪")
 c.disclaimer()
@@ -30,13 +32,20 @@ else:
 
 s = t[t.kind == "strategy"].sort_values("total_return_pct", ascending=False)
 b = t[t.kind == "benchmark"]
-k = st.columns(4)
 best = s.iloc[0]
-k[0].metric("Best strategy (net)", f"{best.total_return_pct:+.1f}%", best.strategy, delta_color="off")
-k[1].metric("Same, before costs", f"{best.gross_total_return_pct:+.1f}%")
-k[2].metric("Nifty 50 hold", f"{b.set_index('strategy').loc['nifty50_index', 'total_return_pct']:+.1f}%")
 months = (pd.Timestamp(best.end) - pd.Timestamp(best.start)).days / 30.4
-k[3].metric("Out-of-sample period", f"{months:.1f} months", help=f"{best.start} → {best.end}")
+components.kpis(
+    [
+        ("Best strategy, after costs & tax", signed_pct(best.total_return_pct, 1), best.strategy),
+        ("Same strategy, before costs", signed_pct(best.gross_total_return_pct, 1), "what costs took away"),
+        (
+            "Nifty 50 buy-and-hold",
+            signed_pct(b.set_index("strategy").loc["nifty50_index", "total_return_pct"], 1),
+            "the benchmark to beat",
+        ),
+        ("Out-of-sample period", f"{months:.1f} months", f"{date_ist(best.start)} → {date_ist(best.end)}"),
+    ]
+)
 
 st.subheader("Why: the edge is smaller than the cost of trading it")
 be = s[["strategy", "gross_avg_trade_pct", "round_trip_cost_pct"]].rename(

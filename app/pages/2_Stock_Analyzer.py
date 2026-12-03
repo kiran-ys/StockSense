@@ -1,7 +1,10 @@
 import common as c
+import components
 import pandas as pd
 import streamlit as st
 from plotly.subplots import make_subplots
+
+from src.utils.format import inr, pct
 
 c.page("Stock Analyzer", "🔍")
 c.disclaimer()
@@ -9,16 +12,14 @@ sig, meta, dv = c.signals()
 sym = st.selectbox("Stock", c.watchlist())
 s = sig[sig.symbol == sym].iloc[0]
 
-k = st.columns(5)
-k[0].metric("Close", f"₹{s.close:,.2f}")
-k[1].metric("Beat-Nifty signal", s.signal, f"{s.p_up_pct:.0%} percentile", delta_color="off")
-k[2].metric("Rank today", f"{s.rank_today} / {meta['n']}")
-k[3].metric("RSI(14)", f"{s.rsi:.0f}")
-k[4].metric(
-    "News today",
-    s.news_count,
-    f"sentiment {s.sentiment:+.2f}" if pd.notna(s.sentiment) else "no news",
-    delta_color="off",
+components.kpis(
+    [
+        ("Close", inr(s.close), f"{pd.Timestamp(s.date):%d %b %Y}"),
+        ("Beat-Nifty signal", s.signal, f"score above {s.p_up_pct:.0%} of history"),
+        ("Rank today", f"{s.rank_today} / {meta['n']}", f"P(beats Nifty) {pct(s.p_up)}"),
+        ("RSI(14)", f"{s.rsi:.0f}", "over 70 overbought · under 30 oversold"),
+        ("News today", s.news_count, f"sentiment {s.sentiment:+.2f}" if pd.notna(s.sentiment) else "no news"),
+    ]
 )
 
 px_ = c.prices()
