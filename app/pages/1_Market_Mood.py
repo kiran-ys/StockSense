@@ -4,11 +4,13 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.investor.market import latest_moves
+
 c.page("Market Mood", "🌡️")
 c.disclaimer()
 g = c.global_ind()
-wide = g.pivot_table(index="date", columns="name", values="close").sort_index().ffill()
-last, prev = wide.iloc[-1], wide.iloc[-2]
+wide = g.pivot_table(index="date", columns="name", values="close").sort_index()  # charts only, no ffill
+moves = latest_moves(g)
 
 cols = st.columns(6)
 labels = {
@@ -20,15 +22,21 @@ labels = {
     "crude_oil": "Crude oil",
 }
 for col, (k, name) in zip(cols, labels.items()):
+    if k not in moves.index:
+        col.metric(name, "—")
+        continue
+    m = moves.loc[k]
     col.metric(
         name,
-        f"{last[k]:,.2f}",
-        f"{(last[k] / prev[k] - 1) * 100:+.2f}%",
+        f"{m.close:,.2f}",
+        None if pd.isna(m.change_pct) else f"{m.change_pct:+.2f}%",
         delta_color="inverse" if k in ("india_vix", "usd_inr") else "normal",
     )
+    note = f"close of {pd.Timestamp(m.as_of):%d %b}"
+    col.caption(note + (" · no newer close yet" if m.behind else ""))
 
-vix = wide["india_vix"]
-pct = (vix < last["india_vix"]).mean()
+vix = wide["india_vix"].dropna()
+pct = (vix < vix.iloc[-1]).mean()
 mood = "😨 Fear" if pct > 0.67 else "😌 Calm" if pct < 0.33 else "😐 Normal"
 st.subheader(f"Fear gauge: {mood}  (VIX higher than {pct:.0%} of the last 2 years)")
 st.caption(
@@ -38,8 +46,8 @@ st.caption(
 
 col1, col2 = st.columns(2)
 fig = go.Figure()
-fig.add_scatter(x=wide.index, y=wide.nifty50, name="Nifty 50")
-fig.add_scatter(x=wide.index, y=wide.india_vix, name="India VIX", yaxis="y2")
+fig.add_scatter(x=wide.index, y=wide.nifty50, name="Nifty 50", connectgaps=True)
+fig.add_scatter(x=wide.index, y=wide.india_vix, name="India VIX", yaxis="y2", connectgaps=True)
 fig.update_layout(title="Nifty 50 vs India VIX", yaxis2=dict(overlaying="y", side="right"), height=380)
 col1.plotly_chart(fig, use_container_width=True)
 
