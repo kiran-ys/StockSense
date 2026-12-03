@@ -39,7 +39,7 @@ fig.add_bar(
     col=1,
 )
 fig.update_layout(height=650, xaxis_rangeslider_visible=False, showlegend=False)
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig)
 
 left, right = st.columns(2)
 with left:
@@ -49,13 +49,13 @@ with left:
         st.write("No validated rule matches today's conditions.")
     else:
         r = r.assign(rule=r.antecedent + " → " + r.consequent.str.replace("NEXT=", ""))
-        st.dataframe(
-            r[["rule", "confidence", "test_confidence", "test_lift", "n_days"]].head(10),
+        c.show_table(
+            r[["rule", "support", "confidence", "test_confidence", "test_lift", "n_days"]].head(10),
             hide_index=True,
-            use_container_width=True,
             column_config={
-                "confidence": st.column_config.NumberColumn("train conf", format="%.0f%%"),
-                "test_confidence": st.column_config.NumberColumn("test conf", format="%.0f%%"),
+                "support": st.column_config.NumberColumn("support", format="percent"),
+                "confidence": st.column_config.NumberColumn("train conf", format="percent"),
+                "test_confidence": st.column_config.NumberColumn("test conf", format="percent"),
                 "test_lift": st.column_config.NumberColumn("test lift", format="%.2f×"),
             },
         )
@@ -71,9 +71,8 @@ with right:
 st.subheader("Latest news")
 n = c.news()
 n = n[n.symbol == sym].head(15)
-st.dataframe(
+c.show_table(
     n[["date", "headline", "source", "sentiment", "surprise"]],
     hide_index=True,
-    use_container_width=True,
     column_config={"date": st.column_config.DateColumn()},
 )

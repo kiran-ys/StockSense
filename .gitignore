@@ -32,3 +32,4 @@ deploy/.env.prod
 deploy/hf/.dashboard_password
 deploy/hf/.hf_target.json
 reports/paper_review.json
+.streamlit/secrets.toml

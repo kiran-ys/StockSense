@@ -139,6 +139,9 @@ def _run_page(page, monkeypatch):
     from streamlit.testing.v1 import AppTest
 
     monkeypatch.setenv("STOCKSENSE_READ_ONLY", "1")
+    from streamlit import config
+
+    config.set_option("client.showErrorDetails", "full")  # .streamlit/config.toml hides them online
     monkeypatch.syspath_prepend(str(ROOT / "app"))
     at = AppTest.from_file(page, default_timeout=120).run()
     # st.page_link only resolves inside the real multipage app, not in AppTest

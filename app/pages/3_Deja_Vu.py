@@ -41,11 +41,10 @@ fig = px.histogram(
     labels={"next_ret": "next-day return %"},
 )
 fig.add_vline(x=0, line_dash="dash")
-st.plotly_chart(fig, use_container_width=True)
-st.dataframe(
+st.plotly_chart(fig)
+c.show_table(
     t,
     hide_index=True,
-    use_container_width=True,
     column_config={
         "distance": st.column_config.NumberColumn("distance (lower = more similar)", format="%.3f"),
         "next_ret": st.column_config.NumberColumn("next-day %", format="%+.2f"),

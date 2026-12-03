@@ -80,7 +80,6 @@ for r in rules[rules.outcome == "Win"].head(4).itertuples():
 col1, col2 = st.columns(2)
 col1.plotly_chart(
     px.histogram(t, x="signed_ret", color="side", nbins=30, title="5-day result per trade (%)"),
-    use_container_width=True,
 )
 by_side = t.groupby(["side", "outcome"]).size().reset_index(name="trades")
 col2.plotly_chart(
@@ -93,9 +92,6 @@ col2.plotly_chart(
         color_discrete_map={"Win": "#2e9e44", "Loss": "#d9534f", "Neutral": "#999"},
         title="Outcomes by action",
     ),
-    use_container_width=True,
 )
 with st.expander("All habit rules"):
-    st.dataframe(
-        rules[["habit", "outcome", "n_trades", "confidence", "lift"]], hide_index=True, use_container_width=True
-    )
+    c.show_table(rules[["habit", "outcome", "n_trades", "confidence", "lift"]], hide_index=True)
