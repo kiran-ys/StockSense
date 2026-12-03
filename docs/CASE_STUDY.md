@@ -43,7 +43,7 @@ with purged monthly walk-forward:
 
 | Horizon | Best model | Mean IC | t-stat (overlap-adjusted) | Months with IC > 0 | Champion? |
 |---|---|---|---|---|---|
-| 1 day | Naive Bayes | 0.029 | **2.48** | **85%** (11 of 13) | ✅ |
+| 1 day | Naive Bayes | 0.027 | **2.33** | **77%** (10 of 13) | ✅ |
 | 5 days | — | ≤ 0.012 | < 1 | ≤ 69% | ❌ random baseline was on top |
 | 20 days | Naive Bayes | 0.046 | 1.00 | 58% | ❌ |
 

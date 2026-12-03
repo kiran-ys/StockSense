@@ -20,7 +20,7 @@ Built as a B.E. CSE mini project for *Data Mining and Wrangling* (24BECSE521) an
 | Question | Answer |
 |---|---|
 | Can it predict tomorrow's UP / DOWN / FLAT? | **No** — no classifier beat a random baseline on three-class direction |
-| Is there any real edge? | **Yes, small:** a calibrated Naive Bayes model ranks which stocks beat the Nifty 50 next day (IC 0.029, t = 2.48, positive in 11 of 13 months) |
+| Is there any real edge? | **Yes, small:** a calibrated Naive Bayes model ranks which stocks beat the Nifty 50 next day (IC 0.027, t = 2.33, positive in 10 of 13 months) |
 | Can you trade that edge daily? | **No.** It earns ~**0.15%** per trade before costs; a delivery round trip costs ~**0.37%** (STT alone 0.20%). Daily trading made **+25.5%** before costs and **−37.0%** after, while the Nifty made +2.2% (backtest of 30 Nov 2026, Nov 2025 – Nov 2026) |
 | What is it useful for then? | Explaining market conditions, flagging your own bad habits (e.g. panic selling), and testing ideas without fooling yourself |
 | Is it running? | Yes — every weekday evening, with a live paper-trading record and a go / no-go review after 60 live days (6 of 60 live days done as of 3 Dec 2026: verdict NOT YET) |
