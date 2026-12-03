@@ -89,6 +89,24 @@ def _sync_locked() -> bool:
 
 
 _worker: threading.Thread | None = None
+_last_error: str | None = None  # short reason the latest sync failed; None after a success
+
+
+def last_error() -> str | None:
+    """Why the most recent sync attempt failed (secrets never included), or None."""
+    return _last_error
+
+
+def _describe(exc: Exception) -> str:
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    if status in (401, 403):
+        return (
+            f"Hugging Face refused the token ({status}). Check the HF_DATA_TOKEN secret: "
+            "it must be a valid token with read access to the dataset."
+        )
+    if status == 404:
+        return "Dataset not found (404). Check HF_DATASET_ID, and that the token can see this private dataset."
+    return f"{type(exc).__name__}: {str(exc).splitlines()[0][:200] if str(exc) else ''}"
 
 
 def start_background(interval_s: int = 1800) -> None:
@@ -101,12 +119,16 @@ def start_background(interval_s: int = 1800) -> None:
         return
 
     def run():
+        global _last_error
         while True:
             try:
                 sync_once()
+                _last_error = None
             except Exception as exc:
+                _last_error = _describe(exc)
                 log.warning("snapshot sync failed (previous data keeps serving): %s", exc)
-            time.sleep(interval_s)
+            # With no data at all yet, retry every minute instead of waiting a full interval.
+            time.sleep(60 if data_version() is None else interval_s)
 
     _worker = threading.Thread(target=run, name="hf-snapshot-sync", daemon=True)
     _worker.start()
