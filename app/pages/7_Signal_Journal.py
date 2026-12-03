@@ -13,7 +13,9 @@ st.markdown(
 )
 
 pr = api.get("/paper")
-if pr:
+if pr is None:
+    api.unavailable("The paper-trading verdict")
+else:
     colour = {"GO": st.success, "NO-GO": st.error, "NOT YET": st.info}[pr["decision"]]
     colour(
         f"**Paper-trading verdict: {pr['decision']}** — {pr['live_days']} live days "
@@ -41,7 +43,10 @@ if pr:
             use_container_width=True,
         )
 
-j = api.get("/journal", limit=5000) or {"stats": {"evaluated": 0}, "evaluated": []}
+j = api.get("/journal", limit=5000)
+if j is None:
+    api.unavailable("The signal journal")
+    j = {"stats": {"evaluated": 0}, "evaluated": []}
 s = j["stats"]
 latest = api.get("/signals")
 

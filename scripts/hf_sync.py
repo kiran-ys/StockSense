@@ -15,6 +15,7 @@ import shutil
 import sys
 import tarfile
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -24,6 +25,15 @@ from src.utils.logger import get_logger
 log = get_logger("hf_sync")
 STATE = PROJECT_ROOT / "data" / ".snapshot_sha"
 TARGETS = ["data/db/stocksense.db", "models", "reports", "data/processed"]
+SWAP_LOCK = threading.Lock()  # one sync at a time; readers check data_version() and drop stale caches
+
+
+def data_version() -> str | None:
+    """The snapshot id currently on disk (None before the first successful sync)."""
+    try:
+        return STATE.read_text().strip() or None
+    except OSError:
+        return None
 
 
 def _safe_members(tar: tarfile.TarFile):
@@ -37,6 +47,11 @@ def _safe_members(tar: tarfile.TarFile):
 
 
 def sync_once() -> bool:
+    with SWAP_LOCK:
+        return _sync_locked()
+
+
+def _sync_locked() -> bool:
     from huggingface_hub import HfApi, hf_hub_download
 
     repo, token = os.environ.get("HF_DATASET_ID"), os.environ.get("HF_DATA_TOKEN")
@@ -71,6 +86,30 @@ def sync_once() -> bool:
     STATE.write_text(sha)
     log.info("Snapshot %s loaded from %s", sha[:8], repo)
     return True
+
+
+_worker: threading.Thread | None = None
+
+
+def start_background(interval_s: int = 1800) -> None:
+    """Sync now and every `interval_s` in a daemon thread, so no page ever waits on the network.
+
+    Idempotent per process. Errors are logged and retried on the next tick; the previous snapshot keeps serving.
+    """
+    global _worker
+    if _worker is not None and _worker.is_alive():
+        return
+
+    def run():
+        while True:
+            try:
+                sync_once()
+            except Exception as exc:
+                log.warning("snapshot sync failed (previous data keeps serving): %s", exc)
+            time.sleep(interval_s)
+
+    _worker = threading.Thread(target=run, name="hf-snapshot-sync", daemon=True)
+    _worker.start()
 
 
 if __name__ == "__main__":
