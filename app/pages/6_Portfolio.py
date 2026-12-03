@@ -37,7 +37,10 @@ else:
                 st.error(str(exc))
 
 p = api.get("/portfolio")
-if not p or not p["holdings"]:
+if p is None:
+    api.unavailable("The portfolio")
+    st.stop()
+if not p["holdings"]:
     st.info("No holdings yet — import a tradebook above or log trades in Mirror Mode.")
     st.stop()
 if p["sample_data"]:
@@ -97,7 +100,9 @@ sym = a.selectbox("Stock", c.watchlist() + sorted(set(h.symbol) - set(c.watchlis
 side = b.radio("Action", ["BUY", "SELL"], horizontal=True)
 amt = cc.number_input("Amount ₹ (for a buy)", 0, step=5000, value=20000)
 r = api.get("/pretrade", symbol=sym, side=side, amount_rs=amt or None)
-if r:
+if r is None:
+    api.unavailable("The pre-trade check")
+else:
     st.caption(f"Conditions on {r['as_of']}: " + ", ".join(f"{k}={v}" for k, v in r["conditions"].items()))
     f, ag = st.columns(2)
     f.markdown("**Evidence for**")

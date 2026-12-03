@@ -8,18 +8,67 @@ If API_KEY is set (env/.env), every endpoint except /health requires header `X-A
 
 from __future__ import annotations
 
+import functools
 import json
 import math
 import os
 import secrets
-from datetime import date
+from datetime import date, datetime
 
+import numpy as np
 import pandas as pd
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi.responses import JSONResponse, Response
+from fastapi.routing import APIRoute
 
 from src.utils.db import read_sql
 from src.utils.helpers import get_path
 from src.utils.settings import get_settings
+
+
+def to_jsonable(obj):
+    """Recursively turn NumPy / pandas values into plain JSON types (NaN/inf → None).
+
+    Endpoints return dicts built from pandas and NumPy; one stray numpy.bool or numpy.int64 used to crash
+    a whole dashboard page. Every response goes through this single function instead.
+    """
+    if isinstance(obj, dict):
+        return {str(k): to_jsonable(v) for k, v in obj.items()}
+    if isinstance(obj, list | tuple | set):
+        return [to_jsonable(v) for v in obj]
+    if isinstance(obj, np.ndarray):
+        return [to_jsonable(v) for v in obj.tolist()]
+    if isinstance(obj, np.bool_ | bool):
+        return bool(obj)
+    if isinstance(obj, np.integer):
+        return int(obj)
+    if isinstance(obj, np.floating | float):
+        f = float(obj)
+        return f if math.isfinite(f) else None
+    if obj is pd.NaT:
+        return None
+    if isinstance(obj, pd.Timestamp | datetime | date):
+        return obj.isoformat()
+    return obj
+
+
+class SafeJSONResponse(JSONResponse):
+    def render(self, content) -> bytes:
+        return json.dumps(to_jsonable(content), ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+class SafeRoute(APIRoute):
+    """Return every endpoint's value through SafeJSONResponse, bypassing pydantic's strict serializer."""
+
+    def __init__(self, path, endpoint, **kwargs):
+        @functools.wraps(endpoint)
+        def wrapped(*args, **kw):
+            out = endpoint(*args, **kw)
+            return out if isinstance(out, Response) else SafeJSONResponse(out)
+
+        kwargs["response_model"] = None
+        super().__init__(path, wrapped, **kwargs)
+
 
 app = FastAPI(
     title="StockSense API",
@@ -27,6 +76,7 @@ app = FastAPI(
     description="Explainable investment research data. Decision support only — not investment advice.",
     root_path=os.environ.get("API_ROOT_PATH", ""),  # "/api" behind the production reverse proxy
 )
+app.router.route_class = SafeRoute
 DISCLAIMER = "Decision-support tool, not investment advice."
 
 

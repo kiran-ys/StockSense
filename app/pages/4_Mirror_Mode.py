@@ -45,12 +45,26 @@ else:
         generate_sample_investor()
         st.rerun()
 
-t = trade_outcomes()
+
+@st.cache_data(ttl=600, show_spinner="Mining trading habits…")
+def _analysis():
+    """Read-only online copy: trades never change between snapshots, so mine once and reuse."""
+    t = trade_outcomes()
+    enough = not t.empty and (t.outcome != "Neutral").sum() >= 20
+    return t, (mine_behaviour() if enough else (None, None))
+
+
+if c.READ_ONLY:
+    t, (rules, stats) = _analysis()
+else:  # local app: trades can be added on this page, always recompute
+    t = trade_outcomes()
+    rules = stats = None
 if t.empty or (t.outcome != "Neutral").sum() < 20:
     st.info("Log at least ~20 trades (with 5 trading days of history after them) to mine your habits.")
     st.stop()
+if rules is None:
+    rules, stats = mine_behaviour()
 
-rules, stats = mine_behaviour()
 k = st.columns(3)
 k[0].metric("Decisive trades", stats["trades"])
 k[1].metric("Win rate (5-day)", f"{stats['win_rate']:.0%}")

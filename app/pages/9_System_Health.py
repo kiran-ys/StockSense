@@ -6,7 +6,7 @@ import streamlit as st
 c.page("System Health", "🩺")
 h = api.get("/health")
 if not h:
-    st.error("API not reachable.")
+    api.unavailable("The health summary")
     st.stop()
 k = st.columns(3)
 k[0].metric("Status", h["status"].upper())

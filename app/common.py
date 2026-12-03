@@ -47,25 +47,72 @@ def _require_login() -> None:
     st.stop()
 
 
-@st.cache_resource(ttl=1800, show_spinner="Loading the latest data snapshot…")
-def _sync_snapshot() -> str:
-    """Online copy: pull the newest nightly snapshot from the private dataset (at most every 30 min)."""
-    from scripts.hf_sync import sync_once
+_seen_version: str | None = None  # snapshot id this process's caches were built from
 
-    try:
-        return "updated" if sync_once() else "current"
-    except Exception as exc:  # keep serving the previous snapshot
-        return f"sync failed: {exc}"
+
+def _drop_stale_caches() -> None:
+    """After a new snapshot lands, forget every cached frame, model and DB connection built from the old one."""
+    import api_client
+
+    from src.utils.db import _engine_for, get_engine
+
+    st.cache_data.clear()
+    st.cache_resource.clear()
+    get_engine().dispose()  # pooled SQLite connections still point at the replaced file
+    _engine_for.cache_clear()
+    api_client.reset()
+
+
+def _online_snapshot() -> None:
+    """Online copy: keep the data fresh in a background thread; pages never wait on the download.
+
+    Only the very first visit after a cold start waits, because there is no data at all yet.
+    """
+    from scripts import hf_sync
+
+    global _seen_version
+    hf_sync.start_background()
+    if hf_sync.data_version() is None:
+        with st.spinner("Loading the latest data snapshot (first start, about a minute)…"):
+            for _ in range(120):
+                if hf_sync.data_version() is not None:
+                    break
+                time.sleep(1)
+        if hf_sync.data_version() is None:
+            st.warning("The data snapshot is still downloading. Refresh this page in a minute.")
+            st.stop()
+    v = hf_sync.data_version()
+    if _seen_version is not None and v != _seen_version:
+        _drop_stale_caches()
+    _seen_version = v
 
 
 def page(title: str, icon: str = "📈") -> None:
     st.set_page_config(page_title=f"StockSense · {title}", page_icon=icon, layout="wide")
     _require_login()
     if os.environ.get("HF_DATASET_ID") and os.environ.get("HF_DATA_TOKEN"):
-        _sync_snapshot()
+        _online_snapshot()
     st.title(f"{icon} {title}")
+    if not _data_ready():
+        st.info(
+            "No market data is available yet. Run the daily update (`python -m scripts.daily_update`) "
+            "locally, or wait for the online copy to finish loading its data snapshot."
+        )
+        st.stop()
     if READ_ONLY:
         st.caption("Online copy · data refreshed after each trading day's update · read-only")
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def _data_ready() -> bool:
+    """True when the core tables exist and hold rows; every page needs them."""
+    try:
+        return (
+            bool(read_sql("SELECT COUNT(*) AS n FROM prices").n[0])
+            and not read_sql("SELECT * FROM features LIMIT 1").empty
+        )
+    except Exception:
+        return False
 
 
 def disclaimer() -> None:
