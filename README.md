@@ -21,7 +21,7 @@ Built as a B.E. CSE mini project for *Data Mining and Wrangling* (24BECSE521) an
 |---|---|
 | Can it predict tomorrow's UP / DOWN / FLAT? | **No** — no classifier beat a random baseline on three-class direction |
 | Is there any real edge? | **Yes, small:** a calibrated Naive Bayes model ranks which stocks beat the Nifty 50 next day (IC 0.029, t = 2.48, positive in 11 of 13 months) |
-| Can you trade that edge daily? | **No.** It earns ~**0.19%** per trade before costs; a delivery round trip costs ~**0.37%** (STT alone 0.20%). Daily trading made **+33.8%** before costs and **−31.5%** after, while the Nifty made +0.8% |
+| Can you trade that edge daily? | **No.** It earns ~**0.15%** per trade before costs; a delivery round trip costs ~**0.37%** (STT alone 0.20%). Daily trading made **+25.5%** before costs and **−37.0%** after, while the Nifty made +2.2% (backtest of 30 Nov 2026, Nov 2025 – Nov 2026) |
 | What is it useful for then? | Explaining market conditions, flagging your own bad habits (e.g. panic selling), and testing ideas without fooling yourself |
 | Is it running? | Yes — every weekday evening, with a live paper-trading record and a go / no-go review after 60 live days (6 of 60 live days done as of 3 Dec 2026: verdict NOT YET) |
 
@@ -72,7 +72,7 @@ flowchart LR
 | Evaluation | purged monthly walk-forward, overlap-adjusted t-stats, isotonic calibration, cost-aware backtester |
 | Service | FastAPI, Streamlit, Docker Compose, launchd / in-container scheduler |
 | Hosting | Streamlit Community Cloud (free) + private Hugging Face dataset for the data snapshot |
-| Quality | 84 tests, ruff, GitHub Actions on SQLite and PostgreSQL |
+| Quality | 181 tests (133 unit, 48 integration), leakage regression tests, ruff, pinned dependencies, GitHub Actions on SQLite and PostgreSQL |
 
 ## Features
 
@@ -108,6 +108,8 @@ Daily scheduling, imports, alerts and every other detail: **[docs/OPERATIONS.md]
 | Document | Contents |
 |---|---|
 | [docs/CASE_STUDY.md](docs/CASE_STUDY.md) | what was built, what worked, what failed, and why |
+| [AUDIT_REPORT.md](AUDIT_REPORT.md) · [UPGRADE_REPORT.md](UPGRADE_REPORT.md) | December 2026 audit: problems found, fixes shipped, results that got weaker |
+| [CHANGELOG.md](CHANGELOG.md) | what changed, release by release |
 | [docs/OPERATIONS.md](docs/OPERATIONS.md) | setup, daily schedule, Docker, imports, alerts, stage by stage |
 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | presentation plan, live-demo order, likely viva questions with answers |
 | [deploy/](deploy/) | online hosting (Streamlit Cloud), plus Docker server kits for Azure / Oracle / any Ubuntu host |
@@ -132,6 +134,7 @@ Daily scheduling, imports, alerts and every other detail: **[docs/OPERATIONS.md]
 | Upgrade stages A–I (data, research core, backtests, API, portfolio, paper trading, monitoring, experiments) | complete |
 | Daily automation on the Mac (18:45 run, 21:30 watchdog) | running |
 | Online dashboard | live at https://stocksense-kiran.streamlit.app |
+| December 2026 audit (reliability, honest labels, leakage tests, pinned deps, mobile layout) | complete — see [UPGRADE_REPORT.md](UPGRADE_REPORT.md) |
 | Live paper-trading review | collecting evidence — decision after 60 live days |
 
 Planned next: Telegram alerts, real tradebook import, Nifty 100 coverage, an always-on server, and FinBERT on Indian news.

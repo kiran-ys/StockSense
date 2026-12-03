@@ -9,5 +9,5 @@ A signal can look excellent before costs and still lose money.
 **Decision.** A strategy is alert-eligible only if, after costs and tax, it beats both the Nifty and an
 equal-weight hold on return and Sharpe, and beats 95% of random-entry runs at the same frequency.
 
-**Consequences.** Today no strategy passes: the champion earns ~0.19% per trade before costs. The daily brief says
+**Consequences.** Today no strategy passes: the champion earns ~0.15% per trade before costs (backtest of 30 Nov 2026). The daily brief says
 "research only" and shows why. Any future strategy must clear the same bar.

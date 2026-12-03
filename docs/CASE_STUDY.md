@@ -26,7 +26,7 @@ Indian trading costs.**
 | Models | Decision Tree, Naive Bayes, KNN vs momentum/reversal/random baselines; purged walk-forward; champion registry; isotonic calibration; drift monitor |
 | Evidence | cost-aware backtester (STT, exchange, SEBI, stamp duty, GST, DP, slippage, 20% STCG); frozen signal journal; live-only paper trading with a go / no-go review |
 | Product | FastAPI, Streamlit dashboard (9 pages), daily brief, Mirror Mode on real tradebooks, pre-trade check, alerts and watchdog; Docker deployment |
-| Engineering | 81 tests, CI on SQLite and PostgreSQL, Alembic migrations, 10 merged pull requests |
+| Engineering | 181 tests incl. leakage regression tests, CI on SQLite and PostgreSQL, Alembic migrations, pinned dependencies |
 
 ## 3. Results
 
@@ -58,17 +58,17 @@ re-checked every month rather than trusted forever.
 
 ### 3.4 After costs: the edge cannot be traded daily
 
-Out-of-sample backtest, Nov 2025 – Nov 2026, ₹1 lakh, buying at the next open:
+Out-of-sample backtest (run of 30 Nov 2026), Nov 2025 – Nov 2026, ₹1 lakh, buying at the next open:
 
 | Strategy | Before costs | After costs & tax |
 |---|---|---|
-| Naive Bayes, top 3 daily | **+33.8%** | **−31.5%** |
-| Mean-reversion rule, top 3 | +13.2% | −14.8% |
-| Decision Tree, top 3 | −16.5% | −62.1% |
-| Nifty 50 hold | | +0.8% |
-| Equal-weight hold of the universe | | +1.0% |
+| Naive Bayes, top 3 daily | **+25.5%** | **−37.0%** |
+| Mean-reversion rule, top 3 (from Mar 2026) | +17.0% | −13.3% |
+| Decision Tree, top 3 | −6.4% | −58.6% |
+| Nifty 50 hold | | +2.2% |
+| Equal-weight hold of the universe | | +2.8% |
 
-The champion earns **~0.19% per trade** before costs; a delivery round trip costs **~0.37%** (0.33% even at
+The champion earns **~0.15% per trade** before costs; a delivery round trip costs **~0.37%** (0.33% even at
 ₹10 lakh, because STT alone is 0.20%). **No strategy passed the promotion gate**, so StockSense sends no trade alerts.
 
 ### 3.5 Behaviour: Mirror Mode
@@ -96,7 +96,7 @@ were tested on one period, each had to beat 99% of random runs (not 95%).
 | Hold while still in the top 10 | +23.7% | −13.6% | 28% | ❌ |
 | Mean-reversion rule + model top half | +14.5% | −11.7% | 23% | ❌ no better than random |
 
-Trading less nearly removes the cost problem (−31.5% → about −0.5%), and the weekly variant earns +0.66% per trade
+Trading less nearly removes the cost problem (the variants above lose about 0.5% instead of over 30%), and the weekly variant earns +0.66% per trade
 before costs — but none beats simply holding the Nifty yet. Weekly and conviction are the ones to watch live.
 
 **Ripple Effect (cross-stock rules).** Sector moves, the sector leader and market breadth carried little next-day

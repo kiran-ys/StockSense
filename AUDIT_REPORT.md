@@ -130,7 +130,7 @@ Emoji page titles, inconsistent units/labels, wide tables not built for mobile, 
 - Edge is small (IC 0.029, t = 2.48); multiple strategies/variants were tested, so significance should be adjusted for multiple comparisons or confirmed only on the untouched final test and live period.
 - Live sample is tiny (6 of 60 days; top-20% n = 34) — any live hit rate must carry a confidence interval.
 - Calibrated probabilities near 50% mean any label stronger than "weak evidence" needs justification from the gates, not the rank.
-- The honest backtest result (+33.8% gross, −31.5% net vs Nifty +0.8%) must stay visible.
+- The honest backtest result must stay visible (at audit time the docs quoted +33.8% gross, −31.5% net vs Nifty +0.8%; the 30 Nov 2026 run gives +25.5% / −37.0% vs +2.2%, and the docs now use it).
 
 ## 6. UX / accessibility
 

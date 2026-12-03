@@ -64,8 +64,8 @@ and 200 random-entry runs. A strategy becomes **alert-eligible** only if it beat
 Sharpe after costs and tax, and beats 95% of random runs.
 
 **Current result (Nov 2025 – Nov 2026, ₹1 lakh):** no strategy is alert-eligible. The champion's picks earn
-+0.19% per trade before costs (+33.8% in the year), but a delivery round trip costs ~0.37%, so daily trading
-loses money after costs (−31.5%) while the Nifty returned +0.8%.
++0.15% per trade before costs (+25.5% in the year), but a delivery round trip costs ~0.37%, so daily trading
+loses money after costs (−37.0%) while the Nifty returned +2.2% (backtest run of 30 Nov 2026).
 
 ## Service layer (Stage E)
 

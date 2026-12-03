@@ -22,7 +22,7 @@ cd ~/StockSense
 | 4 Architecture | 1.5 min | the KDD process, automated every evening |
 | 5–8 Modules 5/4, 1, 2, 3 | 4 min | every syllabus module in a working part |
 | 9 New features | 1 min | Mirror Mode mines the investor |
-| 10 The honest result | 1.5 min | +33.8% before costs → −31.5% after |
+| 10 The honest result | 1.5 min | +25.5% before costs → −37.0% after (Nifty +2.2%) |
 | 11–13 Running for real, live record, lessons | 2 min | tested, monitored, honest about failures |
 | 14–15 Conclusion, questions | 0.5 min | then the demo |
 
@@ -56,7 +56,7 @@ Our data is small (50 items) and dense, and mlxtend's Apriori is vectorised. FP-
 Support = how often the itemset occurs; confidence = P(outcome | conditions); lift = confidence ÷ base rate of the outcome (> 1 means the conditions make it more likely).
 
 **If the model has an edge, why doesn't it make money?**
-Edge ≈ 0.19% per trade; a delivery round trip costs ≈ 0.37% (STT 0.1% each side, fees, stamp duty, GST, DP charge, slippage) plus 20% STCG tax. Trading less helps (weekly: −0.3%) but still doesn't beat holding the Nifty.
+Edge ≈ 0.15% per trade; a delivery round trip costs ≈ 0.37% (STT 0.1% each side, fees, stamp duty, GST, DP charge, slippage) plus 20% STCG tax. Trading less helps (weekly: −0.3%) but still doesn't beat holding the Nifty.
 
 **How do you know you didn't overfit?**
 Out-of-sample testing for everything; baselines that must be beaten; rules re-checked on unseen data (243 failed and are reported); variants fixed before testing with a stricter 99% bar; a live record frozen before the market opens.
