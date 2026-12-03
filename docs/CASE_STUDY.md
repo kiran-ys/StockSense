@@ -2,7 +2,7 @@
 
 *From a data-mining mini project to a daily-running research system, and what honest testing showed.*
 
-**Period covered:** Nov 2024 – Nov 2026 of market data · **Universe:** Nifty 50 (point-in-time) · **Author:** B.E. CSE, Semester V
+**Period covered:** Nov 2024 – Nov 2026 of market data · **Universe:** today's Nifty 50 (membership tracked only from Nov 2026, so older history has survivorship bias) · **Author:** B.E. CSE, Semester V
 
 ---
 
@@ -19,7 +19,7 @@ Indian trading costs.**
 
 | Part | Summary |
 |---|---|
-| Data | 50 stocks × 2 years of daily prices (24,700 bars), 6 global indicators, ~10,000 news headlines, fundamentals; NSE holiday calendar and point-in-time Nifty 50 membership |
+| Data | 50 stocks × 2 years of daily prices (24,700 bars), 6 global indicators, ~10,000 news headlines, fundamentals; NSE holiday calendar and Nifty 50 membership dates (tracked from 23 Nov 2026) |
 | Wrangling & quality | incremental ingestion, NSE bhavcopy repair, corporate actions and symbol changes, data-quality gates that can stop the pipeline |
 | Features | 45: price/trend/volatility, global markets, finance-tuned VADER sentiment, news coverage, cross-sectional ranks, sector-relative returns |
 | Mining | Apriori (from scratch + library), FP-Growth, Partition algorithm, closed/maximal itemsets, rules validated out of sample, Rule Health over time |

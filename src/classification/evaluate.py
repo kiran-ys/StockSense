@@ -87,6 +87,17 @@ def metrics(y, pred, proba: pd.DataFrame | None = None, conf: float = 0.6) -> di
     return r
 
 
+def flag_selection_overlap(wf: pd.DataFrame, holdout_start) -> pd.DataFrame:
+    """Mark walk-forward months that start before the hold-out start (any overlap counts).
+
+    Features were selected and hyper-parameters tuned on everything before the hold-out
+    start, so the labels of those months were already seen: their scores are optimistic
+    and must not be read as out-of-sample. Only later months are clean.
+    """
+    month_start = pd.PeriodIndex(wf.month, freq="M").start_time
+    return wf.assign(seen_by_feature_selection=month_start < pd.Timestamp(holdout_start))
+
+
 def run_classification() -> dict:
     fig, tab = get_path("figures"), get_path("tables")
     df = load_dataset()
@@ -143,8 +154,17 @@ def run_classification() -> dict:
                     "macro_f1": f1_score(te.label, model.predict(te), average="macro", labels=LABELS, zero_division=0),
                 }
             )
-    wf = pd.DataFrame(wf)
+    wf = flag_selection_overlap(pd.DataFrame(wf), test.date.min())
     wf.to_csv(tab / "walk_forward.csv", index=False)
+    clean = wf[~wf.seen_by_feature_selection]
+    log.info(
+        "Walk-forward: %d of %d months were inside the feature-selection/tuning period (optimistic); "
+        "macro-F1 on the %d clean months:\n%s",
+        wf[wf.seen_by_feature_selection].month.nunique(),
+        wf.month.nunique(),
+        clean.month.nunique(),
+        clean.groupby("model").macro_f1.mean().round(4).to_string(),
+    )
 
     up = up_signal_evaluation(train, test, tuning["best_k"])
     up.to_csv(tab / "up_signal_evaluation.csv", index=False)

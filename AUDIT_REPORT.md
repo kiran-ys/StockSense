@@ -111,6 +111,18 @@ Emoji page titles, inconsistent units/labels, wide tables not built for mobile, 
 | Rules UI | Confirm support, confidence **and lift** are shown wherever rules appear | UI test |
 | Calibration claims | ECE 13.8% → 4.1% — confirm measured on out-of-sample folds only | Recompute in a test |
 
+### Step 6 results (leakage regression tests, `tests/test_leakage.py`)
+
+| Suspicion | Result |
+|---|---|
+| Feature selection | **Confirmed leak.** Features and tree hyper-parameters were chosen on data up to 13 Jul 2026, and the Phase 5 walk-forward tested months from Sep 2025, so 11 of 16 months had already been seen. `walk_forward.csv` now flags them (`seen_by_feature_selection`). Seen months: tree macro-F1 0.333 vs random 0.318. Clean months (Aug–Dec 2026): tree 0.275 vs random 0.326 (Dec 2026 holds only a few days). The existing conclusion stands: no classifier beats random. The live champion uses its own purged walk-forward and is not affected. |
+| Same-day close | Not a leak. Journal targets are the next trading day (holiday-aware test), and backtest entries are next-day open (`test_stage_d`). |
+| Survivorship | **Confirmed limitation.** Membership tracking started 23 Nov 2026, and the backtest uses today's 49 stocks for all history. README and the case study no longer say "point-in-time". Fixing it needs historical Nifty 50 constituent lists. |
+| Timezones | Not a leak. The 09:15 IST late-signal cut-off gives the same answer with the server in UTC, IST or New York time. |
+| Pending outcomes | Not a leak. Outcome fields stay empty until the horizon has passed. |
+| Calibration claims | Not a leak. ECE is measured on later months than the calibrator was fit on. |
+| Zero-volume rows, Rules UI | Not covered by tests (need NSE bhavcopy tracing and a UI check); left open. |
+
 ---
 
 ## 5. Statistical risks
