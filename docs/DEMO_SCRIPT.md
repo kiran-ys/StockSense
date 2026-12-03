@@ -46,8 +46,8 @@ Classes are imbalanced (FLAT ≈ 56%). Always guessing FLAT gives 56% accuracy a
 **Why didn't you shuffle the train/test split?**
 Stock data is a time series; shuffling trains on the future. We use time-ordered splits, monthly walk-forward, and purge training rows whose label window overlaps the test month.
 
-**What is IC and why t = 2.48?**
-Information coefficient = Spearman correlation between the model's ranking of stocks and their actual excess return, per day. Mean 0.029; t-stat uses an overlap-adjusted sample size; 2.48 > 2 and positive in 11 of 13 months.
+**What is IC and why t = 2.33?**
+Information coefficient = Spearman correlation between the model's ranking of stocks and their actual excess return, per day. Mean 0.027; t-stat uses an overlap-adjusted sample size; 2.33 > 2 and positive in 10 of 13 months.
 
 **Why did FP-Growth lose to Apriori?**
 Our data is small (50 items) and dense, and mlxtend's Apriori is vectorised. FP-Growth's advantage appears with many items, low support and long itemsets — at 1% support and length 5 it was 1.5× faster.
