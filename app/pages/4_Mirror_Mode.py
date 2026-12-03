@@ -1,9 +1,11 @@
 import common as c
+import components
 import plotly.express as px
 import streamlit as st
 
 from src.novel.mirror_mode import bias_report, generate_sample_investor, log_trade, mine_behaviour, trade_outcomes
 from src.utils.db import execute, read_sql
+from src.utils.format import signed_pct
 
 c.page("Mirror Mode", "🪞")
 c.disclaimer()
@@ -65,10 +67,13 @@ if t.empty or (t.outcome != "Neutral").sum() < 20:
 if rules is None:
     rules, stats = mine_behaviour()
 
-k = st.columns(3)
-k[0].metric("Decisive trades", stats["trades"])
-k[1].metric("Win rate (5-day)", f"{stats['win_rate']:.0%}")
-k[2].metric("Avg result per trade", f"{stats['avg_signed_ret']:+.2f}%")
+components.kpis(
+    [
+        ("Decisive trades", stats["trades"], "wins and losses; neutral excluded"),
+        ("Win rate (5-day)", f"{stats['win_rate']:.0%}", "price moved your way within 5 days"),
+        ("Avg result per trade", signed_pct(stats["avg_signed_ret"]), "5-day move in your direction"),
+    ]
+)
 
 st.subheader("⚠️ Your costliest habits")
 for m in bias_report(rules):

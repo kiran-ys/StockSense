@@ -1,9 +1,11 @@
 import common as c
+import components
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
 from src.investor.signals import load_latest
+from src.utils.format import signed_pct
 
 c.page("Market Déjà Vu", "🔁")
 c.disclaimer()
@@ -19,11 +21,19 @@ row = load_latest().set_index("symbol").loc[sym]
 row["symbol"] = sym
 s = dv.summary(row)
 
-a, b, cc, d = st.columns(4)
-a.metric("Twins rose next day", s["up"], f"{s['up'] / s['n']:.0%}", delta_color="off")
-b.metric("Flat", s["flat"])
-cc.metric("Fell", s["down"], f"{s['down'] / s['n']:.0%}", delta_color="off")
-d.metric("Median next-day return", f"{s['median_next_ret']:+.2f}%")
+n = max(s["n"], 1)
+components.kpis(
+    [
+        ("Twins that rose next day", s["up"], f"{s['up'] / n:.0%} of {s['n']}"),
+        ("Flat", s["flat"], f"{s['flat'] / n:.0%}"),
+        ("Fell", s["down"], f"{s['down'] / n:.0%}"),
+        (
+            "Median next-day return",
+            signed_pct(s["median_next_ret"]),
+            f"middle half {signed_pct(s['next_ret_p25'])} to {signed_pct(s['next_ret_p75'])}",
+        ),
+    ]
+)
 st.write(dv.explain(row))
 st.caption(
     f"Middle half of twin outcomes: {s['next_ret_p25']:+.2f}% to {s['next_ret_p75']:+.2f}% next day. "

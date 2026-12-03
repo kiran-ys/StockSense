@@ -1,10 +1,12 @@
 import api_client as api
 import common as c
+import components
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
 from src.investor.importer import import_trades
+from src.utils.format import signed_pct
 from src.utils.helpers import PROJECT_ROOT
 
 c.page("Portfolio", "💼")
@@ -50,25 +52,31 @@ h = pd.DataFrame(p["holdings"])
 
 
 def rs(x: float) -> str:
-    """Compact rupees: ₹1.62 L, ₹-0.65 L, ₹8,400."""
-    return f"₹{x / 1e5:.2f} L" if abs(x) >= 1e5 else f"₹{x:,.0f}"
+    """Compact rupees: ₹1.62 L, −₹65,506, ₹8,400 (sign before the ₹)."""
+    sign, x = ("−" if x < 0 else ""), abs(x)
+    return f"{sign}₹{x / 1e5:.2f} L" if x >= 1e5 else f"{sign}₹{x:,.0f}"
 
 
 invested, value = h.invested.sum(), h.market_value.sum()
-k = st.columns(3)
-k[0].metric("Market value", rs(value))
-k[1].metric("Unrealised P&L", rs(value - invested), f"{(value / invested - 1) * 100:+.1f}%")
 real = p["realised_pnl_by_term"]
-k[2].metric(
-    "Realised P&L",
-    rs(sum(real.values())),
-    " · ".join(f"{t} {rs(v)}" for t, v in real.items()) or None,
-    delta_color="off",
+components.kpis(
+    [
+        ("Market value", rs(value), f"invested {rs(invested)}"),
+        ("Unrealised P&L", rs(value - invested), signed_pct((value / invested - 1) * 100, 1)),
+        ("Realised P&L", rs(sum(real.values())), " · ".join(f"{t} {rs(v)}" for t, v in real.items()) or "none yet"),
+        (
+            "Beta vs Nifty",
+            f"{p['beta_vs_nifty']:.2f}" if p["beta_vs_nifty"] is not None else "—",
+            "1.00 moves with the market",
+        ),
+        (
+            "Max drawdown",
+            f"{p['max_drawdown_pct']:.1f}%" if p["max_drawdown_pct"] is not None else "—",
+            "worst fall from a peak",
+        ),
+        ("Holdings", len(h), "stocks held"),
+    ]
 )
-k2 = st.columns(3)
-k2[0].metric("Beta vs Nifty", f"{p['beta_vs_nifty']:.2f}" if p["beta_vs_nifty"] is not None else "–")
-k2[1].metric("Max drawdown", f"{p['max_drawdown_pct']:.1f}%" if p["max_drawdown_pct"] is not None else "–")
-k2[2].metric("Holdings", len(h))
 
 for w in (p["concentration"] or {}).get("warnings", []):
     st.warning("Concentration: " + w)

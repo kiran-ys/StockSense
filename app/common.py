@@ -92,6 +92,9 @@ def page(title: str, icon: str = "📈") -> None:
     _require_login()
     if os.environ.get("HF_DATASET_ID") and os.environ.get("HF_DATA_TOKEN"):
         _online_snapshot()
+    import components
+
+    components.css()
     st.title(f"{icon} {title}")
     if not _data_ready():
         st.info(
