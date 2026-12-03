@@ -79,14 +79,13 @@ view = sig[
         "news_count": "News",
     }
 )
-st.dataframe(
+c.show_table(
     view,
     hide_index=True,
-    use_container_width=True,
     column_config={
         "P(beats Nifty)": st.column_config.NumberColumn(format="percent"),
         "Score percentile": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
-        "close": st.column_config.NumberColumn("Close ₹", format="%.2f"),
+        "close": st.column_config.NumberColumn("Close", format="₹%.2f"),
         "sentiment": st.column_config.NumberColumn("Sentiment", format="%.2f"),
         "Twin median %": st.column_config.NumberColumn(format="%+.2f"),
     },
@@ -105,9 +104,8 @@ if not bh.empty:
             text_auto=".0%",
             labels={"bucket": "stocks flagged that day", "beat_rate": "share that beat the Nifty"},
         ).add_hline(y=0.5, line_dash="dash", annotation_text="coin flip"),
-        use_container_width=True,
     )
-    col2.dataframe(bh, hide_index=True)
+    c.show_table(bh, where=col2)
 
 st.divider()
 st.markdown("""

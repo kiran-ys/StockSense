@@ -49,7 +49,7 @@ fig = go.Figure()
 fig.add_scatter(x=wide.index, y=wide.nifty50, name="Nifty 50", connectgaps=True)
 fig.add_scatter(x=wide.index, y=wide.india_vix, name="India VIX", yaxis="y2", connectgaps=True)
 fig.update_layout(title="Nifty 50 vs India VIX", yaxis2=dict(overlaying="y", side="right"), height=380)
-col1.plotly_chart(fig, use_container_width=True)
+col1.plotly_chart(fig)
 
 n = c.news()
 daily = (
@@ -67,14 +67,13 @@ fig2 = px.bar(
     title="Weekly news sentiment (all stocks)",
     height=380,
 )
-col2.plotly_chart(fig2, use_container_width=True)
+col2.plotly_chart(fig2)
 
 st.subheader("Latest headlines")
 latest = n.head(25).copy()
 latest["mood"] = pd.cut(latest.sentiment, [-1.01, -0.05, 0.05, 1.01], labels=["🔴", "⚪", "🟢"])
-st.dataframe(
+c.show_table(
     latest[["mood", "date", "symbol", "headline", "source", "sentiment"]],
     hide_index=True,
-    use_container_width=True,
     column_config={"date": st.column_config.DateColumn()},
 )

@@ -40,7 +40,6 @@ else:
                 height=320,
                 title="Paper portfolio (₹1 lakh, top 3 daily)",
             ),
-            use_container_width=True,
         )
 
 j = api.get("/journal", limit=5000)
@@ -75,23 +74,20 @@ else:
         px.line(roll, x="as_of_date", y="beat rate (10-day avg)", color="group", height=380).add_hline(
             y=0.5, line_dash="dash", annotation_text="coin flip"
         ),
-        use_container_width=True,
     )
     st.caption("If the top-20% line does not stay above 50% over weeks, the backtested edge is not showing up live.")
-    st.dataframe(
+    c.show_table(
         ev[["as_of_date", "target_date", "symbol", "rank", "p_beat", "strength", "actual_excess", "beat"]],
         hide_index=True,
-        use_container_width=True,
     )
 
 if latest:
     st.subheader(f"Latest frozen signals · {latest['as_of_date']} → {latest['target_date']}")
     st.caption(f"{latest['model']} · {latest['meaning']}")
     df = pd.DataFrame(latest["signals"])
-    st.dataframe(
+    c.show_table(
         df[["rank", "symbol", "p_beat", "score_pct", "strength", "up_rules", "down_rules", "sentiment"]],
         hide_index=True,
-        use_container_width=True,
         column_config={
             "p_beat": st.column_config.NumberColumn(format="percent"),
             "score_pct": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),

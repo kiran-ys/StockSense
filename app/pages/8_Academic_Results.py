@@ -31,18 +31,17 @@ with tabs[2]:
         t = c.table(name)
         if t is not None:
             st.markdown(f"**{name.replace('_', ' ').title()}**")
-            st.dataframe(t, hide_index=True)
+            c.show_table(t, hide_index=True)
     r = c.rules()
     st.markdown(
         f"**Prediction rules:** {len(r)} mined on training data — "
         f"{(r.status == 'validated').sum()} validated on unseen data, {(r.status == 'failed').sum()} failed."
     )
-    st.dataframe(
+    c.show_table(
         r[r.status == "validated"]
         .sort_values("test_lift", ascending=False)
         .head(25)[["antecedent", "consequent", "support", "confidence", "lift", "test_confidence", "test_lift"]],
         hide_index=True,
-        use_container_width=True,
     )
     for f in ("rules_top_train_vs_test.png", "rules_apriori_vs_fpgrowth.png", "rules_support_confidence.png"):
         c.figure(f)
@@ -54,7 +53,7 @@ with tabs[3]:
         t = c.table(name)
         if t is not None:
             st.markdown(f"**{title}**")
-            st.dataframe(t, hide_index=True, use_container_width=True)
+            c.show_table(t, hide_index=True)
     for f in (
         "cls_model_comparison.png",
         "cls_confusion_matrices.png",
@@ -75,6 +74,6 @@ with tabs[4]:
         t = c.table(name)
         if t is not None:
             st.markdown(f"**{name.replace('_', ' ').title()}**")
-            st.dataframe(t.head(15), use_container_width=True)
+            c.show_table(t.head(15))
     for f in ("usp_news_surprise.png", "usp_deja_vu.png"):
         c.figure(f)

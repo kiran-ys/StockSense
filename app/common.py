@@ -115,6 +115,43 @@ def _data_ready() -> bool:
         return False
 
 
+def show_table(df: pd.DataFrame, column_config: dict | None = None, *, where=None, **kwargs) -> None:
+    """st.dataframe with the project's number formats (₹, %, signed %, dates in IST, lift ×).
+
+    Formats are picked per column by `src.utils.format.column_kind`; anything passed in
+    `column_config` wins. `where` is an optional container such as a column.
+    """
+    from src.utils.format import column_kind
+
+    df = df.copy()
+    cfg: dict = {}
+    for col in df.columns:
+        kind = column_kind(col, df[col])
+        if kind == "fraction":
+            cfg[col] = st.column_config.NumberColumn(format="percent")
+        elif kind == "signed_pct":
+            cfg[col] = st.column_config.NumberColumn(format="%+.2f%%")
+        elif kind == "rupee":
+            cfg[col] = st.column_config.NumberColumn(format="₹%.2f")
+        elif kind == "lift":
+            cfg[col] = st.column_config.NumberColumn(format="%.2f×")
+        elif kind == "int":
+            cfg[col] = st.column_config.NumberColumn(format="%d")
+        elif kind == "float":
+            cfg[col] = st.column_config.NumberColumn(format="%.3f" if df[col].abs().max() < 10 else "%.2f")
+        elif kind == "date":
+            df[col] = pd.to_datetime(df[col], errors="coerce")
+            cfg[col] = st.column_config.DateColumn(format="DD MMM YYYY")
+        elif kind == "timestamp":
+            ts = pd.to_datetime(df[col], errors="coerce", utc=True)
+            df[col] = ts.dt.tz_convert("Asia/Kolkata").dt.tz_localize(None)
+            cfg[col] = st.column_config.DatetimeColumn(f"{col} (IST)", format="DD MMM YYYY, HH:mm")
+    cfg.update(column_config or {})
+    kwargs.setdefault("hide_index", True)
+    kwargs.setdefault("width", "stretch")
+    (where or st).dataframe(df, column_config=cfg, **kwargs)
+
+
 def disclaimer() -> None:
     st.caption(DISCLAIMER)
 

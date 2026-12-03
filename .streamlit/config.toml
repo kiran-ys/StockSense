@@ -1,0 +1,10 @@
+# Design tokens shared by every page. Colours for UP / DOWN / FLAT live in app/common.py (COLORS).
+[theme]
+primaryColor = "#3a6ea5"        # links, buttons, sliders: the project blue used in charts
+font = "sans serif"
+
+[client]
+showErrorDetails = "none"       # online copy: show a friendly error, never a traceback
+
+[browser]
+gatherUsageStats = false

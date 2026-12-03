@@ -89,9 +89,13 @@ cols = [
     "news_mood_7d",
     "days_held_oldest",
 ]
-col1.dataframe(h[[x for x in cols if x in h]].round(2), hide_index=True, use_container_width=True)
+c.show_table(
+    h[[x for x in cols if x in h]],
+    {"weight_pct": st.column_config.NumberColumn("weight", format="%.1f%%")},
+    where=col1,
+)
 sec = pd.Series(p["sectors_pct"]).rename_axis("sector").reset_index(name="weight %")
-col2.plotly_chart(px.pie(sec, names="sector", values="weight %", hole=0.5, height=360), use_container_width=True)
+col2.plotly_chart(px.pie(sec, names="sector", values="weight %", hole=0.5, height=360))
 
 st.subheader("🧭 Pre-trade check")
 st.caption("Before you place an order, see the evidence for and against — including your own past habits.")

@@ -51,7 +51,6 @@ st.plotly_chart(
         barmode="group",
         height=380,
     ),
-    use_container_width=True,
 )
 st.caption(
     "A daily strategy profits only when its edge per trade exceeds the round-trip cost. "
@@ -65,7 +64,6 @@ if choice:
     long = eq.melt(id_vars="date", value_vars=choice, var_name="strategy", value_name="value")
     st.plotly_chart(
         px.line(long, x="date", y="value", color="strategy", labels={"value": "₹"}, height=420),
-        use_container_width=True,
     )
 
 try:
@@ -78,7 +76,7 @@ if len(v):
         "Four ideas fixed before their results were seen. Because several were tested on the same period, "
         "each must beat 99% of random-entry runs (not 95%) as well as the benchmarks."
     )
-    st.dataframe(
+    c.show_table(
         v[
             [
                 "strategy",
@@ -92,9 +90,8 @@ if len(v):
                 "random_percentile",
                 "verdict",
             ]
-        ].round(2),
+        ],
         hide_index=True,
-        use_container_width=True,
     )
 
 st.subheader("All results")
@@ -114,5 +111,5 @@ cols = [
     "random_percentile",
     "verdict",
 ]
-st.dataframe(t[cols].round(2), hide_index=True, use_container_width=True)
+c.show_table(t[cols], hide_index=True)
 c.figure("backtest_vs_random_h1.png")
