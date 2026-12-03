@@ -78,7 +78,7 @@ flowchart LR
 
 | Area | What it does |
 |---|---|
-| **Daily data** | 50 Nifty stocks with point-in-time membership, incremental prices, NSE bhavcopy repair, corporate actions, holiday calendar |
+| **Daily data** | 50 Nifty stocks with membership dates tracked from Nov 2026 (earlier history uses today's members, so some survivorship bias), incremental prices, NSE bhavcopy repair, corporate actions, holiday calendar |
 | **Data-quality gates** | duplicates, empty or impossible prices, holiday bars, missing days, stale data, unexplained jumps → repair, quarantine or stop |
 | **Pattern mining** | Apriori (from scratch + library), FP-Growth, Partition, closed / maximal itemsets; rules validated on unseen data |
 | **Research core** | excess-return targets (1 / 5 / 20 days), champion gates vs factor baselines, calibration, Rule Health, drift monitor |
