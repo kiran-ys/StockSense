@@ -99,7 +99,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/streamlit run app/Home.py               # dashboard
 ```
 
-Online copy: see **[deploy/STREAMLIT_CLOUD.md](deploy/STREAMLIT_CLOUD.md)** (free, no card). Optional login: set the `DASHBOARD_PASSWORD` secret.
+Online copy: see **[deploy/STREAMLIT_CLOUD.md](deploy/STREAMLIT_CLOUD.md)** (free, no card). Open to everyone by default; optional login: set `STOCKSENSE_REQUIRE_LOGIN = "1"` and `DASHBOARD_PASSWORD` secrets.
 Server option: `docker compose up -d` (database, migrations, scheduled worker, API, dashboard).
 Daily scheduling, imports, alerts and every other detail: **[docs/OPERATIONS.md](docs/OPERATIONS.md)**.
 

@@ -2,7 +2,7 @@
 
 **How it works:** the daily update runs on your Mac (18:45 IST) and uploads a snapshot to the **private** Hugging Face
 dataset `Kiranys/stocksense-data`. The dashboard runs on **Streamlit Community Cloud** straight from the GitHub repo,
-is protected by a password, and loads the newest snapshot (checked every 30 minutes). Cost: ₹0.
+is open to everyone (read-only), and loads the newest snapshot (checked every 30 minutes). Cost: ₹0.
 Free-tier limits: the app sleeps after a few days without visitors (a visit wakes it in ~1 minute); fresh data needs
 your Mac on in the evening. *(Hugging Face Docker Spaces would need a paid PRO plan, so they are not used.)*
 
@@ -27,16 +27,15 @@ your Mac on in the evening. *(Hugging Face Docker Spaces would need a paid PRO p
 | Advanced settings → **Secrets** | paste the block below, with your two values |
 
 ```toml
-DASHBOARD_PASSWORD = "PASTE-PASSWORD"      # from: cat ~/StockSense/deploy/hf/.dashboard_password
+# Optional login (off by default): STOCKSENSE_REQUIRE_LOGIN = "1" and DASHBOARD_PASSWORD = "..."
 STOCKSENSE_READ_ONLY = "1"
 HF_DATASET_ID = "Kiranys/stocksense-data"
 HF_DATA_TOKEN = "PASTE-READ-TOKEN"         # the hf_… token from step 1
 ```
 
-**Deploy.** The first build takes ~5–10 minutes. Then open the link, enter the password, done.
+**Deploy.** The first build takes ~5–10 minutes. Then open the link, done.
 
 ## Using it
-- Link: `https://<your-app-url>.streamlit.app` — share it with the password.
+- Link: `https://<your-app-url>.streamlit.app` — share it with anyone.
 - Data refreshes automatically after each evening's update (Mac on). Manual: `.venv/bin/python -m scripts.hf_publish data`.
 - Code updates: merge to `main` on GitHub — Streamlit redeploys by itself.
-- Change the password: edit the app's **Settings → Secrets**.
