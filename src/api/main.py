@@ -99,6 +99,39 @@ def _safe(sql: str, params: dict | None = None) -> pd.DataFrame:
         return pd.DataFrame()
 
 
+STALE_AFTER_DAYS = 4  # calendar days: covers a weekend plus one market holiday
+
+LEVELS = {
+    "healthy": ("Healthy", "Nothing to do."),
+    "warnings": ("Healthy with warnings", "Review the warning checks below; data is still usable."),
+    "stale": ("Stale", "Prices are older than expected: check that the 18:45 IST daily update ran."),
+    "degraded": ("Degraded", "Fix the failed job or blocking data-quality check, then rerun the daily update."),
+    "failed": ("Failed", "The database is unreachable or empty: restore it from the latest backup or snapshot."),
+}
+
+
+def health_level(db_ok: bool, failed_jobs: list[str], dq: list[dict], stale_days: int | None) -> tuple[str, list[str]]:
+    """Overall status plus the reasons behind it. Worst problem wins:
+    failed > degraded > stale > healthy with warnings > healthy."""
+    if not db_ok or stale_days is None:
+        return "failed", ["database unreachable or no prices"]
+    errors = [d for d in dq if d.get("status") == "fail" and d.get("severity") == "error"]
+    warns = [d for d in dq if d.get("status") == "fail" and d.get("severity") != "error"]
+
+    def why(d):
+        return f"{d['check_name']}: {d.get('n_issues') or 0} issue(s)" + (
+            f" ({d['detail']})" if d.get("detail") else ""
+        )
+
+    if failed_jobs or errors:
+        return "degraded", [f"job failed: {j}" for j in failed_jobs] + [why(d) for d in errors]
+    if stale_days > STALE_AFTER_DAYS:
+        return "stale", [f"latest prices are {stale_days} days old (limit {STALE_AFTER_DAYS})"]
+    if warns:
+        return "warnings", [why(d) for d in warns]
+    return "healthy", []
+
+
 @app.get("/health")
 def health() -> dict:
     """Liveness + data freshness + latest job and data-quality status (no key needed)."""
@@ -112,19 +145,26 @@ def health() -> dict:
         "(SELECT MAX(id) FROM job_runs GROUP BY job) ORDER BY job"
     )
     dq = _safe(
-        "SELECT check_name, severity, status, n_issues FROM dq_results WHERE run_at = "
+        "SELECT check_name, severity, status, n_issues, detail FROM dq_results WHERE run_at = "
         "(SELECT MAX(run_at) FROM dq_results WHERE check_name = 'duplicates')"
     )
+    last_good = _safe("SELECT MAX(finished_at) t FROM job_runs WHERE job = 'daily_update' AND status = 'success'")
     failed = jobs[jobs.status == "failed"].job.tolist() if len(jobs) else []
     stale_days = (date.today() - date.fromisoformat(latest_price)).days if latest_price else None
+    dq_rec = records(dq)
+    level, reasons = health_level(db_ok, failed, dq_rec, stale_days)
     return {
-        "status": "ok" if db_ok and not failed else "degraded",
+        "status": level,
+        "level": LEVELS[level][0],
+        "reasons": reasons,
+        "next_action": LEVELS[level][1],
         "database": db_ok,
         "latest_price_date": latest_price,
         "days_since_latest_price": stale_days,
+        "last_good_daily_update": last_good.t.iloc[0] if len(last_good) else None,
         "failed_jobs": failed,
         "jobs": records(jobs),
-        "data_quality": records(dq),
+        "data_quality": dq_rec,
     }
 
 
