@@ -33,6 +33,23 @@ else:
     st.warning("No model currently passes the walk-forward gates, so no probabilities are shown.")
 
 st.subheader("Today's signals")
+_g = meta.get("gates", {})
+st.caption(
+    "**Signal** is labelled by evidence, not rank: *No signal* → *Weak evidence* (top 20%, small edge) → "
+    "*Qualified* (needs a strategy that beats costs in the backtest) → *High-conviction* (also needs a GO "
+    "paper-trading review). Right now: backtest gate "
+    + ("passed" if _g.get("backtest_alert_eligible") else "**not passed**")
+    + ", paper-trading review "
+    + ("GO" if _g.get("paper_review_go") else "**not GO yet**")
+    + ", so no signal can be labelled higher than "
+    + (
+        "High-conviction."
+        if _g.get("paper_review_go") and _g.get("backtest_alert_eligible")
+        else "Qualified."
+        if _g.get("backtest_alert_eligible")
+        else "Weak evidence."
+    )
+)
 view = sig[
     [
         "rank_today",

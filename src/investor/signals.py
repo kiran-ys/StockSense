@@ -9,6 +9,8 @@ For each stock's LATEST day (no label yet):
 
 from __future__ import annotations
 
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -26,8 +28,49 @@ def load_latest() -> pd.DataFrame:
     return df.dropna(subset=NUMERIC_FEATURES).reset_index(drop=True)
 
 
-def strength(pct: float) -> str:
-    return "Strong" if pct >= 0.9 else "Moderate" if pct >= 0.8 else "Weak" if pct >= 0.6 else "None"
+BASE_RATE = 0.5  # cross-sectional: about half of stocks beat the Nifty on any day
+CATEGORIES = ["No model", "No signal", "Weak evidence", "Qualified", "High-conviction"]
+
+
+def evidence_category(
+    p: float, pct: float, *, has_model: bool = True, backtest_ok: bool = False, live_ok: bool = False
+) -> str:
+    """Label a signal by the evidence behind it, not by its rank alone.
+
+    • No model         – no champion passed the walk-forward gates
+    • No signal        – outside the top 20% of scores, or calibrated edge over 50% under 1 point
+    • Weak evidence    – in the top 20% with some edge, but no cost-aware backtest strategy passed
+                         its gates, or the edge is under 3 points
+    • Qualified        – top 10%, edge ≥ 3 points and a strategy is alert-eligible after costs
+    • High-conviction  – top 5%, edge ≥ 5 points, alert-eligible AND a GO paper-trading review
+    """
+    if not has_model or p is None or np.isnan(p):
+        return "No model"
+    edge = p - BASE_RATE
+    if pct < 0.8 or edge < 0.01:
+        return "No signal"
+    if not backtest_ok or edge < 0.03 or pct < 0.9:
+        return "Weak evidence"
+    if not live_ok or edge < 0.05 or pct < 0.95:
+        return "Qualified"
+    return "High-conviction"
+
+
+def _backtest_gate() -> bool:
+    """True when at least one cost-aware backtest strategy is alert-eligible."""
+    try:
+        return bool(read_sql("SELECT COUNT(*) n FROM backtest_results WHERE alert_eligible = 1").n[0])
+    except Exception:
+        return False
+
+
+def _live_gate() -> bool:
+    """True only after the paper-trading go/no-go review says GO (read from its saved report)."""
+    try:
+        p = get_path("tables").parent / "paper_review.json"
+        return p.exists() and json.loads(p.read_text()).get("decision") == "GO"
+    except Exception:
+        return False
 
 
 def matched_rules(latest: pd.DataFrame, hist: pd.DataFrame) -> dict[str, pd.DataFrame]:
@@ -80,6 +123,7 @@ def compute_signals() -> tuple[pd.DataFrame, dict, DejaVu]:
         breadth_hist = _breadth_history(research.assign(score=hist_score), h)
     else:
         h, p, pct, breadth_hist = None, np.full(len(latest), np.nan), np.zeros(len(latest)), pd.DataFrame()
+    backtest_ok, live_ok = _backtest_gate(), _live_gate()
     rules = matched_rules(latest, hist)
     dv = DejaVu(hist)
     rows = []
@@ -93,7 +137,9 @@ def compute_signals() -> tuple[pd.DataFrame, dict, DejaVu]:
                 "close": r.close,
                 "p_up": p[i],  # calibrated P(stock beats Nifty over the champion's horizon)
                 "p_up_pct": pct[i],
-                "signal": strength(pct[i]) if champ is not None else "No model",
+                "signal": evidence_category(
+                    p[i], pct[i], has_model=champ is not None, backtest_ok=backtest_ok, live_ok=live_ok
+                ),
                 "up_rules": int((mr.consequent == "NEXT=UP").sum()),
                 "down_rules": int((mr.consequent == "NEXT=DOWN").sum()),
                 "twin_up": s["up"],
@@ -117,6 +163,7 @@ def compute_signals() -> tuple[pd.DataFrame, dict, DejaVu]:
         "n": len(sig),
         "date": str(sig.date.max()),
         "breadth_history": breadth_hist,
+        "gates": {"backtest_alert_eligible": backtest_ok, "paper_review_go": live_ok},
         "champion": None
         if champ is None
         else {

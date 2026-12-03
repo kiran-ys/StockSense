@@ -17,6 +17,7 @@ G.3 Review. After `paper.min_live_days` live trading days the review compares li
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
 
 import numpy as np
@@ -186,6 +187,10 @@ def _write_markdown(r: dict) -> None:
     ]
     path = get_path("tables").parent / "paper_review.md"
     path.write_text("\n".join(lines))
+    # machine-readable decision, read by the live signal labels (High-conviction needs GO)
+    (path.parent / "paper_review.json").write_text(
+        json.dumps({"decision": r["decision"], "generated_at": r["generated_at"]})
+    )
 
 
 if __name__ == "__main__":
