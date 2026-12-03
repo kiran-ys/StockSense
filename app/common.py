@@ -28,9 +28,10 @@ READ_ONLY = os.environ.get("STOCKSENSE_READ_ONLY") == "1"
 
 
 def _require_login() -> None:
-    """Password gate, active only when DASHBOARD_PASSWORD is set (the online deployment)."""
+    """Optional password gate: off by default (open project). Turn it on with
+    STOCKSENSE_REQUIRE_LOGIN=1 plus DASHBOARD_PASSWORD."""
     expected = os.environ.get("DASHBOARD_PASSWORD")
-    if not expected or st.session_state.get("authed"):
+    if os.environ.get("STOCKSENSE_REQUIRE_LOGIN") != "1" or not expected or st.session_state.get("authed"):
         return
     st.title("🔒 StockSense")
     st.caption("Private research dashboard. Decision-support tool, not investment advice.")
