@@ -93,7 +93,7 @@ flowchart LR
 
 ```bash
 git clone https://github.com/kiran-ys/StockSense.git && cd StockSense
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m scripts.init_project          # database schema
 .venv/bin/python -m scripts.run_pipeline          # first full build (news scrape takes ~10 min)
 .venv/bin/streamlit run app/Home.py               # dashboard
