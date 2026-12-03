@@ -75,11 +75,15 @@ def _online_snapshot() -> None:
     if hf_sync.data_version() is None:
         with st.spinner("Loading the latest data snapshot (first start, about a minute)…"):
             for _ in range(120):
-                if hf_sync.data_version() is not None:
+                if hf_sync.data_version() is not None or hf_sync.last_error():
                     break
                 time.sleep(1)
         if hf_sync.data_version() is None:
-            st.warning("The data snapshot is still downloading. Refresh this page in a minute.")
+            err = hf_sync.last_error()
+            if err:
+                st.error(f"Could not download the data snapshot. {err} It retries every minute.")
+            else:
+                st.warning("The data snapshot is still downloading. Refresh this page in a minute.")
             st.stop()
     v = hf_sync.data_version()
     if _seen_version is not None and v != _seen_version:
