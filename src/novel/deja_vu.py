@@ -34,19 +34,37 @@ class DejaVu:
     def __init__(self, history: pd.DataFrame, features: list[str] | None = None, k: int = 20):
         self.feats = features or selected_features()
         self.k = k
-        self.hist = history.reset_index(drop=True)
-        self.scaler = StandardScaler().fit(self.hist[self.feats])
-        self.nn = NearestNeighbors(n_neighbors=min(k * 3, len(self.hist))).fit(
-            self.scaler.transform(self.hist[self.feats])
-        )
+        self.hist = history.dropna(subset=self.feats).sort_values("date").reset_index(drop=True)
+        self._index: dict = {}  # cut-off date → (scaler, nearest-neighbour index, rows before it)
+
+    def _index_before(self, date):
+        """Scaler and neighbour index built ONLY from rows strictly before `date` (no look-ahead).
+
+        Cached per cut-off date: all stocks on the same day share one index.
+        """
+        date = pd.Timestamp(date)
+        if date not in self._index:
+            past = self.hist[pd.to_datetime(self.hist.date) < date]
+            if past.empty:
+                self._index[date] = (None, None, past)
+            else:
+                scaler = StandardScaler().fit(past[self.feats])
+                nn = NearestNeighbors().fit(scaler.transform(past[self.feats]))
+                self._index[date] = (scaler, nn, past)
+        return self._index[date]
 
     def twins(self, row: pd.Series) -> pd.DataFrame:
-        """Return the k most similar past (symbol, date) situations with their outcomes."""
-        x = self.scaler.transform(row[self.feats].to_frame().T.astype(float))
-        dist, idx = self.nn.kneighbors(x)
-        t = self.hist.iloc[idx[0]].assign(distance=dist[0])
-        t = t[t.date < row.date]  # strictly earlier days
-        return t.nsmallest(self.k, "distance")[["symbol", "date", "distance", "label", "next_ret"]]
+        """Return the k most similar past (symbol, date) situations with their outcomes.
+
+        Distance is Euclidean on features standardised with earlier data only; lower = more similar.
+        """
+        cols = ["symbol", "date", "distance", "label", "next_ret"]
+        scaler, nn, past = self._index_before(row.date)
+        if nn is None:
+            return pd.DataFrame(columns=cols)
+        x = scaler.transform(row[self.feats].to_frame().T.astype(float))
+        dist, idx = nn.kneighbors(x, n_neighbors=min(self.k, len(past)))
+        return past.iloc[idx[0]].assign(distance=dist[0])[cols].reset_index(drop=True)
 
     def summary(self, row: pd.Series) -> dict:
         t = self.twins(row)
@@ -58,7 +76,9 @@ class DejaVu:
             "down": int(counts.DOWN),
             "p_up": counts.UP / max(len(t), 1),
             "p_down": counts.DOWN / max(len(t), 1),
-            "median_next_ret": float(t.next_ret.median()),
+            "median_next_ret": float(t.next_ret.median()) if len(t) else float("nan"),
+            "next_ret_p25": float(t.next_ret.quantile(0.25)) if len(t) else float("nan"),
+            "next_ret_p75": float(t.next_ret.quantile(0.75)) if len(t) else float("nan"),
             "twins": t,
         }
 

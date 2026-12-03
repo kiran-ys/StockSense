@@ -25,6 +25,10 @@ b.metric("Flat", s["flat"])
 cc.metric("Fell", s["down"], f"{s['down'] / s['n']:.0%}", delta_color="off")
 d.metric("Median next-day return", f"{s['median_next_ret']:+.2f}%")
 st.write(dv.explain(row))
+st.caption(
+    f"Middle half of twin outcomes: {s['next_ret_p25']:+.2f}% to {s['next_ret_p75']:+.2f}% next day. "
+    "Similarity uses only data from before the day being compared; lower distance = more similar."
+)
 
 t = s["twins"].assign(date=lambda x: pd.to_datetime(x.date).dt.date)
 fig = px.histogram(
@@ -43,7 +47,7 @@ st.dataframe(
     hide_index=True,
     use_container_width=True,
     column_config={
-        "distance": st.column_config.NumberColumn("similarity distance", format="%.2f"),
+        "distance": st.column_config.NumberColumn("distance (lower = more similar)", format="%.3f"),
         "next_ret": st.column_config.NumberColumn("next-day %", format="%+.2f"),
     },
 )
