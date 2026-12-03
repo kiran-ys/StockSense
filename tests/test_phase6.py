@@ -47,3 +47,30 @@ def test_mirror_mode_outcomes_and_rules():
     rules, stats = mine_behaviour()
     assert stats["trades"] > 0
     assert rules.habit.str.contains("Action=").all()
+
+
+def test_deja_vu_scaler_and_twins_use_only_earlier_rows():
+    """A query in the middle of history: scaler stats come only from earlier rows, and k twins are returned."""
+    import numpy as np
+
+    from src.novel.deja_vu import DejaVu
+
+    rng = np.random.default_rng(0)
+    dates = pd.date_range("2025-01-01", periods=200, freq="D")
+    h = pd.DataFrame(
+        {
+            "symbol": "X",
+            "date": dates,
+            "f": np.r_[rng.normal(0, 1, 100), rng.normal(100, 1, 100)],  # regime shift halfway
+            "label": "UP",
+            "next_ret": 0.1,
+        }
+    )
+    dv = DejaVu(h, features=["f"], k=20)
+    q = h.iloc[100]
+    scaler, _, past = dv._index_before(q.date)
+    assert past.date.max() < q.date
+    assert abs(scaler.mean_[0] - h.f.iloc[:100].mean()) < 1e-9  # future regime not in the scaler
+    t = dv.twins(q)
+    assert len(t) == 20 and (t.date < q.date).all()
+    assert dv.twins(h.iloc[0]).empty  # nothing earlier → no twins, no crash
