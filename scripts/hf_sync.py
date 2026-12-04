@@ -46,6 +46,34 @@ def _safe_members(tar: tarfile.TarFile):
         yield m
 
 
+def _swap_db(src: Path, dst: Path) -> None:
+    """Replace the live SQLite file without pairing it with the old file's WAL.
+
+    The dashboard opens the DB in WAL mode, which leaves `-wal` / `-shm` files beside it. If those survive
+    a swap, SQLite applies the old database's WAL to the new file and reports "malformed". So: fold any WAL
+    into the staged copy, close pooled connections, swap, then delete the old sidecar files.
+    """
+    import sqlite3
+
+    con = sqlite3.connect(src)
+    try:
+        con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        con.execute("PRAGMA journal_mode=DELETE")
+    finally:
+        con.close()
+    try:
+        from src.utils.db import get_engine
+
+        get_engine().dispose()  # pooled connections hold the old file and its WAL
+    except Exception as exc:  # the engine may not exist yet on a cold start
+        log.debug("engine dispose skipped: %s", exc)
+    tmp_db = dst.with_suffix(".db.new")
+    shutil.move(str(src), str(tmp_db))
+    os.replace(tmp_db, dst)  # atomic swap of the database file
+    for side in ("-wal", "-shm", "-journal"):
+        Path(str(dst) + side).unlink(missing_ok=True)
+
+
 def sync_once() -> bool:
     with SWAP_LOCK:
         return _sync_locked()
@@ -79,9 +107,7 @@ def _sync_locked() -> bool:
                 shutil.move(str(src), str(dst))
                 shutil.rmtree(old, ignore_errors=True)
             else:
-                tmp_db = dst.with_suffix(".db.new")
-                shutil.move(str(src), str(tmp_db))
-                os.replace(tmp_db, dst)  # atomic swap of the database file
+                _swap_db(src, dst)
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(sha)
     log.info("Snapshot %s loaded from %s", sha[:8], repo)
