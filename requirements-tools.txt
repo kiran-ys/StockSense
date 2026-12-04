@@ -1,0 +1,5 @@
+# Optional: course-list tools for scripts/tool_crosscheck.py (not installed on Streamlit Cloud).
+# Weka needs Java 11+. Use Python 3.13: python3.13 -m venv .venv-tools
+-r requirements.txt
+python-weka-wrapper3
+orange3

@@ -49,6 +49,7 @@ with tabs[3]:
     for name, title in (
         ("model_comparison", "3-class UP/DOWN/FLAT (test period)"),
         ("up_signal_evaluation", "Binary UP signal — top 20% confident days"),
+        ("tool_crosscheck", "Same split in three course tools: scikit-learn, Weka, Orange"),
     ):
         t = c.table(name)
         if t is not None:
